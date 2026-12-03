@@ -4854,31 +4854,6 @@
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/alto-rio-novo/visaoGeral",
         "quadros": [
           {
-            "titulo": "Receita X Despesa | Receita prevista",
-            "metricas": [
-              {
-                "valor": 69.6,
-                "formatado": "69,60",
-                "unidade": "numero"
-              },
-              {
-                "valor": 50.92,
-                "formatado": "50,92",
-                "unidade": "numero"
-              },
-              {
-                "valor": 69.6,
-                "formatado": "69,60",
-                "unidade": "numero"
-              },
-              {
-                "valor": 48.22,
-                "formatado": "48,22",
-                "unidade": "numero"
-              }
-            ]
-          },
-          {
             "titulo": "Obrigações junto ao TCE-ES | 2024",
             "metricas": [
               {
@@ -4979,41 +4954,16 @@
             ]
           },
           {
-            "titulo": "Saúde | 17,73%",
+            "titulo": "Educação | 35,51%",
             "metricas": [
               {
-                "valor": 17.73,
-                "formatado": "17,73%",
+                "valor": 35.51,
+                "formatado": "35,51%",
                 "unidade": "%"
               },
               {
-                "valor": 15.0,
-                "formatado": "15%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "17,73% | 15%",
-            "metricas": [
-              {
-                "valor": 17.73,
-                "formatado": "17,73%",
-                "unidade": "%"
-              },
-              {
-                "valor": 15.0,
-                "formatado": "15%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "Educação | 33,52%",
-            "metricas": [
-              {
-                "valor": 33.52,
-                "formatado": "33,52%",
+                "valor": 25.0,
+                "formatado": "25%",
                 "unidade": "%"
               },
               {
@@ -5024,11 +4974,11 @@
             ]
           },
           {
-            "titulo": "33,52% | 25%",
+            "titulo": "35,51% | 25%",
             "metricas": [
               {
-                "valor": 33.52,
-                "formatado": "33,52%",
+                "valor": 35.51,
+                "formatado": "35,51%",
                 "unidade": "%"
               },
               {
@@ -5039,11 +4989,271 @@
             ]
           },
           {
-            "titulo": "Pessoal - Consolidado | 42,05%",
+            "titulo": "Fundeb - Profissionais Educação Básica | 100,00%",
             "metricas": [
               {
-                "valor": 42.05,
-                "formatado": "42,05%",
+                "valor": 100.0,
+                "formatado": "100,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              },
+              {
+                "valor": 8.27,
+                "formatado": "R$ 8,27",
+                "unidade": "R$"
+              },
+              {
+                "valor": 8.27,
+                "formatado": "R$ 8,27",
+                "unidade": "R$"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "100,00% | 70%",
+            "metricas": [
+              {
+                "valor": 100.0,
+                "formatado": "100,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - VAAT - Despesa de capital | 11,76%",
+            "metricas": [
+              {
+                "valor": 11.76,
+                "formatado": "11,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60760.0,
+                "formatado": "R$ 60.760,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 77529.72,
+                "formatado": "R$ 77.529,72",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "11,76% | 15%",
+            "metricas": [
+              {
+                "valor": 11.76,
+                "formatado": "11,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60760.0,
+                "formatado": "R$ 60.760,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 77529.72,
+                "formatado": "R$ 77.529,72",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - VAAT - Educação infantil | 48,44%",
+            "metricas": [
+              {
+                "valor": 48.44,
+                "formatado": "48,44%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.59,
+                "formatado": "53,59%",
+                "unidade": "%"
+              },
+              {
+                "valor": 250359.54,
+                "formatado": "R$ 250.359,54",
+                "unidade": "R$"
+              },
+              {
+                "valor": 276987.84,
+                "formatado": "R$ 276.987,84",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "48,44% | 53,59%",
+            "metricas": [
+              {
+                "valor": 48.44,
+                "formatado": "48,44%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.59,
+                "formatado": "53,59%",
+                "unidade": "%"
+              },
+              {
+                "valor": 250359.54,
+                "formatado": "R$ 250.359,54",
+                "unidade": "R$"
+              },
+              {
+                "valor": 276987.84,
+                "formatado": "R$ 276.987,84",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - Tempo integral | 4,42%",
+            "metricas": [
+              {
+                "valor": 4.42,
+                "formatado": "4,42%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 365560.49,
+                "formatado": "R$ 365.560,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 330807.31,
+                "formatado": "R$ 330.807,31",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "4,42% | 4%",
+            "metricas": [
+              {
+                "valor": 4.42,
+                "formatado": "4,42%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 365560.49,
+                "formatado": "R$ 365.560,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 330807.31,
+                "formatado": "R$ 330.807,31",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Saúde | 17,59%",
+            "metricas": [
+              {
+                "valor": 17.59,
+                "formatado": "17,59%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "17,59% | 15%",
+            "metricas": [
+              {
+                "valor": 17.59,
+                "formatado": "17,59%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Pessoal - Consolidado | 45,65%",
+            "metricas": [
+              {
+                "valor": 45.65,
+                "formatado": "45,65%",
+                "unidade": "%"
+              },
+              {
+                "valor": 54.0,
+                "formatado": "54%",
+                "unidade": "%"
+              },
+              {
+                "valor": 57.0,
+                "formatado": "57%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60.0,
+                "formatado": "60%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60.0,
+                "formatado": "60%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "45,65% | 54%",
+            "metricas": [
+              {
+                "valor": 45.65,
+                "formatado": "45,65%",
                 "unidade": "%"
               },
               {
@@ -5064,11 +5274,21 @@
             ]
           },
           {
-            "titulo": "42,05% | 54%",
+            "titulo": "Pessoal - Executivo | 42,91%",
             "metricas": [
               {
-                "valor": 42.05,
-                "formatado": "42,05%",
+                "valor": 42.91,
+                "formatado": "42,91%",
+                "unidade": "%"
+              },
+              {
+                "valor": 48.6,
+                "formatado": "48,6%",
+                "unidade": "%"
+              },
+              {
+                "valor": 51.3,
+                "formatado": "51,3%",
                 "unidade": "%"
               },
               {
@@ -5077,23 +5297,18 @@
                 "unidade": "%"
               },
               {
-                "valor": 57.0,
-                "formatado": "57%",
-                "unidade": "%"
-              },
-              {
-                "valor": 60.0,
-                "formatado": "60%",
+                "valor": 54.0,
+                "formatado": "54%",
                 "unidade": "%"
               }
             ]
           },
           {
-            "titulo": "Pessoal - Executivo | 39,49%",
+            "titulo": "42,91% | 48,6%",
             "metricas": [
               {
-                "valor": 39.49,
-                "formatado": "39,49%",
+                "valor": 42.91,
+                "formatado": "42,91%",
                 "unidade": "%"
               },
               {
@@ -5114,36 +5329,41 @@
             ]
           },
           {
-            "titulo": "39,49% | 48,6%",
+            "titulo": "Pessoal - Legislativo | 2,74%",
             "metricas": [
               {
-                "valor": 39.49,
-                "formatado": "39,49%",
+                "valor": 2.74,
+                "formatado": "2,74%",
                 "unidade": "%"
               },
               {
-                "valor": 48.6,
-                "formatado": "48,6%",
+                "valor": 5.4,
+                "formatado": "5,4%",
                 "unidade": "%"
               },
               {
-                "valor": 51.3,
-                "formatado": "51,3%",
+                "valor": 5.7,
+                "formatado": "5,7%",
                 "unidade": "%"
               },
               {
-                "valor": 54.0,
-                "formatado": "54%",
+                "valor": 6.0,
+                "formatado": "6%",
+                "unidade": "%"
+              },
+              {
+                "valor": 6.0,
+                "formatado": "6%",
                 "unidade": "%"
               }
             ]
           },
           {
-            "titulo": "Pessoal - Legislativo | 2,56%",
+            "titulo": "2,74% | 5,4%",
             "metricas": [
               {
-                "valor": 2.56,
-                "formatado": "2,56%",
+                "valor": 2.74,
+                "formatado": "2,74%",
                 "unidade": "%"
               },
               {
@@ -5164,36 +5384,11 @@
             ]
           },
           {
-            "titulo": "2,56% | 5,4%",
+            "titulo": "Desp. x receitas correntes | 97,41%",
             "metricas": [
               {
-                "valor": 2.56,
-                "formatado": "2,56%",
-                "unidade": "%"
-              },
-              {
-                "valor": 5.4,
-                "formatado": "5,4%",
-                "unidade": "%"
-              },
-              {
-                "valor": 5.7,
-                "formatado": "5,7%",
-                "unidade": "%"
-              },
-              {
-                "valor": 6.0,
-                "formatado": "6%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "Desp. x receitas correntes | 90,43%",
-            "metricas": [
-              {
-                "valor": 90.43,
-                "formatado": "90,43%",
+                "valor": 97.41,
+                "formatado": "97,41%",
                 "unidade": "%"
               },
               {
@@ -5207,18 +5402,18 @@
                 "unidade": "%"
               },
               {
-                "valor": 85.0,
-                "formatado": "85%",
+                "valor": 95.0,
+                "formatado": "95%",
                 "unidade": "%"
               }
             ]
           },
           {
-            "titulo": "90,43% | 85%",
+            "titulo": "97,41% | 85%",
             "metricas": [
               {
-                "valor": 90.43,
-                "formatado": "90,43%",
+                "valor": 97.41,
+                "formatado": "97,41%",
                 "unidade": "%"
               },
               {
@@ -5234,11 +5429,11 @@
             ]
           },
           {
-            "titulo": "Dívida Consolidada Líquida | -7,77%",
+            "titulo": "Dívida Consolidada Líquida | -6,49%",
             "metricas": [
               {
-                "valor": -7.77,
-                "formatado": "-7,77%",
+                "valor": -6.49,
+                "formatado": "-6,49%",
                 "unidade": "%"
               },
               {
@@ -5264,11 +5459,11 @@
             ]
           },
           {
-            "titulo": "-7,77% | 108%",
+            "titulo": "-6,49% | 108%",
             "metricas": [
               {
-                "valor": -7.77,
-                "formatado": "-7,77%",
+                "valor": -6.49,
+                "formatado": "-6,49%",
                 "unidade": "%"
               },
               {
@@ -5288,18 +5483,17 @@
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/alto-rio-novo/visaoGeral_2026.jpg"
+        ]
       },
       "receitas": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/alto-rio-novo/gestaoOrcamentaria/receitas",
         "quadros": [
           {
-            "titulo": "Receitas Arrecadadas | R$ 50,92M",
+            "titulo": "Receitas Arrecadadas | R$ 55,22M",
             "metricas": [
               {
-                "valor": 50.92,
-                "formatado": "R$ 50,92",
+                "valor": 55.22,
+                "formatado": "R$ 55,22",
                 "unidade": "R$"
               },
               {
@@ -5313,13 +5507,13 @@
                 "unidade": "numero"
               },
               {
-                "valor": 6.55,
-                "formatado": "R$6,55",
+                "valor": 7.1,
+                "formatado": "R$7,10",
                 "unidade": "R$"
               },
               {
-                "valor": 4.8,
-                "formatado": "R$4,80",
+                "valor": 5.19,
+                "formatado": "R$5,19",
                 "unidade": "R$"
               },
               {
@@ -5333,18 +5527,18 @@
             "titulo": "Receitas próprias do Município em destaque | IPTU",
             "metricas": [
               {
-                "valor": 82.52,
-                "formatado": "82,52",
+                "valor": 85.95,
+                "formatado": "85,95",
                 "unidade": "numero"
               },
               {
-                "valor": 242.05,
-                "formatado": "242,05",
+                "valor": 252.6,
+                "formatado": "252,60",
                 "unidade": "numero"
               },
               {
-                "valor": 1.06,
-                "formatado": "1,06",
+                "valor": 1.18,
+                "formatado": "1,18",
                 "unidade": "numero"
               }
             ]
@@ -5353,13 +5547,13 @@
             "titulo": "Transferências do Estado em destaque | ICMS",
             "metricas": [
               {
-                "valor": 10.71,
-                "formatado": "10,71",
+                "valor": 11.78,
+                "formatado": "11,78",
                 "unidade": "numero"
               },
               {
-                "valor": 732.96,
-                "formatado": "732,96",
+                "valor": 773.06,
+                "formatado": "773,06",
                 "unidade": "numero"
               },
               {
@@ -5368,8 +5562,8 @@
                 "unidade": "numero"
               },
               {
-                "valor": 325.91,
-                "formatado": "325,91",
+                "valor": 367.16,
+                "formatado": "367,16",
                 "unidade": "numero"
               }
             ]
@@ -5378,8 +5572,8 @@
             "titulo": "Transferências da União em destaque | FMP",
             "metricas": [
               {
-                "valor": 12.65,
-                "formatado": "12,65",
+                "valor": 13.66,
+                "formatado": "13,66",
                 "unidade": "numero"
               },
               {
@@ -5388,24 +5582,23 @@
                 "unidade": "numero"
               },
               {
-                "valor": 2.34,
-                "formatado": "2,34",
+                "valor": 2.63,
+                "formatado": "2,63",
                 "unidade": "numero"
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/alto-rio-novo/receitas_2026.jpg"
+        ]
       },
       "despesas": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/alto-rio-novo/gestaoOrcamentaria/despesas",
         "quadros": [
           {
-            "titulo": "Despesa Liquidada | R$ 48,22M",
+            "titulo": "Despesa Liquidada | R$ 53,42M",
             "metricas": [
               {
-                "valor": 48.22,
-                "formatado": "R$ 48,22",
+                "valor": 53.42,
+                "formatado": "R$ 53,42",
                 "unidade": "R$"
               },
               {
@@ -5414,18 +5607,18 @@
                 "unidade": "%"
               },
               {
-                "valor": 76.0,
-                "formatado": "76",
+                "valor": 77.0,
+                "formatado": "77",
                 "unidade": "numero"
               },
               {
-                "valor": 6.2,
-                "formatado": "R$6,20",
+                "valor": 6.87,
+                "formatado": "R$6,87",
                 "unidade": "R$"
               },
               {
-                "valor": 5.05,
-                "formatado": "R$5,05",
+                "valor": 5.64,
+                "formatado": "R$5,64",
                 "unidade": "R$"
               },
               {
@@ -5439,39 +5632,38 @@
             "titulo": "Despesas em destaque | Diárias",
             "metricas": [
               {
-                "valor": 417.94,
-                "formatado": "417,94",
+                "valor": 452.74,
+                "formatado": "452,74",
                 "unidade": "numero"
               },
               {
-                "valor": 1.16,
-                "formatado": "1,16",
+                "valor": 1.17,
+                "formatado": "1,17",
                 "unidade": "numero"
               },
               {
-                "valor": 3.92,
-                "formatado": "3,92",
+                "valor": 3.99,
+                "formatado": "3,99",
                 "unidade": "numero"
               },
               {
-                "valor": 4.44,
-                "formatado": "4,44",
+                "valor": 5.11,
+                "formatado": "5,11",
                 "unidade": "numero"
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/alto-rio-novo/despesas_2026.jpg"
+        ]
       },
       "dividaConsolidada": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/alto-rio-novo/gestaoFiscal/endividamento",
         "quadros": [
           {
-            "titulo": "Limite da LRF | -7,77%",
+            "titulo": "Limite da LRF | -6,49%",
             "metricas": [
               {
-                "valor": -7.77,
-                "formatado": "-7,77%",
+                "valor": -6.49,
+                "formatado": "-6,49%",
                 "unidade": "%"
               },
               {
@@ -5496,14 +5688,13 @@
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/alto-rio-novo/dividaConsolidada_2026.jpg"
+        ]
       },
       "fundeb": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/alto-rio-novo/gestaoFiscal/educacaoFundeb",
         "quadros": [
           {
-            "titulo": "Aplicação no Magistério | 100,00%",
+            "titulo": "Fundeb - Profissionais Educação Básica | 100,00%",
             "metricas": [
               {
                 "valor": 100.0,
@@ -5516,13 +5707,13 @@
                 "unidade": "%"
               },
               {
-                "valor": 7.54,
-                "formatado": "R$7,54",
+                "valor": 8.27,
+                "formatado": "R$ 8,27",
                 "unidade": "R$"
               },
               {
-                "valor": 7.54,
-                "formatado": "R$7,54",
+                "valor": 8.27,
+                "formatado": "R$ 8,27",
                 "unidade": "R$"
               },
               {
@@ -5531,14 +5722,177 @@
                 "unidade": "%"
               }
             ]
+          },
+          {
+            "titulo": "100,00% | 70%",
+            "metricas": [
+              {
+                "valor": 100.0,
+                "formatado": "100,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - VAAT - Despesa de Capital | 11,76%",
+            "metricas": [
+              {
+                "valor": 11.76,
+                "formatado": "11,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60760.0,
+                "formatado": "R$ 60.760,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 77529.72,
+                "formatado": "R$ 77.529,72",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "11,76% | 15%",
+            "metricas": [
+              {
+                "valor": 11.76,
+                "formatado": "11,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60760.0,
+                "formatado": "R$ 60.760,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 77529.72,
+                "formatado": "R$ 77.529,72",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - VAAT - Educação Infantil | 48,44%",
+            "metricas": [
+              {
+                "valor": 48.44,
+                "formatado": "48,44%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.59,
+                "formatado": "53,59%",
+                "unidade": "%"
+              },
+              {
+                "valor": 250359.54,
+                "formatado": "R$ 250.359,54",
+                "unidade": "R$"
+              },
+              {
+                "valor": 276987.84,
+                "formatado": "R$ 276.987,84",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "48,44% | 53,59%",
+            "metricas": [
+              {
+                "valor": 48.44,
+                "formatado": "48,44%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.59,
+                "formatado": "53,59%",
+                "unidade": "%"
+              },
+              {
+                "valor": 250359.54,
+                "formatado": "R$ 250.359,54",
+                "unidade": "R$"
+              },
+              {
+                "valor": 276987.84,
+                "formatado": "R$ 276.987,84",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - Educação em Tempo Integral | 4,42%",
+            "metricas": [
+              {
+                "valor": 4.42,
+                "formatado": "4,42%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 365560.49,
+                "formatado": "R$ 365.560,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 330807.31,
+                "formatado": "R$ 330.807,31",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "4,42% | 4%",
+            "metricas": [
+              {
+                "valor": 4.42,
+                "formatado": "4,42%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 365560.49,
+                "formatado": "R$ 365.560,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 330807.31,
+                "formatado": "R$ 330.807,31",
+                "unidade": "R$"
+              }
+            ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/alto-rio-novo/fundeb_2026.jpg"
+        ]
       },
       "receitaCorrenteLiquida": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/alto-rio-novo/gestaoFiscal/receitaCorrenteLiquida",
-        "quadros": [],
-        "print_auditoria": "prints_edicao_impressa/alto-rio-novo/receitaCorrenteLiquida_2026.jpg"
+        "quadros": []
       }
     }
   }

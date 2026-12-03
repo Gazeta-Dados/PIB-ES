@@ -4799,41 +4799,16 @@
             ]
           },
           {
-            "titulo": "Saúde | 15,00%",
+            "titulo": "Educação | 24,71%",
             "metricas": [
               {
-                "valor": 15.0,
-                "formatado": "15,00%",
+                "valor": 24.71,
+                "formatado": "24,71%",
                 "unidade": "%"
               },
               {
-                "valor": 15.0,
-                "formatado": "15%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "15,00% | 15%",
-            "metricas": [
-              {
-                "valor": 15.0,
-                "formatado": "15,00%",
-                "unidade": "%"
-              },
-              {
-                "valor": 15.0,
-                "formatado": "15%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "Educação | 26,18%",
-            "metricas": [
-              {
-                "valor": 26.18,
-                "formatado": "26,18%",
+                "valor": 25.0,
+                "formatado": "25%",
                 "unidade": "%"
               },
               {
@@ -4844,11 +4819,11 @@
             ]
           },
           {
-            "titulo": "26,18% | 25%",
+            "titulo": "24,71% | 25%",
             "metricas": [
               {
-                "valor": 26.18,
-                "formatado": "26,18%",
+                "valor": 24.71,
+                "formatado": "24,71%",
                 "unidade": "%"
               },
               {
@@ -4859,11 +4834,271 @@
             ]
           },
           {
-            "titulo": "Pessoal - Consolidado | 42,45%",
+            "titulo": "Fundeb - Profissionais Educação Básica | 74,56%",
             "metricas": [
               {
-                "valor": 42.45,
-                "formatado": "42,45%",
+                "valor": 74.56,
+                "formatado": "74,56%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              },
+              {
+                "valor": 110.22,
+                "formatado": "R$ 110,22",
+                "unidade": "R$"
+              },
+              {
+                "valor": 82.18,
+                "formatado": "R$ 82,18",
+                "unidade": "R$"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "74,56% | 70%",
+            "metricas": [
+              {
+                "valor": 74.56,
+                "formatado": "74,56%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - VAAT - Despesa de capital | 19,76%",
+            "metricas": [
+              {
+                "valor": 19.76,
+                "formatado": "19,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 1521488.9,
+                "formatado": "R$ 1.521.488,90",
+                "unidade": "R$"
+              },
+              {
+                "valor": 1154976.22,
+                "formatado": "R$ 1.154.976,22",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "19,76% | 15%",
+            "metricas": [
+              {
+                "valor": 19.76,
+                "formatado": "19,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 1521488.9,
+                "formatado": "R$ 1.521.488,90",
+                "unidade": "R$"
+              },
+              {
+                "valor": 1154976.22,
+                "formatado": "R$ 1.154.976,22",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - VAAT - Educação infantil | 89,17%",
+            "metricas": [
+              {
+                "valor": 89.17,
+                "formatado": "89,17%",
+                "unidade": "%"
+              },
+              {
+                "valor": 49.57,
+                "formatado": "49,57%",
+                "unidade": "%"
+              },
+              {
+                "valor": 6865809.29,
+                "formatado": "R$ 6.865.809,29",
+                "unidade": "R$"
+              },
+              {
+                "valor": 3816811.42,
+                "formatado": "R$ 3.816.811,42",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "89,17% | 49,57%",
+            "metricas": [
+              {
+                "valor": 89.17,
+                "formatado": "89,17%",
+                "unidade": "%"
+              },
+              {
+                "valor": 49.57,
+                "formatado": "49,57%",
+                "unidade": "%"
+              },
+              {
+                "valor": 6865809.29,
+                "formatado": "R$ 6.865.809,29",
+                "unidade": "R$"
+              },
+              {
+                "valor": 3816811.42,
+                "formatado": "R$ 3.816.811,42",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - Tempo integral | 0,00%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 4408935.54,
+                "formatado": "R$ 4.408.935,54",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "0,00% | 4%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 4408935.54,
+                "formatado": "R$ 4.408.935,54",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Saúde | 14,92%",
+            "metricas": [
+              {
+                "valor": 14.92,
+                "formatado": "14,92%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "14,92% | 15%",
+            "metricas": [
+              {
+                "valor": 14.92,
+                "formatado": "14,92%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Pessoal - Consolidado | 42,72%",
+            "metricas": [
+              {
+                "valor": 42.72,
+                "formatado": "42,72%",
+                "unidade": "%"
+              },
+              {
+                "valor": 54.0,
+                "formatado": "54%",
+                "unidade": "%"
+              },
+              {
+                "valor": 57.0,
+                "formatado": "57%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60.0,
+                "formatado": "60%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60.0,
+                "formatado": "60%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "42,72% | 54%",
+            "metricas": [
+              {
+                "valor": 42.72,
+                "formatado": "42,72%",
                 "unidade": "%"
               },
               {
@@ -4884,11 +5119,21 @@
             ]
           },
           {
-            "titulo": "42,45% | 54%",
+            "titulo": "Pessoal - Executivo | 39,95%",
             "metricas": [
               {
-                "valor": 42.45,
-                "formatado": "42,45%",
+                "valor": 39.95,
+                "formatado": "39,95%",
+                "unidade": "%"
+              },
+              {
+                "valor": 48.6,
+                "formatado": "48,6%",
+                "unidade": "%"
+              },
+              {
+                "valor": 51.3,
+                "formatado": "51,3%",
                 "unidade": "%"
               },
               {
@@ -4897,23 +5142,18 @@
                 "unidade": "%"
               },
               {
-                "valor": 57.0,
-                "formatado": "57%",
-                "unidade": "%"
-              },
-              {
-                "valor": 60.0,
-                "formatado": "60%",
+                "valor": 54.0,
+                "formatado": "54%",
                 "unidade": "%"
               }
             ]
           },
           {
-            "titulo": "Pessoal - Executivo | 39,69%",
+            "titulo": "39,95% | 48,6%",
             "metricas": [
               {
-                "valor": 39.69,
-                "formatado": "39,69%",
+                "valor": 39.95,
+                "formatado": "39,95%",
                 "unidade": "%"
               },
               {
@@ -4934,36 +5174,41 @@
             ]
           },
           {
-            "titulo": "39,69% | 48,6%",
+            "titulo": "Pessoal - Legislativo | 2,77%",
             "metricas": [
               {
-                "valor": 39.69,
-                "formatado": "39,69%",
+                "valor": 2.77,
+                "formatado": "2,77%",
                 "unidade": "%"
               },
               {
-                "valor": 48.6,
-                "formatado": "48,6%",
+                "valor": 5.4,
+                "formatado": "5,4%",
                 "unidade": "%"
               },
               {
-                "valor": 51.3,
-                "formatado": "51,3%",
+                "valor": 5.7,
+                "formatado": "5,7%",
                 "unidade": "%"
               },
               {
-                "valor": 54.0,
-                "formatado": "54%",
+                "valor": 6.0,
+                "formatado": "6%",
+                "unidade": "%"
+              },
+              {
+                "valor": 6.0,
+                "formatado": "6%",
                 "unidade": "%"
               }
             ]
           },
           {
-            "titulo": "Pessoal - Legislativo | 2,76%",
+            "titulo": "2,77% | 5,4%",
             "metricas": [
               {
-                "valor": 2.76,
-                "formatado": "2,76%",
+                "valor": 2.77,
+                "formatado": "2,77%",
                 "unidade": "%"
               },
               {
@@ -4984,36 +5229,11 @@
             ]
           },
           {
-            "titulo": "2,76% | 5,4%",
+            "titulo": "Desp. x receitas correntes | 81,11%",
             "metricas": [
               {
-                "valor": 2.76,
-                "formatado": "2,76%",
-                "unidade": "%"
-              },
-              {
-                "valor": 5.4,
-                "formatado": "5,4%",
-                "unidade": "%"
-              },
-              {
-                "valor": 5.7,
-                "formatado": "5,7%",
-                "unidade": "%"
-              },
-              {
-                "valor": 6.0,
-                "formatado": "6%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "Desp. x receitas correntes | 81,89%",
-            "metricas": [
-              {
-                "valor": 81.89,
-                "formatado": "81,89%",
+                "valor": 81.11,
+                "formatado": "81,11%",
                 "unidade": "%"
               },
               {
@@ -5034,11 +5254,11 @@
             ]
           },
           {
-            "titulo": "81,89% | 85%",
+            "titulo": "81,11% | 85%",
             "metricas": [
               {
-                "valor": 81.89,
-                "formatado": "81,89%",
+                "valor": 81.11,
+                "formatado": "81,11%",
                 "unidade": "%"
               },
               {
@@ -5054,11 +5274,11 @@
             ]
           },
           {
-            "titulo": "Dívida Consolidada Líquida | -20,26%",
+            "titulo": "Dívida Consolidada Líquida | -20,64%",
             "metricas": [
               {
-                "valor": -20.26,
-                "formatado": "-20,26%",
+                "valor": -20.64,
+                "formatado": "-20,64%",
                 "unidade": "%"
               },
               {
@@ -5084,11 +5304,11 @@
             ]
           },
           {
-            "titulo": "-20,26% | 108%",
+            "titulo": "-20,64% | 108%",
             "metricas": [
               {
-                "valor": -20.26,
-                "formatado": "-20,26%",
+                "valor": -20.64,
+                "formatado": "-20,64%",
                 "unidade": "%"
               },
               {
@@ -5108,23 +5328,22 @@
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/viana/visaoGeral_2026.jpg"
+        ]
       },
       "receitas": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/viana/gestaoOrcamentaria/receitas",
         "quadros": [
           {
-            "titulo": "Receitas Arrecadadas | R$ 493,86M",
+            "titulo": "Receitas Arrecadadas | R$ 536,99M",
             "metricas": [
               {
-                "valor": 493.86,
-                "formatado": "R$ 493,86",
+                "valor": 536.99,
+                "formatado": "R$ 536,99",
                 "unidade": "R$"
               },
               {
-                "valor": 2.02,
-                "formatado": "2,02%",
+                "valor": 2.01,
+                "formatado": "2,01%",
                 "unidade": "%"
               },
               {
@@ -5133,18 +5352,18 @@
                 "unidade": "numero"
               },
               {
-                "valor": 6.2,
-                "formatado": "R$6,20",
+                "valor": 6.75,
+                "formatado": "R$6,75",
                 "unidade": "R$"
               },
               {
-                "valor": 4.8,
-                "formatado": "R$4,80",
+                "valor": 5.19,
+                "formatado": "R$5,19",
                 "unidade": "R$"
               },
               {
-                "valor": 46.0,
-                "formatado": "46",
+                "valor": 47.0,
+                "formatado": "47",
                 "unidade": "numero"
               }
             ]
@@ -5153,18 +5372,18 @@
             "titulo": "Receitas próprias do Município em destaque | IPTU",
             "metricas": [
               {
-                "valor": 8.72,
-                "formatado": "8,72",
+                "valor": 8.95,
+                "formatado": "8,95",
                 "unidade": "numero"
               },
               {
-                "valor": 6.4,
-                "formatado": "6,40",
+                "valor": 6.73,
+                "formatado": "6,73",
                 "unidade": "numero"
               },
               {
-                "valor": 38.14,
-                "formatado": "38,14",
+                "valor": 42.25,
+                "formatado": "42,25",
                 "unidade": "numero"
               }
             ]
@@ -5173,13 +5392,13 @@
             "titulo": "Transferências do Estado em destaque | ICMS",
             "metricas": [
               {
-                "valor": 142.33,
-                "formatado": "142,33",
+                "valor": 156.63,
+                "formatado": "156,63",
                 "unidade": "numero"
               },
               {
-                "valor": 9.11,
-                "formatado": "9,11",
+                "valor": 9.45,
+                "formatado": "9,45",
                 "unidade": "numero"
               },
               {
@@ -5188,8 +5407,8 @@
                 "unidade": "numero"
               },
               {
-                "valor": 4.34,
-                "formatado": "4,34",
+                "valor": 4.89,
+                "formatado": "4,89",
                 "unidade": "numero"
               }
             ]
@@ -5198,8 +5417,8 @@
             "titulo": "Transferências da União em destaque | FMP",
             "metricas": [
               {
-                "valor": 54.82,
-                "formatado": "54,82",
+                "valor": 59.19,
+                "formatado": "59,19",
                 "unidade": "numero"
               },
               {
@@ -5208,29 +5427,28 @@
                 "unidade": "numero"
               },
               {
-                "valor": 4.2,
-                "formatado": "4,20",
+                "valor": 4.76,
+                "formatado": "4,76",
                 "unidade": "numero"
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/viana/receitas_2026.jpg"
+        ]
       },
       "despesas": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/viana/gestaoOrcamentaria/despesas",
         "quadros": [
           {
-            "titulo": "Despesa Liquidada | R$ 431,51M",
+            "titulo": "Despesa Liquidada | R$ 470,24M",
             "metricas": [
               {
-                "valor": 431.51,
-                "formatado": "R$ 431,51",
+                "valor": 470.24,
+                "formatado": "R$ 470,24",
                 "unidade": "R$"
               },
               {
-                "valor": 2.06,
-                "formatado": "2,06%",
+                "valor": 2.01,
+                "formatado": "2,01%",
                 "unidade": "%"
               },
               {
@@ -5239,18 +5457,18 @@
                 "unidade": "numero"
               },
               {
-                "valor": 5.42,
-                "formatado": "R$5,42",
+                "valor": 5.91,
+                "formatado": "R$5,91",
                 "unidade": "R$"
               },
               {
-                "valor": 5.05,
-                "formatado": "R$5,05",
+                "valor": 5.64,
+                "formatado": "R$5,64",
                 "unidade": "R$"
               },
               {
-                "valor": 45.0,
-                "formatado": "45",
+                "valor": 49.0,
+                "formatado": "49",
                 "unidade": "numero"
               }
             ]
@@ -5259,8 +5477,8 @@
             "titulo": "Despesas em destaque | Diárias",
             "metricas": [
               {
-                "valor": 75.7,
-                "formatado": "75,70",
+                "valor": 77.13,
+                "formatado": "77,13",
                 "unidade": "numero"
               },
               {
@@ -5269,29 +5487,28 @@
                 "unidade": "numero"
               },
               {
-                "valor": 60.4,
-                "formatado": "60,40",
+                "valor": 65.96,
+                "formatado": "65,96",
                 "unidade": "numero"
               },
               {
-                "valor": 19.15,
-                "formatado": "19,15",
+                "valor": 20.25,
+                "formatado": "20,25",
                 "unidade": "numero"
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/viana/despesas_2026.jpg"
+        ]
       },
       "dividaConsolidada": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/viana/gestaoFiscal/endividamento",
         "quadros": [
           {
-            "titulo": "Limite da LRF | -20,26%",
+            "titulo": "Limite da LRF | -20,64%",
             "metricas": [
               {
-                "valor": -20.26,
-                "formatado": "-20,26%",
+                "valor": -20.64,
+                "formatado": "-20,64%",
                 "unidade": "%"
               },
               {
@@ -5316,18 +5533,17 @@
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/viana/dividaConsolidada_2026.jpg"
+        ]
       },
       "fundeb": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/viana/gestaoFiscal/educacaoFundeb",
         "quadros": [
           {
-            "titulo": "Aplicação no Magistério | 77,06%",
+            "titulo": "Fundeb - Profissionais Educação Básica | 74,56%",
             "metricas": [
               {
-                "valor": 77.06,
-                "formatado": "77,06%",
+                "valor": 74.56,
+                "formatado": "74,56%",
                 "unidade": "%"
               },
               {
@@ -5336,13 +5552,13 @@
                 "unidade": "%"
               },
               {
-                "valor": 100.41,
-                "formatado": "R$100,41",
+                "valor": 110.22,
+                "formatado": "R$ 110,22",
                 "unidade": "R$"
               },
               {
-                "valor": 77.38,
-                "formatado": "R$77,38",
+                "valor": 82.18,
+                "formatado": "R$ 82,18",
                 "unidade": "R$"
               },
               {
@@ -5351,14 +5567,177 @@
                 "unidade": "%"
               }
             ]
+          },
+          {
+            "titulo": "74,56% | 70%",
+            "metricas": [
+              {
+                "valor": 74.56,
+                "formatado": "74,56%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - VAAT - Despesa de Capital | 19,76%",
+            "metricas": [
+              {
+                "valor": 19.76,
+                "formatado": "19,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 1521488.9,
+                "formatado": "R$ 1.521.488,90",
+                "unidade": "R$"
+              },
+              {
+                "valor": 1154976.22,
+                "formatado": "R$ 1.154.976,22",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "19,76% | 15%",
+            "metricas": [
+              {
+                "valor": 19.76,
+                "formatado": "19,76%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 1521488.9,
+                "formatado": "R$ 1.521.488,90",
+                "unidade": "R$"
+              },
+              {
+                "valor": 1154976.22,
+                "formatado": "R$ 1.154.976,22",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - VAAT - Educação Infantil | 89,17%",
+            "metricas": [
+              {
+                "valor": 89.17,
+                "formatado": "89,17%",
+                "unidade": "%"
+              },
+              {
+                "valor": 49.57,
+                "formatado": "49,57%",
+                "unidade": "%"
+              },
+              {
+                "valor": 6865809.29,
+                "formatado": "R$ 6.865.809,29",
+                "unidade": "R$"
+              },
+              {
+                "valor": 3816811.42,
+                "formatado": "R$ 3.816.811,42",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "89,17% | 49,57%",
+            "metricas": [
+              {
+                "valor": 89.17,
+                "formatado": "89,17%",
+                "unidade": "%"
+              },
+              {
+                "valor": 49.57,
+                "formatado": "49,57%",
+                "unidade": "%"
+              },
+              {
+                "valor": 6865809.29,
+                "formatado": "R$ 6.865.809,29",
+                "unidade": "R$"
+              },
+              {
+                "valor": 3816811.42,
+                "formatado": "R$ 3.816.811,42",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - Educação em Tempo Integral | 0,00%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 4408935.54,
+                "formatado": "R$ 4.408.935,54",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "0,00% | 4%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 4408935.54,
+                "formatado": "R$ 4.408.935,54",
+                "unidade": "R$"
+              }
+            ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/viana/fundeb_2026.jpg"
+        ]
       },
       "receitaCorrenteLiquida": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/viana/gestaoFiscal/receitaCorrenteLiquida",
-        "quadros": [],
-        "print_auditoria": "prints_edicao_impressa/viana/receitaCorrenteLiquida_2026.jpg"
+        "quadros": []
       }
     }
   }

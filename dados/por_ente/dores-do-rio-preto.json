@@ -4884,31 +4884,6 @@
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/dores-do-rio-preto/visaoGeral",
         "quadros": [
           {
-            "titulo": "Receita X Despesa | Receita prevista",
-            "metricas": [
-              {
-                "valor": 65.5,
-                "formatado": "65,50",
-                "unidade": "numero"
-              },
-              {
-                "valor": 64.65,
-                "formatado": "64,65",
-                "unidade": "numero"
-              },
-              {
-                "valor": 65.5,
-                "formatado": "65,50",
-                "unidade": "numero"
-              },
-              {
-                "valor": 56.16,
-                "formatado": "56,16",
-                "unidade": "numero"
-              }
-            ]
-          },
-          {
             "titulo": "Obrigações junto ao TCE-ES | 2024",
             "metricas": [
               {
@@ -5009,41 +4984,16 @@
             ]
           },
           {
-            "titulo": "Saúde | 16,98%",
+            "titulo": "Educação | 26,92%",
             "metricas": [
               {
-                "valor": 16.98,
-                "formatado": "16,98%",
+                "valor": 26.92,
+                "formatado": "26,92%",
                 "unidade": "%"
               },
               {
-                "valor": 15.0,
-                "formatado": "15%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "16,98% | 15%",
-            "metricas": [
-              {
-                "valor": 16.98,
-                "formatado": "16,98%",
-                "unidade": "%"
-              },
-              {
-                "valor": 15.0,
-                "formatado": "15%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "Educação | 26,59%",
-            "metricas": [
-              {
-                "valor": 26.59,
-                "formatado": "26,59%",
+                "valor": 25.0,
+                "formatado": "25%",
                 "unidade": "%"
               },
               {
@@ -5054,11 +5004,11 @@
             ]
           },
           {
-            "titulo": "26,59% | 25%",
+            "titulo": "26,92% | 25%",
             "metricas": [
               {
-                "valor": 26.59,
-                "formatado": "26,59%",
+                "valor": 26.92,
+                "formatado": "26,92%",
                 "unidade": "%"
               },
               {
@@ -5069,11 +5019,271 @@
             ]
           },
           {
-            "titulo": "Pessoal - Consolidado | 42,75%",
+            "titulo": "Fundeb - Profissionais Educação Básica | 83,68%",
             "metricas": [
               {
-                "valor": 42.75,
-                "formatado": "42,75%",
+                "valor": 83.68,
+                "formatado": "83,68%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              },
+              {
+                "valor": 9.73,
+                "formatado": "R$ 9,73",
+                "unidade": "R$"
+              },
+              {
+                "valor": 8.14,
+                "formatado": "R$ 8,14",
+                "unidade": "R$"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "83,68% | 70%",
+            "metricas": [
+              {
+                "valor": 83.68,
+                "formatado": "83,68%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - VAAT - Despesa de capital | 0,00%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 232604.26,
+                "formatado": "R$ 232.604,26",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "0,00% | 15%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 232604.26,
+                "formatado": "R$ 232.604,26",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - VAAT - Educação infantil | 37,12%",
+            "metricas": [
+              {
+                "valor": 37.12,
+                "formatado": "37,12%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.61,
+                "formatado": "53,61%",
+                "unidade": "%"
+              },
+              {
+                "valor": 575542.49,
+                "formatado": "R$ 575.542,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 831327.62,
+                "formatado": "R$ 831.327,62",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "37,12% | 53,61%",
+            "metricas": [
+              {
+                "valor": 37.12,
+                "formatado": "37,12%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.61,
+                "formatado": "53,61%",
+                "unidade": "%"
+              },
+              {
+                "valor": 575542.49,
+                "formatado": "R$ 575.542,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 831327.62,
+                "formatado": "R$ 831.327,62",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Fundeb - Tempo integral | 1,03%",
+            "metricas": [
+              {
+                "valor": 1.03,
+                "formatado": "1,03%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 100000.0,
+                "formatado": "R$ 100.000,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 389159.95,
+                "formatado": "R$ 389.159,95",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "1,03% | 4%",
+            "metricas": [
+              {
+                "valor": 1.03,
+                "formatado": "1,03%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 100000.0,
+                "formatado": "R$ 100.000,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 389159.95,
+                "formatado": "R$ 389.159,95",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Saúde | 16,84%",
+            "metricas": [
+              {
+                "valor": 16.84,
+                "formatado": "16,84%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "16,84% | 15%",
+            "metricas": [
+              {
+                "valor": 16.84,
+                "formatado": "16,84%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Pessoal - Consolidado | 43,56%",
+            "metricas": [
+              {
+                "valor": 43.56,
+                "formatado": "43,56%",
+                "unidade": "%"
+              },
+              {
+                "valor": 54.0,
+                "formatado": "54%",
+                "unidade": "%"
+              },
+              {
+                "valor": 57.0,
+                "formatado": "57%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60.0,
+                "formatado": "60%",
+                "unidade": "%"
+              },
+              {
+                "valor": 60.0,
+                "formatado": "60%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "43,56% | 54%",
+            "metricas": [
+              {
+                "valor": 43.56,
+                "formatado": "43,56%",
                 "unidade": "%"
               },
               {
@@ -5094,11 +5304,21 @@
             ]
           },
           {
-            "titulo": "42,75% | 54%",
+            "titulo": "Pessoal - Executivo | 41,81%",
             "metricas": [
               {
-                "valor": 42.75,
-                "formatado": "42,75%",
+                "valor": 41.81,
+                "formatado": "41,81%",
+                "unidade": "%"
+              },
+              {
+                "valor": 48.6,
+                "formatado": "48,6%",
+                "unidade": "%"
+              },
+              {
+                "valor": 51.3,
+                "formatado": "51,3%",
                 "unidade": "%"
               },
               {
@@ -5107,23 +5327,18 @@
                 "unidade": "%"
               },
               {
-                "valor": 57.0,
-                "formatado": "57%",
-                "unidade": "%"
-              },
-              {
-                "valor": 60.0,
-                "formatado": "60%",
+                "valor": 54.0,
+                "formatado": "54%",
                 "unidade": "%"
               }
             ]
           },
           {
-            "titulo": "Pessoal - Executivo | 41,00%",
+            "titulo": "41,81% | 48,6%",
             "metricas": [
               {
-                "valor": 41.0,
-                "formatado": "41,00%",
+                "valor": 41.81,
+                "formatado": "41,81%",
                 "unidade": "%"
               },
               {
@@ -5144,36 +5359,41 @@
             ]
           },
           {
-            "titulo": "41,00% | 48,6%",
+            "titulo": "Pessoal - Legislativo | 1,75%",
             "metricas": [
               {
-                "valor": 41.0,
-                "formatado": "41,00%",
+                "valor": 1.75,
+                "formatado": "1,75%",
                 "unidade": "%"
               },
               {
-                "valor": 48.6,
-                "formatado": "48,6%",
+                "valor": 5.4,
+                "formatado": "5,4%",
                 "unidade": "%"
               },
               {
-                "valor": 51.3,
-                "formatado": "51,3%",
+                "valor": 5.7,
+                "formatado": "5,7%",
                 "unidade": "%"
               },
               {
-                "valor": 54.0,
-                "formatado": "54%",
+                "valor": 6.0,
+                "formatado": "6%",
+                "unidade": "%"
+              },
+              {
+                "valor": 6.0,
+                "formatado": "6%",
                 "unidade": "%"
               }
             ]
           },
           {
-            "titulo": "Pessoal - Legislativo | 1,76%",
+            "titulo": "1,75% | 5,4%",
             "metricas": [
               {
-                "valor": 1.76,
-                "formatado": "1,76%",
+                "valor": 1.75,
+                "formatado": "1,75%",
                 "unidade": "%"
               },
               {
@@ -5194,36 +5414,11 @@
             ]
           },
           {
-            "titulo": "1,76% | 5,4%",
+            "titulo": "Desp. x receitas correntes | 87,74%",
             "metricas": [
               {
-                "valor": 1.76,
-                "formatado": "1,76%",
-                "unidade": "%"
-              },
-              {
-                "valor": 5.4,
-                "formatado": "5,4%",
-                "unidade": "%"
-              },
-              {
-                "valor": 5.7,
-                "formatado": "5,7%",
-                "unidade": "%"
-              },
-              {
-                "valor": 6.0,
-                "formatado": "6%",
-                "unidade": "%"
-              }
-            ]
-          },
-          {
-            "titulo": "Desp. x receitas correntes | 86,94%",
-            "metricas": [
-              {
-                "valor": 86.94,
-                "formatado": "86,94%",
+                "valor": 87.74,
+                "formatado": "87,74%",
                 "unidade": "%"
               },
               {
@@ -5244,11 +5439,11 @@
             ]
           },
           {
-            "titulo": "86,94% | 85%",
+            "titulo": "87,74% | 85%",
             "metricas": [
               {
-                "valor": 86.94,
-                "formatado": "86,94%",
+                "valor": 87.74,
+                "formatado": "87,74%",
                 "unidade": "%"
               },
               {
@@ -5264,11 +5459,11 @@
             ]
           },
           {
-            "titulo": "Dívida Consolidada Líquida | -29,60%",
+            "titulo": "Dívida Consolidada Líquida | -28,08%",
             "metricas": [
               {
-                "valor": -29.6,
-                "formatado": "-29,60%",
+                "valor": -28.08,
+                "formatado": "-28,08%",
                 "unidade": "%"
               },
               {
@@ -5294,11 +5489,11 @@
             ]
           },
           {
-            "titulo": "-29,60% | 108%",
+            "titulo": "-28,08% | 108%",
             "metricas": [
               {
-                "valor": -29.6,
-                "formatado": "-29,60%",
+                "valor": -28.08,
+                "formatado": "-28,08%",
                 "unidade": "%"
               },
               {
@@ -5318,18 +5513,17 @@
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/dores-do-rio-preto/visaoGeral_2026.jpg"
+        ]
       },
       "receitas": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/dores-do-rio-preto/gestaoOrcamentaria/receitas",
         "quadros": [
           {
-            "titulo": "Receitas Arrecadadas | R$ 64,65M",
+            "titulo": "Receitas Arrecadadas | R$ 70,10M",
             "metricas": [
               {
-                "valor": 64.65,
-                "formatado": "R$ 64,65",
+                "valor": 70.1,
+                "formatado": "R$ 70,10",
                 "unidade": "R$"
               },
               {
@@ -5343,18 +5537,18 @@
                 "unidade": "numero"
               },
               {
-                "valor": 9.34,
-                "formatado": "R$9,34",
+                "valor": 10.13,
+                "formatado": "R$10,13",
                 "unidade": "R$"
               },
               {
-                "valor": 4.8,
-                "formatado": "R$4,80",
+                "valor": 5.19,
+                "formatado": "R$5,19",
                 "unidade": "R$"
               },
               {
-                "valor": 9.0,
-                "formatado": "9",
+                "valor": 10.0,
+                "formatado": "10",
                 "unidade": "numero"
               }
             ]
@@ -5363,18 +5557,18 @@
             "titulo": "Receitas próprias do Município em destaque | IPTU",
             "metricas": [
               {
-                "valor": 469.01,
-                "formatado": "469,01",
+                "valor": 541.74,
+                "formatado": "541,74",
                 "unidade": "numero"
               },
               {
-                "valor": 262.47,
-                "formatado": "262,47",
+                "valor": 322.89,
+                "formatado": "322,89",
                 "unidade": "numero"
               },
               {
-                "valor": 1.08,
-                "formatado": "1,08",
+                "valor": 1.2,
+                "formatado": "1,20",
                 "unidade": "numero"
               }
             ]
@@ -5383,23 +5577,23 @@
             "titulo": "Transferências do Estado em destaque | ICMS",
             "metricas": [
               {
-                "valor": 14.14,
-                "formatado": "14,14",
+                "valor": 15.6,
+                "formatado": "15,60",
                 "unidade": "numero"
               },
               {
-                "valor": 2.32,
-                "formatado": "2,32",
+                "valor": 2.43,
+                "formatado": "2,43",
                 "unidade": "numero"
               },
               {
-                "valor": 4.4,
-                "formatado": "4,40",
+                "valor": 4.54,
+                "formatado": "4,54",
                 "unidade": "numero"
               },
               {
-                "valor": 442.38,
-                "formatado": "442,38",
+                "valor": 498.38,
+                "formatado": "498,38",
                 "unidade": "numero"
               }
             ]
@@ -5408,34 +5602,33 @@
             "titulo": "Transferências da União em destaque | FMP",
             "metricas": [
               {
-                "valor": 12.65,
-                "formatado": "12,65",
+                "valor": 13.66,
+                "formatado": "13,66",
                 "unidade": "numero"
               },
               {
-                "valor": 403.84,
-                "formatado": "403,84",
+                "valor": 595.4,
+                "formatado": "595,40",
                 "unidade": "numero"
               },
               {
-                "valor": 2.34,
-                "formatado": "2,34",
+                "valor": 2.63,
+                "formatado": "2,63",
                 "unidade": "numero"
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/dores-do-rio-preto/receitas_2026.jpg"
+        ]
       },
       "despesas": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/dores-do-rio-preto/gestaoOrcamentaria/despesas",
         "quadros": [
           {
-            "titulo": "Despesa Liquidada | R$ 56,16M",
+            "titulo": "Despesa Liquidada | R$ 62,17M",
             "metricas": [
               {
-                "valor": 56.16,
-                "formatado": "R$ 56,16",
+                "valor": 62.17,
+                "formatado": "R$ 62,17",
                 "unidade": "R$"
               },
               {
@@ -5449,13 +5642,13 @@
                 "unidade": "numero"
               },
               {
-                "valor": 8.12,
-                "formatado": "R$8,12",
+                "valor": 8.99,
+                "formatado": "R$8,99",
                 "unidade": "R$"
               },
               {
-                "valor": 5.05,
-                "formatado": "R$5,05",
+                "valor": 5.64,
+                "formatado": "R$5,64",
                 "unidade": "R$"
               },
               {
@@ -5469,39 +5662,38 @@
             "titulo": "Despesas em destaque | Diárias",
             "metricas": [
               {
-                "valor": 636.8,
-                "formatado": "636,80",
+                "valor": 705.62,
+                "formatado": "705,62",
                 "unidade": "numero"
               },
               {
-                "valor": 730.33,
-                "formatado": "730,33",
+                "valor": 1.02,
+                "formatado": "1,02",
                 "unidade": "numero"
               },
               {
-                "valor": 6.7,
-                "formatado": "6,70",
+                "valor": 6.88,
+                "formatado": "6,88",
                 "unidade": "numero"
               },
               {
-                "valor": 5.3,
-                "formatado": "5,30",
+                "valor": 5.93,
+                "formatado": "5,93",
                 "unidade": "numero"
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/dores-do-rio-preto/despesas_2026.jpg"
+        ]
       },
       "dividaConsolidada": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/dores-do-rio-preto/gestaoFiscal/endividamento",
         "quadros": [
           {
-            "titulo": "Limite da LRF | -29,60%",
+            "titulo": "Limite da LRF | -28,08%",
             "metricas": [
               {
-                "valor": -29.6,
-                "formatado": "-29,60%",
+                "valor": -28.08,
+                "formatado": "-28,08%",
                 "unidade": "%"
               },
               {
@@ -5526,18 +5718,17 @@
               }
             ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/dores-do-rio-preto/dividaConsolidada_2026.jpg"
+        ]
       },
       "fundeb": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/dores-do-rio-preto/gestaoFiscal/educacaoFundeb",
         "quadros": [
           {
-            "titulo": "Aplicação no Magistério | 81,59%",
+            "titulo": "Fundeb - Profissionais Educação Básica | 83,68%",
             "metricas": [
               {
-                "valor": 81.59,
-                "formatado": "81,59%",
+                "valor": 83.68,
+                "formatado": "83,68%",
                 "unidade": "%"
               },
               {
@@ -5546,13 +5737,13 @@
                 "unidade": "%"
               },
               {
-                "valor": 8.82,
-                "formatado": "R$8,82",
+                "valor": 9.73,
+                "formatado": "R$ 9,73",
                 "unidade": "R$"
               },
               {
-                "valor": 7.2,
-                "formatado": "R$7,20",
+                "valor": 8.14,
+                "formatado": "R$ 8,14",
                 "unidade": "R$"
               },
               {
@@ -5561,14 +5752,177 @@
                 "unidade": "%"
               }
             ]
+          },
+          {
+            "titulo": "83,68% | 70%",
+            "metricas": [
+              {
+                "valor": 83.68,
+                "formatado": "83,68%",
+                "unidade": "%"
+              },
+              {
+                "valor": 70.0,
+                "formatado": "70%",
+                "unidade": "%"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - VAAT - Despesa de Capital | 0,00%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 232604.26,
+                "formatado": "R$ 232.604,26",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "0,00% | 15%",
+            "metricas": [
+              {
+                "valor": 0.0,
+                "formatado": "0,00%",
+                "unidade": "%"
+              },
+              {
+                "valor": 15.0,
+                "formatado": "15%",
+                "unidade": "%"
+              },
+              {
+                "valor": 0.0,
+                "formatado": "R$ 0,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 232604.26,
+                "formatado": "R$ 232.604,26",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - VAAT - Educação Infantil | 37,12%",
+            "metricas": [
+              {
+                "valor": 37.12,
+                "formatado": "37,12%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.61,
+                "formatado": "53,61%",
+                "unidade": "%"
+              },
+              {
+                "valor": 575542.49,
+                "formatado": "R$ 575.542,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 831327.62,
+                "formatado": "R$ 831.327,62",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "37,12% | 53,61%",
+            "metricas": [
+              {
+                "valor": 37.12,
+                "formatado": "37,12%",
+                "unidade": "%"
+              },
+              {
+                "valor": 53.61,
+                "formatado": "53,61%",
+                "unidade": "%"
+              },
+              {
+                "valor": 575542.49,
+                "formatado": "R$ 575.542,49",
+                "unidade": "R$"
+              },
+              {
+                "valor": 831327.62,
+                "formatado": "R$ 831.327,62",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "Despesa com FUNDEB - Educação em Tempo Integral | 1,03%",
+            "metricas": [
+              {
+                "valor": 1.03,
+                "formatado": "1,03%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 100000.0,
+                "formatado": "R$ 100.000,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 389159.95,
+                "formatado": "R$ 389.159,95",
+                "unidade": "R$"
+              }
+            ]
+          },
+          {
+            "titulo": "1,03% | 4%",
+            "metricas": [
+              {
+                "valor": 1.03,
+                "formatado": "1,03%",
+                "unidade": "%"
+              },
+              {
+                "valor": 4.0,
+                "formatado": "4%",
+                "unidade": "%"
+              },
+              {
+                "valor": 100000.0,
+                "formatado": "R$ 100.000,00",
+                "unidade": "R$"
+              },
+              {
+                "valor": 389159.95,
+                "formatado": "R$ 389.159,95",
+                "unidade": "R$"
+              }
+            ]
           }
-        ],
-        "print_auditoria": "prints_edicao_impressa/dores-do-rio-preto/fundeb_2026.jpg"
+        ]
       },
       "receitaCorrenteLiquida": {
         "url_fonte": "https://paineldecontrole.tcees.tc.br/municipio/2026/dores-do-rio-preto/gestaoFiscal/receitaCorrenteLiquida",
-        "quadros": [],
-        "print_auditoria": "prints_edicao_impressa/dores-do-rio-preto/receitaCorrenteLiquida_2026.jpg"
+        "quadros": []
       }
     }
   }
