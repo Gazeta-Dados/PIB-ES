@@ -7,7 +7,7 @@ from datetime import datetime
 from playwright.async_api import async_playwright
 
 MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal")
-BLOCO_ID = os.getenv("BLOCO", "todos")  # Pode ser '1', '2', '3', '4' ou 'todos'
+BLOCO_ID = os.getenv("BLOCO", "todos")  # Pode ser '1', '2', '3', '4', '5', '6', '7', '8' ou 'todos'
 GERAR_PRINTS = os.getenv("GERAR_PRINTS", "false").lower() == "true"
 
 ANO_ATUAL = datetime.now().year
@@ -195,7 +195,6 @@ async def main():
     elif MODO_EXECUCAO == "historico_completo":
         anos_alvo = list(range(2019, ANO_ATUAL + 1))
         
-        # Divide os 78 municípios em 8 blocos equilibrados
         total_mun = len(MUNICIPIOS_ES)
         tamanho_bloco = total_mun // 8
         
@@ -255,11 +254,13 @@ async def main():
 
             for ano in anos_alvo:
                 ano_str = str(ano)
+                forcar_atualizacao_ano = (MODO_EXECUCAO == "mensal" and ano == ANO_ATUAL)
                 
                 anos_salvos = base_consolidada["entes"][slug].get("anos", {})
-                if ano_str in anos_salvos and len(anos_salvos[ano_str]) >= len(PAGINAS_ALVO):
-                    print(f"-> [CHECKPOINT] Pulando {ente['nome']} ({ano_str}) - ja coletado.")
-                    continue
+                if not forcar_atualizacao_ano:
+                    if ano_str in anos_salvos and len(anos_salvos[ano_str]) >= len(PAGINAS_ALVO):
+                        print(f"-> [CHECKPOINT] Pulando {ente['nome']} ({ano_str}) - ja coletado.")
+                        continue
 
                 print(f"--- Coletando {ente['nome']} ({ano_str}) ---")
                 
@@ -269,8 +270,9 @@ async def main():
                 dados_ano = base_consolidada["entes"][slug]["anos"][ano_str]
 
                 for chave_pagina, rota in PAGINAS_ALVO.items():
-                    if chave_pagina in dados_ano and dados_ano[chave_pagina].get("quadros"):
-                        continue
+                    if not forcar_atualizacao_ano:
+                        if chave_pagina in dados_ano and dados_ano[chave_pagina].get("quadros"):
+                            continue
 
                     dados_ano[chave_pagina] = await coletar_pagina_json(
                         context, ente["tipo"], slug, ano, chave_pagina, rota
