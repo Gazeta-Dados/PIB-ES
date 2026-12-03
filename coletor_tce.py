@@ -7,7 +7,7 @@ import unicodedata
 from datetime import datetime
 from playwright.async_api import async_playwright
 
-MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal")
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal")  # 'mensal', 'historico_completo', 'teste_rapido' ou 'apenas_tabular'
 BLOCO_ID = os.getenv("BLOCO", "todos")  # Pode ser '1' a '8' ou 'todos'
 GERAR_PRINTS = os.getenv("GERAR_PRINTS", "false").lower() == "true"
 
@@ -63,7 +63,7 @@ PAGINAS_ALVO = {
     "receitaCorrenteLiquida": "gestaoFiscal/receitaCorrenteLiquida"
 }
 
-REGEX_NUMEROS_BR = re.compile(r"(?:R\$\s*)?-?\d{1,3}(?:\.\d{3})*(?:,\d+)?%?")
+REGEX_NUMEROS_BR = re.compile(r"(?:R\$\s*)?-?\d{1,3}(?:\.\d{3})*(?:,\d+)?(?:\s*[BMKbmk])?%?")
 
 def gerar_slug(nome):
     sem_acento = "".join(c for c in unicodedata.normalize("NFD", nome) if unicodedata.category(c) != "Mn")
@@ -79,11 +79,34 @@ def converter_numero_br(texto):
         return texto
     if not isinstance(texto, str):
         return None
-    limpo = re.sub(r"[R$\s%]", "", texto).replace(".", "").replace(",", ".")
+    limpo = re.sub(r"[R$\s%BMKbmk]", "", texto).replace(".", "").replace(",", ".")
     try:
         return float(limpo)
     except ValueError:
         return None
+
+def parse_valor_com_escala_mi(texto):
+    """Converte valores com sufixo K, M ou B para milhões de reais (ou retorna float puro se for %)."""
+    if not texto:
+        return None
+    m = re.search(r"(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|\-?\d+(?:\.\d+)?)\s*([BMKbmk])?", str(texto))
+    if not m:
+        return None
+    num_str = m.group(1)
+    if "," in num_str:
+        num_str = num_str.replace(".", "").replace(",", ".")
+    try:
+        val = float(num_str)
+    except ValueError:
+        return None
+    suf = (m.group(2) or "").upper()
+    if suf == "B":
+        val *= 1000.0
+    elif suf == "M":
+        val *= 1.0
+    elif suf == "K":
+        val /= 1000.0
+    return round(val, 4)
 
 def extrair_metricas_de_texto(texto):
     encontrados = REGEX_NUMEROS_BR.findall(texto or "")
@@ -102,43 +125,113 @@ def extrair_metricas_de_texto(texto):
     return metricas
 
 def exportar_tabular(base_consolidada):
+    """Gera dados/tce_es_tabular.json e dados/tce_es_tabular.csv no formato limpo (1 linha por ente/ano)."""
     linhas = []
-    for slug, dados_ente in base_consolidada.get("entes", {}).items():
-        nome_ente = dados_ente.get("nome", slug)
-        tipo_ente = dados_ente.get("tipo", "Município")
-        codigo_ibge = MAPA_SLUG_IBGE.get(slug, "")
 
-        for ano_str, paginas in sorted(dados_ente.get("anos", {}).items()):
-            ano_int = int(ano_str) if ano_str.isdigit() else ano_str
-            for secao, conteudo_pagina in paginas.items():
-                for q_idx, quadro in enumerate(conteudo_pagina.get("quadros", []), start=1):
-                    titulo_quadro = quadro.get("titulo", f"Quadro {q_idx}")
-                    for m_idx, metrica in enumerate(quadro.get("metricas", []), start=1):
-                        linhas.append({
-                            "codigo_ibge": codigo_ibge,
-                            "ente": nome_ente,
-                            "slug": slug,
-                            "tipo": tipo_ente,
-                            "ano": ano_int,
-                            "secao": secao,
-                            "quadro": titulo_quadro,
-                            "metrica_ordem": m_idx,
-                            "valor": metrica.get("valor"),
-                            "formatado": metrica.get("formatado", ""),
-                            "unidade": metrica.get("unidade", "numero")
-                        })
+    for slug, ent in sorted(base_consolidada.get("entes", {}).items()):
+        nome = ent.get("nome", slug)
+        tipo = ent.get("tipo", "Município")
+        ibge = MAPA_SLUG_IBGE.get(slug, "")
+
+        for ano_str, pags in sorted(ent.get("anos", {}).items()):
+            ano_int = int(ano_str) if str(ano_str).isdigit() else ano_str
+            row = {
+                "codigo_ibge": ibge,
+                "ente": nome,
+                "tipo": tipo,
+                "ano": ano_int,
+                "receita_arrecadada_mi": None,
+                "despesa_liquidada_mi": None,
+                "saude_pct": None,
+                "educacao_pct": None,
+                "pessoal_consolidado_pct": None,
+                "pessoal_executivo_pct": None,
+                "pessoal_legislativo_pct": None,
+                "desp_x_rec_correntes_pct": None,
+                "divida_consolidada_liquida_pct": None,
+                "fundeb_magisterio_pct": None,
+            }
+
+            # 1. visaoGeral
+            vg = pags.get("visaoGeral", {})
+            for q in (vg.get("quadros") or vg.get("quadros_extraidos_tela") or []):
+                t = q.get("titulo", "")
+                parts = [p.strip() for p in t.split("|")]
+                if len(parts) < 2:
+                    continue
+                label, val_str = parts[0], parts[1]
+                v_num = parse_valor_com_escala_mi(val_str)
+                if label == "Saúde":
+                    row["saude_pct"] = v_num
+                elif label == "Educação":
+                    row["educacao_pct"] = v_num
+                elif label == "Pessoal - Consolidado":
+                    row["pessoal_consolidado_pct"] = v_num
+                elif label == "Pessoal - Executivo":
+                    row["pessoal_executivo_pct"] = v_num
+                elif label == "Pessoal - Legislativo":
+                    row["pessoal_legislativo_pct"] = v_num
+                elif label == "Desp. x receitas correntes":
+                    row["desp_x_rec_correntes_pct"] = v_num
+                elif label == "Dívida Consolidada Líquida":
+                    row["divida_consolidada_liquida_pct"] = v_num
+
+            # 2. receitas (prioriza valor exato da API se existir; senão usa quadro com escala B/M/K)
+            rec = pags.get("receitas", {})
+            for k_api, v_api in rec.get("series_api", {}).items():
+                if "GetSumario" in k_api and isinstance(v_api, dict) and v_api.get("valor") is not None:
+                    row["receita_arrecadada_mi"] = round(float(v_api["valor"]) / 1_000_000.0, 4)
+                    break
+            if row["receita_arrecadada_mi"] is None:
+                for q in (rec.get("quadros") or rec.get("quadros_extraidos_tela") or []):
+                    parts = [p.strip() for p in q.get("titulo", "").split("|")]
+                    if len(parts) >= 2 and parts[0] == "Receitas Arrecadadas":
+                        row["receita_arrecadada_mi"] = parse_valor_com_escala_mi(parts[1])
+                        break
+
+            # 3. despesas (prioriza valor exato da API se existir; senão usa quadro com escala B/M/K)
+            desp = pags.get("despesas", {})
+            for k_api, v_api in desp.get("series_api", {}).items():
+                if "GetSumarioLiquidada" in k_api and isinstance(v_api, dict) and v_api.get("valor") is not None:
+                    row["despesa_liquidada_mi"] = round(float(v_api["valor"]) / 1_000_000.0, 4)
+                    break
+            if row["despesa_liquidada_mi"] is None:
+                for q in (desp.get("quadros") or desp.get("quadros_extraidos_tela") or []):
+                    parts = [p.strip() for p in q.get("titulo", "").split("|")]
+                    if len(parts) >= 2 and parts[0].lower() == "despesa liquidada":
+                        row["despesa_liquidada_mi"] = parse_valor_com_escala_mi(parts[1])
+                        break
+
+            # 4. dividaConsolidada (fallback caso não esteja na visaoGeral)
+            if row["divida_consolidada_liquida_pct"] is None:
+                div = pags.get("dividaConsolidada", {})
+                for q in (div.get("quadros") or div.get("quadros_extraidos_tela") or []):
+                    parts = [p.strip() for p in q.get("titulo", "").split("|")]
+                    if len(parts) >= 2 and parts[0] == "Limite da LRF":
+                        row["divida_consolidada_liquida_pct"] = parse_valor_com_escala_mi(parts[1])
+                        break
+
+            # 5. fundeb
+            fun = pags.get("fundeb", {})
+            for q in (fun.get("quadros") or fun.get("quadros_extraidos_tela") or []):
+                parts = [p.strip() for p in q.get("titulo", "").split("|")]
+                if len(parts) >= 2 and parts[0] == "Aplicação no Magistério":
+                    row["fundeb_magisterio_pct"] = parse_valor_com_escala_mi(parts[1])
+                    break
+
+            linhas.append(row)
 
     with open(ARQUIVO_JSON_TABULAR, "w", encoding="utf-8") as f:
-        json.dump(linhas, f, ensure_ascii=False)
+        json.dump(linhas, f, ensure_ascii=False, indent=2)
 
     if linhas:
         colunas = list(linhas[0].keys())
         with open(ARQUIVO_CSV_TABULAR, "w", encoding="utf-8-sig", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=colunas, delimiter=";")
+            writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",")
             writer.writeheader()
             writer.writerows(linhas)
 
-    print(f"Tabular exportado: {len(linhas)} linhas em {ARQUIVO_JSON_TABULAR} e {ARQUIVO_CSV_TABULAR}")
+    print(f"Tabular limpo exportado: {len(linhas)} linhas em {ARQUIVO_JSON_TABULAR} e {ARQUIVO_CSV_TABULAR}")
 
 async def coletar_pagina_json(context, tipo_ente, slug_ente, ano, chave_pagina, rota):
     tirar_print = GERAR_PRINTS and (ano == ANO_ATUAL)
@@ -243,6 +336,12 @@ async def main():
     else:
         base_consolidada = {"ultima_atualizacao": "", "entes": {}}
 
+    # Modo rápido apenas para reprocessar o JSON consolidado já existente em CSV + JSON tabular
+    if MODO_EXECUCAO == "apenas_tabular":
+        print("MODO APENAS_TABULAR: Gerando JSON e CSV tabulares a partir dos dados já coletados...")
+        exportar_tabular(base_consolidada)
+        return
+
     if MODO_EXECUCAO == "teste_rapido":
         print("MODO TESTE RAPIDO: Coletando Estado do ES e Afonso Claudio (2025 e 2026)...")
         anos_alvo = [2025, ANO_ATUAL]
@@ -252,7 +351,6 @@ async def main():
         ]
     elif MODO_EXECUCAO == "historico_completo":
         anos_alvo = list(range(2019, ANO_ATUAL + 1))
-        
         total_mun = len(MUNICIPIOS_ES)
         tamanho_bloco = total_mun // 8
         
@@ -349,7 +447,7 @@ async def main():
         await browser.close()
 
     exportar_tabular(base_consolidada)
-    print(f"Concluido! JSON salvo em: {ARQUIVO_JSON_CONSOLIDADO}")
+    print(f"Concluido! Arquivos salvos em: {ARQUIVO_JSON_CONSOLIDADO}, {ARQUIVO_JSON_TABULAR} e {ARQUIVO_CSV_TABULAR}")
 
 if __name__ == "__main__":
     asyncio.run(main())
