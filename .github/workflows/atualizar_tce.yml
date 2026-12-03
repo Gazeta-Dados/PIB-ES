@@ -15,6 +15,7 @@ on:
           - teste_rapido
           - historico_completo
           - mensal
+          - apenas_tabular
       bloco:
         description: 'Qual bloco de municípios rodar (se histórico completo)?'
         required: true
