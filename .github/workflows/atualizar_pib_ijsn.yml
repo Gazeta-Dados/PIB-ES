@@ -39,6 +39,8 @@ jobs:
           playwright install-deps chromium
 
       - name: 4. Executar Coletor PIB Estadual
+        env:
+          MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
         run: python coletor_ijsn_pib_estadual.py
 
       - name: 5. Executar Coletor PIB Trimestral
