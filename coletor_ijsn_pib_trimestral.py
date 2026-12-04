@@ -66,8 +66,30 @@ def normalizar_numero(val):
         return None
 
 
+def carregar_json(caminho, padrao):
+    if os.path.exists(caminho):
+        with open(caminho, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return padrao
+
+
+def salvar_json(caminho, dados):
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=2)
+
+
+def salvar_csv(caminho, registros):
+    if not registros:
+        return
+    colunas = list(registros[0].keys())
+    with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",")
+        writer.writeheader()
+        for r in registros:
+            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
+
+
 def extrair_ano_trimestre(texto):
-    """Identifica ano (ex.: 2026) e trimestre (1T..4T) em rótulos como '2026.2', '2º Trim/2026', 'II Trim 2025' ou '2026 - 1T'."""
     t = limpar_texto(texto)
     if not t:
         return None, ""
@@ -76,12 +98,10 @@ def extrair_ano_trimestre(texto):
     ano = int(m_ano.group(1)) if m_ano else None
 
     trim = ""
-    # Formatos tipo 2026.2, 2026/2, 2026-2 ou 2026T2
     m_ano_ponto = re.search(r"\b(?:19\d{2}|20\d{2})[./\-_T\s]+([1-4])(?:º|°|T|ºT)?\b", t, re.I)
     if m_ano_ponto:
         trim = f"{m_ano_ponto.group(1)}T"
     else:
-        # Formatos tipo 1T26, 2º Trimestre, 3° T, I Trim, IV Trim
         m_num = re.search(r"\b([1-4])\s*(?:º|°)?\s*(?:T(?:rim(?:estre)?)?)\b", t, re.I)
         if m_num:
             trim = f"{m_num.group(1)}T"
@@ -255,13 +275,16 @@ def extrair_tabular_trimestral(doc_bruto):
                 col_cab = cabecalhos.get(c_idx, f"Coluna_{c_idx + 1}")
                 ano_col, trim_col = extrair_ano_trimestre(col_cab)
 
-                # Ignora célula que seja apenas o rótulo numérico de ano na própria linha de cabeçalho
                 if ano_col and limpar_texto(val) == str(ano_col) and r_idx < primeira_num:
                     continue
 
                 ano_final = ano_col or ano_linha
                 trim_final = trim_col or trim_linha
-                competencia = f"{ano_final}-{trim_final}" if (ano_final and trim_final) else (str(ano_final) if ano_final else trim_final)
+                competencia = (
+                    f"{ano_final}-{trim_final}"
+                    if (ano_final and trim_final)
+                    else (str(ano_final) if ano_final else trim_final)
+                )
 
                 registros.append({
                     "data_publicacao": data_pub,
@@ -283,26 +306,58 @@ def extrair_tabular_trimestral(doc_bruto):
     return registros
 
 
-def salvar_csv(caminho, registros):
-    if not registros:
-        return
-    colunas = list(registros[0].keys())
-    with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",")
-        writer.writeheader()
-        for r in registros:
-            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
+def chave_registro_trimestral(reg):
+    return (
+        limpar_texto(reg.get("guia")),
+        limpar_texto(reg.get("indicador_ou_atividade")),
+        limpar_texto(reg.get("cabecalho_coluna")),
+        str(reg.get("ano") or ""),
+        limpar_texto(reg.get("trimestre")),
+    )
+
+
+def mesclar_tabular_preservando_historico(registros_novos):
+    existentes = carregar_json(ARQUIVO_TABULAR_JSON, [])
+    mapa = {}
+
+    for r in existentes:
+        mapa[chave_registro_trimestral(r)] = r
+
+    for r in registros_novos:
+        mapa[chave_registro_trimestral(r)] = r
+
+    consolidado = list(mapa.values())
+    consolidado.sort(
+        key=lambda x: (
+            x.get("guia_ordem") or 999,
+            x.get("ano") or 0,
+            x.get("trimestre") or "",
+            x.get("linha_excel") or 0,
+            x.get("coluna_excel") or 0,
+        )
+    )
+    return consolidado
 
 
 async def main():
-    if MODO_EXECUCAO == "apenas_tabular" and os.path.exists(ARQUIVO_BRUTO):
-        with open(ARQUIVO_BRUTO, "r", encoding="utf-8") as f:
-            doc_bruto = json.load(f)
-        registros = extrair_tabular_trimestral(doc_bruto)
-        with open(ARQUIVO_TABULAR_JSON, "w", encoding="utf-8") as f:
-            json.dump(registros, f, ensure_ascii=False, indent=2)
-        salvar_csv(ARQUIVO_TABULAR_CSV, registros)
-        print(f"[PIB TRIMESTRAL] Tabular regerado: {len(registros)} registros.")
+    base_bruta = carregar_json(
+        ARQUIVO_BRUTO,
+        {
+            "ultima_atualizacao": "",
+            "ultimo_arquivo": {},
+            "historico_arquivos": {},
+        },
+    )
+
+    if MODO_EXECUCAO == "apenas_tabular":
+        ultimo = base_bruta.get("ultimo_arquivo") or {}
+        if not ultimo.get("guias") and base_bruta.get("historico_arquivos"):
+            ultimo = list(base_bruta["historico_arquivos"].values())[-1]
+        novos = extrair_tabular_trimestral(ultimo) if ultimo.get("guias") else []
+        consolidado = mesclar_tabular_preservando_historico(novos)
+        salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
+        salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
+        print(f"[PIB TRIMESTRAL] Tabular regerado com histórico preservado: {len(consolidado)} registros.")
         return
 
     meta = await localizar_planilha_pib_trimestral()
@@ -311,40 +366,37 @@ async def main():
     conteudo = resp.content
     sha256 = hashlib.sha256(conteudo).hexdigest()
 
-    if os.path.exists(ARQUIVO_BRUTO):
-        with open(ARQUIVO_BRUTO, "r", encoding="utf-8") as f:
-            bruto_anterior = json.load(f)
-        if bruto_anterior.get("sha256") == sha256 and bruto_anterior.get("guias"):
-            print(f"[PIB TRIMESTRAL] Planilha sem alterações ({meta['data_publicacao']}). Regerando tabulares...")
-            registros = extrair_tabular_trimestral(bruto_anterior)
-            with open(ARQUIVO_TABULAR_JSON, "w", encoding="utf-8") as f:
-                json.dump(registros, f, ensure_ascii=False, indent=2)
-            salvar_csv(ARQUIVO_TABULAR_CSV, registros)
-            return
+    hist = base_bruta.setdefault("historico_arquivos", {})
+    if sha256 in hist and hist[sha256].get("guias"):
+        doc_bruto = hist[sha256]
+        print(f"[PIB TRIMESTRAL] Planilha sem alterações ({meta['data_publicacao']}). Preservando histórico.")
+    else:
+        guias = ler_todas_as_guias(conteudo, meta["url"])
+        doc_bruto = {
+            "coletado_em": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "data_publicacao": meta["data_publicacao"],
+            "titulo": meta["titulo"],
+            "contexto": meta["contexto"],
+            "url": meta["url"],
+            "sha256": sha256,
+            "total_guias": len(guias),
+            "guias": guias,
+        }
+        hist[sha256] = doc_bruto
 
-    guias = ler_todas_as_guias(conteudo, meta["url"])
-    doc_bruto = {
-        "ultima_atualizacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "data_publicacao": meta["data_publicacao"],
-        "titulo": meta["titulo"],
-        "contexto": meta["contexto"],
-        "url": meta["url"],
-        "sha256": sha256,
-        "total_guias": len(guias),
-        "guias": guias,
-    }
+    base_bruta["ultima_atualizacao"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    base_bruta["ultimo_arquivo"] = doc_bruto
+    salvar_json(ARQUIVO_BRUTO, base_bruta)
 
-    with open(ARQUIVO_BRUTO, "w", encoding="utf-8") as f:
-        json.dump(doc_bruto, f, ensure_ascii=False, indent=2)
-
-    registros = extrair_tabular_trimestral(doc_bruto)
-    with open(ARQUIVO_TABULAR_JSON, "w", encoding="utf-8") as f:
-        json.dump(registros, f, ensure_ascii=False, indent=2)
-    salvar_csv(ARQUIVO_TABULAR_CSV, registros)
+    registros_novos = extrair_tabular_trimestral(doc_bruto)
+    consolidado = mesclar_tabular_preservando_historico(registros_novos)
+    salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
+    salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
 
     print(
         f"[PIB TRIMESTRAL] Arquivo: {meta['titulo']} ({meta['data_publicacao']}) | "
-        f"Guias lidas: {len(guias)} | Registros tabulares: {len(registros)}"
+        f"Guias: {doc_bruto['total_guias']} | Novos/atualizados: {len(registros_novos)} | "
+        f"Total tabular: {len(consolidado)}"
     )
 
 
