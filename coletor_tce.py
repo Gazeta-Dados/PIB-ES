@@ -24,7 +24,7 @@ if GERAR_PRINTS:
     os.makedirs(PASTA_PRINTS, exist_ok=True)
 
 MUNICIPIOS_ES_IBGE = [
-("3200102", "Afonso Cláudio"), ("3200169", "Água Doce do Norte"), ("3200136", "Águia Branca"),
+    ("3200102", "Afonso Cláudio"), ("3200169", "Água Doce do Norte"), ("3200136", "Águia Branca"),
 ("3200201", "Alegre"), ("3200300", "Alfredo Chaves"), ("3200359", "Alto Rio Novo"),
 ("3200409", "Anchieta"), ("3200508", "Apiacá"), ("3200607", "Aracruz"),
 ("3200706", "Atílio Vivácqua"), ("3200805", "Baixo Guandu"), ("3200904", "Barra de São Francisco"),
