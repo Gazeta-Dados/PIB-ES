@@ -25,7 +25,6 @@ URLS_IJSN = {
     "pib_estadual": "https://ijsn.es.gov.br/publicacoes/cadernos/pib-estadual",
 }
 
-# Arquivos separados por tema: PIB Trimestral vs. PIB Estadual
 ARQUIVO_BRUTO_TRIMESTRAL = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_bruto.json")
 ARQUIVO_TABULAR_TRIMESTRAL_JSON = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_tabular.json")
 ARQUIVO_TABULAR_TRIMESTRAL_CSV = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_tabular.csv")
@@ -57,6 +56,13 @@ def salvar_json(caminho, dados):
 
 def salvar_csv(caminho, registros):
     if not registros:
+        with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow([
+                "tema", "ano_edicao", "data_publicacao", "arquivo_origem", "url_arquivo",
+                "aba", "linha_excel", "coluna_excel", "rotulo_linha", "cabecalho_coluna",
+                "ano", "trimestre", "valor_bruto", "valor_numerico"
+            ])
         return
     colunas = list(registros[0].keys())
     with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
@@ -78,15 +84,24 @@ def normalizar_numero(val):
     if isinstance(val, (int, float)):
         return round(float(val), 6)
     s = limpar_texto(val)
-    if not s or s in ("-", "--", "...", "n.d.", "ND", "X"):
+    if not s:
         return None
+    # Remove moeda/símbolos mas preserva sinal negativo
     s_limpo = re.sub(r"[R$\s%]", "", s)
+    # Trata parênteses contábeis como negativo, ex.: (123,45)
+    negativo = False
+    if re.fullmatch(r"\([\d.,]+\)", s_limpo):
+        negativo = True
+        s_limpo = s_limpo[1:-1]
     if "," in s_limpo and "." in s_limpo:
         s_limpo = s_limpo.replace(".", "").replace(",", ".")
     elif "," in s_limpo:
         s_limpo = s_limpo.replace(",", ".")
     try:
-        return round(float(s_limpo), 6)
+        num = float(s_limpo)
+        if negativo:
+            num = -abs(num)
+        return round(num, 6)
     except ValueError:
         return None
 
@@ -102,27 +117,23 @@ def extrair_links_planilhas_html(html, base_url):
         low_url = full_url.lower()
         texto_link = limpar_texto(a.get_text(" ", strip=True))
 
-        # Captura contexto da linha da tabela ou container pai
-        container = a.find_parent(["tr", "li", "div", "article"])
+        container = a.find_parent(["tr", "li", "div", "article", "section"])
         contexto = limpar_texto(container.get_text(" | ", strip=True)) if container else texto_link
 
         eh_planilha = (
-            ".xlsx" in low_url
-            or ".xls" in low_url
-            or "excel" in contexto.lower()
-            or "xlsx" in contexto.lower()
-            or "xls" in contexto.lower()
+            re.search(r"\.(xlsx|xls|ods|csv)(\?|#|$)", low_url) is not None
+            or re.search(r"\b(xlsx|xls|excel)\b", contexto.lower()) is not None
         )
-        eh_pdf_ou_ppt = low_url.endswith(".pdf") or low_url.endswith(".pptx") or low_url.endswith(".ppt")
+        eh_documento_nao_planilha = re.search(r"\.(pdf|pptx|ppt|docx|doc)(\?|#|$)", low_url) is not None
 
-        if eh_planilha and not eh_pdf_ou_ppt and full_url not in vistos:
+        if eh_planilha and not eh_documento_nao_planilha and full_url not in vistos:
             vistos.add(full_url)
             m_data = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", contexto)
-            m_ano = re.search(r"\b(20\d{2})\b", contexto)
+            m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", f"{texto_link} {contexto}")
             encontrados.append({
                 "url": full_url,
-                "titulo": texto_link or contexto[:120],
-                "contexto": contexto[:300],
+                "titulo": texto_link or contexto[:150],
+                "contexto": contexto[:400],
                 "data_publicacao": m_data.group(1) if m_data else "",
                 "ano_referencia": int(m_ano.group(1)) if m_ano else None,
             })
@@ -134,7 +145,6 @@ async def obter_links_ijsn(tema, url_pagina):
     print(f"=== Buscando links em {tema}: {url_pagina} ===")
     links = []
 
-    # Tentativa 1: requisição HTTP direta
     try:
         resp = requests.get(url_pagina, headers=HEADERS_HTTP, timeout=30)
         if resp.status_code == 200 and len(resp.text) > 1000:
@@ -142,7 +152,6 @@ async def obter_links_ijsn(tema, url_pagina):
     except Exception as e:
         print(f"   [AVISO] Falha HTTP direta em {tema}: {e}")
 
-    # Tentativa 2: Playwright caso a página exija JS ou expanda tabelas
     if not links:
         async with async_playwright() as p:
             browser = await p.chromium.launch(
@@ -163,9 +172,47 @@ async def obter_links_ijsn(tema, url_pagina):
 
 
 def ler_planilha_bytes(conteudo_bytes, nome_arquivo):
-    """Lê todas as abas de um .xlsx (ou converte .xls se necessário) em estrutura serializável."""
-    wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
+    """Lê todas as abas de .xlsx ou .xls sem descartar abas nem linhas/colunas."""
     abas = {}
+    ext = os.path.splitext(nome_arquivo.lower())[1]
+
+    if ext == ".xls":
+        try:
+            import xlrd
+            wb_xls = xlrd.open_workbook(file_contents=conteudo_bytes)
+            for sheet_name in wb_xls.sheet_names():
+                ws = wb_xls.sheet_by_name(sheet_name)
+                linhas_aba = []
+                for r_idx in range(ws.nrows):
+                    valores = []
+                    for c_idx in range(ws.ncols):
+                        cell = ws.cell(r_idx, c_idx)
+                        if cell.ctype == xlrd.XL_CELL_DATE:
+                            dt = xlrd.xldate_as_datetime(cell.value, wb_xls.datemode)
+                            valores.append(dt.strftime("%Y-%m-%d"))
+                        elif cell.ctype == xlrd.XL_CELL_EMPTY:
+                            valores.append(None)
+                        else:
+                            valores.append(cell.value)
+                    if any(v is not None and limpar_texto(v) != "" for v in valores):
+                        linhas_aba.append(valores)
+                abas[sheet_name] = linhas_aba
+            return abas
+        except Exception as e_xls:
+            print(f"   [AVISO] Falha ao ler .xls '{nome_arquivo}' com xlrd ({e_xls}), tentando pandas...")
+            import pandas as pd
+            excel_dict = pd.read_excel(BytesIO(conteudo_bytes), sheet_name=None, header=None)
+            for sheet_name, df in excel_dict.items():
+                linhas_aba = []
+                for _, row in df.iterrows():
+                    valores = [None if pd.isna(v) else v for v in row.tolist()]
+                    if any(v is not None and limpar_texto(v) != "" for v in valores):
+                        linhas_aba.append(valores)
+                abas[str(sheet_name)] = linhas_aba
+            return abas
+
+    # Padrão .xlsx via openpyxl (preserva todas as abas e células com valores)
+    wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
     for sheet_name in wb.sheetnames:
         ws = wb[sheet_name]
         linhas_aba = []
@@ -183,13 +230,13 @@ def ler_planilha_bytes(conteudo_bytes, nome_arquivo):
 
 def baixar_e_extrair_planilha(item_link, pasta_tema):
     url = item_link["url"]
-    resp = requests.get(url, headers=HEADERS_HTTP, timeout=60)
+    resp = requests.get(url, headers=HEADERS_HTTP, timeout=90)
     resp.raise_for_status()
     conteudo = resp.content
     sha256 = hashlib.sha256(conteudo).hexdigest()
 
     nome_limpo = re.sub(r"[^a-zA-Z0-9._-]", "_", os.path.basename(url.split("?")[0]))
-    if not nome_limpo.lower().endswith((".xlsx", ".xls")):
+    if not nome_limpo.lower().endswith((".xlsx", ".xls", ".ods", ".csv")):
         nome_limpo += ".xlsx"
 
     caminho_local = os.path.join(pasta_tema, nome_limpo)
@@ -210,82 +257,92 @@ def baixar_e_extrair_planilha(item_link, pasta_tema):
     }
 
 
-def detectar_cabecalho_e_normalizar(tema, doc_planilha):
-    """Converte abas de planilhas do IJSN em linhas tabulares padronizadas."""
+def extrair_linhas_tabulares_completas(tema, doc_planilha):
+    """Extrai todas as células numéricas de todas as abas sem descartar linhas/colunas."""
     registros = []
     titulo_arq = doc_planilha.get("titulo", "")
+    url_arq = doc_planilha.get("url", "")
     data_pub = doc_planilha.get("data_publicacao", "")
     ano_ref = doc_planilha.get("ano_referencia")
 
     for nome_aba, linhas in doc_planilha.get("abas", {}).items():
-        aba_low = nome_aba.lower()
-        if any(p in aba_low for p in ("índice", "indice", "capa", "nota", "sumário", "sumario")):
+        if not linhas:
             continue
 
-        # Localiza a linha de cabeçalho que contém anos (2002..2030) ou trimestres (1T, I Trim, etc.)
-        idx_header = None
-        colunas_periodo = {}
+        # Identifica a linha mais provável de cabeçalho de coluna (maior quantidade de colunas não vazias)
+        max_cols = max((len(r) for r in linhas), default=0)
+        if max_cols == 0:
+            continue
 
-        for i, row in enumerate(linhas[:25]):
-            matches_periodo = {}
-            for c_idx, cell in enumerate(row):
-                txt = limpar_texto(cell)
-                if re.fullmatch(r"(19\d{2}|20\d{2})", txt):
-                    matches_periodo[c_idx] = txt
-                elif re.search(r"\b([1-4]\s*[º°]?\s*T(rim)?|[I|V]{1,3}\s*Trim)", txt, re.I):
-                    matches_periodo[c_idx] = txt
-            if len(matches_periodo) >= 3:
-                idx_header = i
-                colunas_periodo = matches_periodo
+        # Monta o cabeçalho de cada coluna combinando textos de cabeçalho acima da primeira linha numérica
+        primeira_linha_numerica = len(linhas)
+        for idx_r, r in enumerate(linhas):
+            if any(normalizar_numero(c) is not None for c in r[1:]):
+                primeira_linha_numerica = idx_r
                 break
 
-        if idx_header is None:
-            continue
+        inicio_cabecalho = max(0, primeira_linha_numerica - 3)
+        cabecalhos_col = {}
+        for c_idx in range(max_cols):
+            partes_col = []
+            for r_idx in range(inicio_cabecalho, primeira_linha_numerica):
+                if c_idx < len(linhas[r_idx]):
+                    t = limpar_texto(linhas[r_idx][c_idx])
+                    if t and t not in partes_col and normalizar_numero(t) is None:
+                        partes_col.append(t)
+                    elif t and re.fullmatch(r"(19\d{2}|20\d{2})", t) and t not in partes_col:
+                        partes_col.append(t)
+                    elif t and re.search(r"([1-4]\s*[º°]?\s*T|Trim)", t, re.I) and t not in partes_col:
+                        partes_col.append(t)
+            cabecalhos_col[c_idx] = " | ".join(partes_col) if partes_col else f"Coluna_{c_idx + 1}"
 
-        # Identifica unidade/descrição nas linhas acima do cabeçalho
-        titulo_tabela = " | ".join(
-            limpar_texto(r[0]) for r in linhas[:idx_header] if r and limpar_texto(r[0])
-        )[:220]
+        for r_idx, row in enumerate(linhas):
+            # Coleta rótulos textuais à esquerda da linha para preservar hierarquia (ex.: setor + subsetor)
+            rotulos_linha = []
+            for c_idx in range(min(len(row), max_cols)):
+                val = row[c_idx]
+                txt = limpar_texto(val)
+                if txt and normalizar_numero(val) is None and txt not in rotulos_linha:
+                    rotulos_linha.append(txt)
+                elif rotulos_linha:
+                    # A partir do primeiro dado numérico da linha, para de juntar como rótulo esquerdo
+                    break
 
-        for row in linhas[idx_header + 1:]:
-            if not row:
-                continue
-            desc = limpar_texto(row[0]) if len(row) > 0 else ""
-            if not desc and len(row) > 1:
-                desc = limpar_texto(row[1])
-            if not desc or desc.lower().startswith(("fonte:", "elaboração:", "nota:")):
-                continue
+            rotulo_str = " | ".join(rotulos_linha) if rotulos_linha else f"Linha_{r_idx + 1}"
 
-            for c_idx, periodo_label in colunas_periodo.items():
-                if c_idx >= len(row):
+            for c_idx, val in enumerate(row):
+                num_val = normalizar_numero(val)
+                if num_val is None:
                     continue
-                val_num = normalizar_numero(row[c_idx])
-                if val_num is None:
-                    continue
 
-                m_ano = re.search(r"(19\d{2}|20\d{2})", periodo_label)
-                m_trim = re.search(r"([1-4])\s*[º°]?\s*T|^(I{1,3}|IV)\b", periodo_label, re.I)
+                col_cab = cabecalhos_col.get(c_idx, f"Coluna_{c_idx + 1}")
+                m_ano = re.search(r"(19\d{2}|20\d{2})", col_cab) or re.search(r"(19\d{2}|20\d{2})", rotulo_str)
+                m_trim = re.search(r"([1-4])\s*[º°]?\s*T|^(I{1,3}|IV)\b", col_cab, re.I)
+
                 trim_str = ""
                 if m_trim:
                     mapa_rom = {"I": "1T", "II": "2T", "III": "3T", "IV": "4T"}
                     g1 = m_trim.group(1)
                     g2 = (m_trim.group(2) or "").upper()
-                    trim_str = f"{g1}T" if g1 else mapa_rom.get(g2, periodo_label)
+                    trim_str = f"{g1}T" if g1 else mapa_rom.get(g2, col_cab)
 
                 reg = {
                     "tema": tema,
                     "ano_edicao": ano_ref,
                     "data_publicacao": data_pub,
                     "arquivo_origem": titulo_arq,
+                    "url_arquivo": url_arq,
                     "aba": nome_aba,
-                    "titulo_tabela": titulo_tabela,
-                    "indicador_ou_atividade": desc,
-                    "periodo": periodo_label,
+                    "linha_excel": r_idx + 1,
+                    "coluna_excel": c_idx + 1,
+                    "rotulo_linha": rotulo_str,
+                    "cabecalho_coluna": col_cab,
                     "ano": int(m_ano.group(1)) if m_ano else ano_ref,
                 }
                 if tema == "pib_trimestral":
-                    reg["trimestre"] = trim_str or periodo_label
-                reg["valor"] = val_num
+                    reg["trimestre"] = trim_str
+                reg["valor_bruto"] = limpar_texto(val)
+                reg["valor_numerico"] = num_val
                 registros.append(reg)
 
     return registros
@@ -293,19 +350,18 @@ def detectar_cabecalho_e_normalizar(tema, doc_planilha):
 
 def exportar_tabular_tema(tema, base_bruta, caminho_json, caminho_csv):
     todos_registros = []
-    # Ordena do mais recente para o mais antigo para priorizar revisões mais novas
     docs = sorted(
         base_bruta.get("arquivos", {}).values(),
         key=lambda d: (d.get("ano_referencia") or 0, d.get("data_publicacao") or ""),
         reverse=True,
     )
     for doc in docs:
-        todos_registros.extend(detectar_cabecalho_e_normalizar(tema, doc))
+        todos_registros.extend(extrair_linhas_tabulares_completas(tema, doc))
 
     with open(caminho_json, "w", encoding="utf-8") as f:
         json.dump(todos_registros, f, ensure_ascii=False, indent=2)
     salvar_csv(caminho_csv, todos_registros)
-    print(f"[TABULAR IJSN] {tema}: {len(todos_registros)} registros exportados.")
+    print(f"[TABULAR IJSN] {tema}: {len(todos_registros)} registros completos exportados.")
 
 
 async def atualizar_tema(tema, url_pagina, caminho_bruto, caminho_tab_json, caminho_tab_csv):
@@ -316,17 +372,18 @@ async def atualizar_tema(tema, url_pagina, caminho_bruto, caminho_tab_json, cami
         return
 
     links = await obter_links_ijsn(tema, url_pagina)
-    if MODO_EXECUCAO != "historico_completo" and tema == "pib_estadual" and len(links) > 4:
-        # No modo atualizar padrão, pega as 2 edições mais recentes do PIB Estadual (ex.: 2024 e 2023)
-        links = sorted(links, key=lambda x: x.get("ano_referencia") or 0, reverse=True)[:4]
-
     pasta_tema = os.path.join(PASTA_PLANILHAS, tema)
     os.makedirs(pasta_tema, exist_ok=True)
 
     for item in links:
         url = item["url"]
         existente = base_bruta["arquivos"].get(url)
-        if existente and existente.get("data_publicacao") == item.get("data_publicacao") and item.get("data_publicacao"):
+        if (
+            existente
+            and existente.get("data_publicacao") == item.get("data_publicacao")
+            and item.get("data_publicacao")
+            and existente.get("abas")
+        ):
             print(f"   -> [CHECKPOINT] Pulando {item['titulo']} ({item['data_publicacao']}) - sem alterações.")
             continue
 
