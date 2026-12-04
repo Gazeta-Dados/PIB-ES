@@ -63,47 +63,6 @@ PAGINAS_ALVO = {
     "receitaCorrenteLiquida": "gestaoFiscal/receitaCorrenteLiquida"
 }
 
-COLUNAS_ID = ["codigo_ibge", "ente", "tipo", "ano"]
-
-GRUPOS_TABULARES = {
-    "tce_es_orcamento_geral": [
-        "receita_prevista_mi", "receita_arrecadada_mi", "receita_media_mensal_mi",
-        "receita_per_capita_rs", "receita_participacao_mun_pct", "receita_ranking_mun",
-        "despesa_prevista_mi", "despesa_empenhada_mi", "despesa_liquidada_mi",
-        "despesa_paga_mi", "despesa_media_mensal_mi", "despesa_per_capita_rs",
-        "despesa_participacao_mun_pct", "despesa_ranking_mun", "saldo_orcamentario_mi"
-    ],
-    "tce_es_receitas_destaque": [
-        "rec_iptu_mi", "rec_itbi_mi", "rec_iss_mi", "rec_icms_mi", "rec_ipva_mi",
-        "rec_itcd_mi", "rec_fpm_mi", "rec_fpe_ipi_cide_mi", "rec_sus_mi", "rec_fundeb_mi",
-        "rec_royalties_estado_mi", "rec_royalties_uniao_mi", "rec_royalties_total_mi",
-        "rec_convenios_estado_mi", "rec_convenios_uniao_mi"
-    ],
-    "tce_es_receitas_grupos_contabeis": [
-        "rec_propria_mi", "rec_transf_estado_mi", "rec_transf_uniao_mi",
-        "rec_operacoes_credito_mi", "rec_intraorcamentaria_mi", "rec_outras_transf_mi",
-        "rec_correntes_total_mi", "rec_impostos_taxas_total_mi", "rec_contribuicoes_total_mi",
-        "rec_patrimonial_total_mi", "rec_servicos_total_mi", "rec_transf_correntes_total_mi",
-        "rec_outras_correntes_total_mi", "rec_capital_total_mi"
-    ],
-    "tce_es_despesas": [
-        "desp_pessoal_encargos_mi", "desp_designacao_temporaria_mi",
-        "desp_servicos_terceiros_pj_mi", "desp_material_consumo_mi",
-        "desp_material_permanente_mi", "desp_obras_mi", "desp_diarias_mi",
-        "desp_divida_juros_mi", "desp_func_educacao_mi", "desp_func_saude_mi",
-        "desp_func_administracao_mi", "desp_func_urbanismo_mi",
-        "desp_func_assistencia_social_mi", "desp_func_outras_mi"
-    ],
-    "tce_es_indicadores_fiscais": [
-        "saude_pct", "educacao_pct", "pessoal_consolidado_pct",
-        "pessoal_executivo_pct", "pessoal_legislativo_pct", "pessoal_judiciario_pct",
-        "pessoal_mp_pct", "pessoal_tce_pct", "desp_x_rec_correntes_pct",
-        "divida_consolidada_liquida_pct", "fundeb_magisterio_pct",
-        "fundeb_recebido_mi", "fundeb_destinado_magisterio_mi",
-        "rcl_mi", "rcl_ajustada_endividamento_mi", "rcl_ajustada_pessoal_mi"
-    ]
-}
-
 REGEX_NUMEROS_BR = re.compile(r"(?:R\$\s*)?-?\d{1,3}(?:\.\d{3})*(?:,\d+)?(?:\s*[BMKbmk])?%?")
 
 
@@ -312,28 +271,37 @@ def extrair_metricas_de_texto(texto):
     return metricas
 
 
-def salvar_tabela(linhas, colunas, caminho_json, caminho_csv):
-    registros = [{c: row.get(c) for c in colunas} for row in linhas]
-
-    with open(caminho_json, "w", encoding="utf-8") as f:
-        json.dump(registros, f, ensure_ascii=False, indent=2)
-
-    with open(caminho_csv, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=colunas)
-        writer.writeheader()
-        for r in registros:
-            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
-
-    colunas_dados = [c for c in colunas if c not in COLUNAS_ID]
-    total_celulas = len(registros) * len(colunas_dados)
-    preenchidas = sum(1 for r in registros for c in colunas_dados if r[c] is not None)
-    pct = (preenchidas / total_celulas * 100.0) if total_celulas else 0.0
-    print(f"[TABULAR] {os.path.basename(caminho_csv)}: {len(registros)} linhas | preenchimento: {pct:.1f}%")
-
-
 def exportar_tabular(base_consolidada):
-    """Gera os 5 arquivos tabulares separados + tce_es_tabular.json/csv completos."""
-    todas_colunas = COLUNAS_ID + [c for cols in GRUPOS_TABULARES.values() for c in cols]
+    """Gera dados/tce_es_tabular.json e dados/tce_es_tabular.csv completos (78 colunas)."""
+    colunas = [
+        "codigo_ibge", "ente", "tipo", "ano",
+        "receita_prevista_mi", "receita_arrecadada_mi", "receita_media_mensal_mi",
+        "receita_per_capita_rs", "receita_participacao_mun_pct", "receita_ranking_mun",
+        "despesa_prevista_mi", "despesa_empenhada_mi", "despesa_liquidada_mi",
+        "despesa_paga_mi", "despesa_media_mensal_mi", "despesa_per_capita_rs",
+        "despesa_participacao_mun_pct", "despesa_ranking_mun", "saldo_orcamentario_mi",
+        "rec_propria_mi", "rec_transf_estado_mi", "rec_transf_uniao_mi",
+        "rec_operacoes_credito_mi", "rec_intraorcamentaria_mi", "rec_outras_transf_mi",
+        "rec_correntes_total_mi", "rec_impostos_taxas_total_mi", "rec_contribuicoes_total_mi",
+        "rec_patrimonial_total_mi", "rec_servicos_total_mi", "rec_transf_correntes_total_mi",
+        "rec_outras_correntes_total_mi", "rec_capital_total_mi",
+        "rec_iptu_mi", "rec_itbi_mi", "rec_iss_mi", "rec_icms_mi", "rec_ipva_mi",
+        "rec_itcd_mi", "rec_fpm_mi", "rec_fpe_ipi_cide_mi", "rec_sus_mi", "rec_fundeb_mi",
+        "rec_royalties_estado_mi", "rec_royalties_uniao_mi", "rec_royalties_total_mi",
+        "rec_convenios_estado_mi", "rec_convenios_uniao_mi",
+        "desp_pessoal_encargos_mi", "desp_designacao_temporaria_mi",
+        "desp_servicos_terceiros_pj_mi", "desp_material_consumo_mi",
+        "desp_material_permanente_mi", "desp_obras_mi", "desp_diarias_mi",
+        "desp_divida_juros_mi", "desp_func_educacao_mi", "desp_func_saude_mi",
+        "desp_func_administracao_mi", "desp_func_urbanismo_mi",
+        "desp_func_assistencia_social_mi", "desp_func_outras_mi",
+        "saude_pct", "educacao_pct", "pessoal_consolidado_pct",
+        "pessoal_executivo_pct", "pessoal_legislativo_pct", "pessoal_judiciario_pct",
+        "pessoal_mp_pct", "pessoal_tce_pct", "desp_x_rec_correntes_pct",
+        "divida_consolidada_liquida_pct", "fundeb_magisterio_pct",
+        "fundeb_recebido_mi", "fundeb_destinado_magisterio_mi",
+        "rcl_mi", "rcl_ajustada_endividamento_mi", "rcl_ajustada_pessoal_mi",
+    ]
     linhas = []
 
     for slug, ent in sorted(base_consolidada.get("entes", {}).items()):
@@ -343,7 +311,7 @@ def exportar_tabular(base_consolidada):
 
         for ano_str, pags in sorted(ent.get("anos", {}).items()):
             ano_int = int(ano_str) if str(ano_str).isdigit() else ano_str
-            row = {c: None for c in todas_colunas}
+            row = {c: None for c in colunas}
             row.update({
                 "codigo_ibge": ibge,
                 "ente": nome,
@@ -581,16 +549,33 @@ def exportar_tabular(base_consolidada):
                         row["divida_consolidada_liquida_pct"] = parse_valor_com_escala_mi(parts[1])
                         break
 
+            # FUNDEB: leitura separada por rótulo em 'detalhes' com fallback por posição
             for q in (fun.get("quadros") or fun.get("quadros_extraidos_tela") or []):
                 parts = [p.strip() for p in q.get("titulo", "").split("|")]
+                detalhes = q.get("detalhes") or []
                 metricas = q.get("metricas") or []
+
                 if len(parts) >= 2 and parts[0] == "Aplicação no Magistério":
                     preencher_se_nulo(row, "fundeb_magisterio_pct", parse_valor_com_escala_mi(parts[1]))
+
+                    if detalhes:
+                        for i, item in enumerate(detalhes[:-1]):
+                            low = item.strip().lower()
+                            val = parse_valor_com_escala_mi(detalhes[i + 1])
+                            if any(k in low for k in ("recebido", "receita do fundeb", "total recebido")):
+                                preencher_se_nulo(row, "fundeb_recebido_mi", val)
+                            elif any(k in low for k in ("destinado", "aplicado", "magistério", "remuneração")):
+                                preencher_se_nulo(row, "fundeb_destinado_magisterio_mi", val)
+
                     if tipo == "Município" and len(metricas) >= 4:
                         preencher_se_nulo(row, "fundeb_recebido_mi", metric_mi(metricas, 2, ref_mi))
                         preencher_se_nulo(row, "fundeb_destinado_magisterio_mi", metric_mi(metricas, 3, ref_mi))
                     elif tipo == "Estado" and len(metricas) >= 3:
-                        preencher_se_nulo(row, "fundeb_destinado_magisterio_mi", metric_mi(metricas, 2, ref_mi))
+                        if len(metricas) >= 4:
+                            preencher_se_nulo(row, "fundeb_recebido_mi", metric_mi(metricas, 2, ref_mi))
+                            preencher_se_nulo(row, "fundeb_destinado_magisterio_mi", metric_mi(metricas, 3, ref_mi))
+                        else:
+                            preencher_se_nulo(row, "fundeb_destinado_magisterio_mi", metric_mi(metricas, 2, ref_mi))
                     break
 
             for q in (rcl.get("quadros") or rcl.get("quadros_extraidos_tela") or []):
@@ -617,14 +602,14 @@ def exportar_tabular(base_consolidada):
 
             linhas.append(row)
 
-    # 4. Salva os 5 arquivos separados por categoria
-    for nome_grupo, cols_grupo in GRUPOS_TABULARES.items():
-        salvar_tabela(
-            linhas,
-            COLUNAS_ID + cols_grupo,
-            os.path.join(PASTA_DADOS, f"{nome_grupo}.json"),
-            os.path.join(PASTA_DADOS, f"{nome_grupo}.csv"),
-        )
+    # 4. Salva o arquivo tabular único (JSON e CSV)
+    with open(ARQUIVO_JSON_TABULAR, "w", encoding="utf-8") as f:
+        json.dump(linhas, f, ensure_ascii=False, indent=2)
 
-    # 5. Mantém o arquivo consolidado completo
-    salvar_tabela(linhas, todas_colunas, ARQUIVO_JSON_TABULAR, ARQUIVO_CSV_TABULAR)
+    with open(ARQUIVO_CSV_TABULAR, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=colunas)
+        writer.writeheader()
+        for r in linhas:
+            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
+
+    print(f"[TABULAR] Gerados {ARQUIVO_JSON_TABULAR} e {ARQUIVO_CSV_TABULAR} com {len(linhas)} linhas.")
