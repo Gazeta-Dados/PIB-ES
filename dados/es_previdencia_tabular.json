@@ -1,0 +1,5442 @@
+[
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3406390.93,
+    "valor_mi": 3.4064
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 4674722.34,
+    "valor_mi": 4.6747
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 35616112.78,
+    "valor_mi": 35.6161
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 747703317.39,
+    "valor_mi": 747.7033
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 162302533.19,
+    "valor_mi": 162.3025
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 39863169.97,
+    "valor_mi": 39.8632
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 26194184.76,
+    "valor_mi": 26.1942
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 90443700.0,
+    "valor_mi": 90.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 89613787.82,
+    "valor_mi": 89.6138
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 94443700.0,
+    "valor_mi": 94.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 62621619.33,
+    "valor_mi": 62.6216
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 98443700.0,
+    "valor_mi": 98.4437
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 66948401.64,
+    "valor_mi": 66.9484
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 102443900.0,
+    "valor_mi": 102.4439
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 78493341.77,
+    "valor_mi": 78.4933
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 102443900.0,
+    "valor_mi": 102.4439
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": -873997185.82,
+    "valor_mi": -873.9972
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1266772400.0,
+    "valor_mi": 1266.7724
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1385029449.7,
+    "valor_mi": 1385.0294
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1484576500.0,
+    "valor_mi": 1484.5765
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1691704805.37,
+    "valor_mi": 1691.7048
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1201953700.0,
+    "valor_mi": 1201.9537
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1271141929.05,
+    "valor_mi": 1271.1419
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1327190000.0,
+    "valor_mi": 1327.19
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1418116791.05,
+    "valor_mi": 1418.1168
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1516731700.0,
+    "valor_mi": 1516.7317
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1674854572.73,
+    "valor_mi": 1674.8546
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1330947500.0,
+    "valor_mi": 1330.9475
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1379034831.39,
+    "valor_mi": 1379.0348
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1320529100.0,
+    "valor_mi": 1320.5291
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1388112450.03,
+    "valor_mi": 1388.1125
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1540867600.0,
+    "valor_mi": 1540.8676
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1724140414.97,
+    "valor_mi": 1724.1404
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1335797000.0,
+    "valor_mi": 1335.797
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1326406317.17,
+    "valor_mi": 1326.4063
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1347811600.0,
+    "valor_mi": 1347.8116
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1389225774.34,
+    "valor_mi": 1389.2258
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1535949000.0,
+    "valor_mi": 1535.949
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1608858986.39,
+    "valor_mi": 1608.859
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1390410600.0,
+    "valor_mi": 1390.4106
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2019,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2765092185.39,
+    "valor_mi": 2765.0922
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 32492725.61,
+    "valor_mi": 32.4927
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": -15096748.34,
+    "valor_mi": -15.0967
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 11660130.54,
+    "valor_mi": 11.6601
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 119691233.93,
+    "valor_mi": 119.6912
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 8486191.9,
+    "valor_mi": 8.4862
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 27698685.48,
+    "valor_mi": 27.6987
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 6863987.91,
+    "valor_mi": 6.864
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 8007295.71,
+    "valor_mi": 8.0073
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 89213442.51,
+    "valor_mi": 89.2134
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 11221057.27,
+    "valor_mi": 11.2211
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3164853.23,
+    "valor_mi": 3.1649
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 101991000.0,
+    "valor_mi": 101.991
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 64394896.61,
+    "valor_mi": 64.3949
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1376099000.0,
+    "valor_mi": 1376.099
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1378982886.67,
+    "valor_mi": 1378.9829
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1834980000.0,
+    "valor_mi": 1834.98
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1593331266.17,
+    "valor_mi": 1593.3313
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1280803000.0,
+    "valor_mi": 1280.803
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1344459659.2,
+    "valor_mi": 1344.4597
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1430945000.0,
+    "valor_mi": 1430.945
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1370583114.66,
+    "valor_mi": 1370.5831
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1823578000.0,
+    "valor_mi": 1823.578
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1391146099.21,
+    "valor_mi": 1391.1461
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1429590000.0,
+    "valor_mi": 1429.59
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1544753781.42,
+    "valor_mi": 1544.7538
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1374924000.0,
+    "valor_mi": 1374.924
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1660561423.05,
+    "valor_mi": 1660.5614
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1786568000.0,
+    "valor_mi": 1786.568
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1579835785.4,
+    "valor_mi": 1579.8358
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1423862000.0,
+    "valor_mi": 1423.862
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1559899545.53,
+    "valor_mi": 1559.8995
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1435993000.0,
+    "valor_mi": 1435.993
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1622959255.34,
+    "valor_mi": 1622.9593
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1819599000.0,
+    "valor_mi": 1819.599
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1645284404.94,
+    "valor_mi": 1645.2844
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1508609000.0,
+    "valor_mi": 1508.609
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1700715396.96,
+    "valor_mi": 1700.7154
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1478090000.0,
+    "valor_mi": 1478.09
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1411475612.28,
+    "valor_mi": 1411.4756
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1936971000.0,
+    "valor_mi": 1936.971
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1578234517.83,
+    "valor_mi": 1578.2345
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1382794000.0,
+    "valor_mi": 1382.794
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1356119789.74,
+    "valor_mi": 1356.1198
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1532936000.0,
+    "valor_mi": 1532.936
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1490274348.59,
+    "valor_mi": 1490.2743
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1925569000.0,
+    "valor_mi": 1925.569
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1399632291.11,
+    "valor_mi": 1399.6323
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1531581000.0,
+    "valor_mi": 1531.581
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1572452466.9,
+    "valor_mi": 1572.4525
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1476915000.0,
+    "valor_mi": 1476.915
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1667425410.96,
+    "valor_mi": 1667.4254
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1888559000.0,
+    "valor_mi": 1888.559
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1587843081.11,
+    "valor_mi": 1587.8431
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1525853000.0,
+    "valor_mi": 1525.853
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1649112988.04,
+    "valor_mi": 1649.113
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1537984000.0,
+    "valor_mi": 1537.984
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1634180312.61,
+    "valor_mi": 1634.1803
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1921590000.0,
+    "valor_mi": 1921.59
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1648449258.17,
+    "valor_mi": 1648.4493
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1610600000.0,
+    "valor_mi": 1610.6
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2020,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1765110293.57,
+    "valor_mi": 1765.1103
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1303326781.0,
+    "valor_mi": 1303.3268
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1450962630.08,
+    "valor_mi": 1450.9626
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1508592764.0,
+    "valor_mi": 1508.5928
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1474757380.52,
+    "valor_mi": 1474.7574
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1277567955.0,
+    "valor_mi": 1277.568
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1391580851.7,
+    "valor_mi": 1391.5809
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1390451681.0,
+    "valor_mi": 1390.4517
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1368861845.3,
+    "valor_mi": 1368.8618
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1535974888.0,
+    "valor_mi": 1535.9749
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1764550703.89,
+    "valor_mi": 1764.5507
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1374104416.0,
+    "valor_mi": 1374.1044
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1443305675.25,
+    "valor_mi": 1443.3057
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1381386791.0,
+    "valor_mi": 1381.3868
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1538298432.41,
+    "valor_mi": 1538.2984
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1656145918.0,
+    "valor_mi": 1656.1459
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2019571426.07,
+    "valor_mi": 2019.5714
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1355177780.0,
+    "valor_mi": 1355.1778
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1588056120.94,
+    "valor_mi": 1588.0561
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1395266288.0,
+    "valor_mi": 1395.2663
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1622321216.07,
+    "valor_mi": 1622.3212
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1676503907.0,
+    "valor_mi": 1676.5039
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2031710220.77,
+    "valor_mi": 2031.7102
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1494710191.0,
+    "valor_mi": 1494.7102
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1989723655.75,
+    "valor_mi": 1989.7237
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1432750373.0,
+    "valor_mi": 1432.7504
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1462968577.3,
+    "valor_mi": 1462.9686
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1638016356.0,
+    "valor_mi": 1638.0164
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1479635678.12,
+    "valor_mi": 1479.6357
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1406991547.0,
+    "valor_mi": 1406.9915
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1396892376.77,
+    "valor_mi": 1396.8924
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1519875273.0,
+    "valor_mi": 1519.8753
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1380994717.36,
+    "valor_mi": 1380.9947
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1665398480.0,
+    "valor_mi": 1665.3985
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1835733974.28,
+    "valor_mi": 1835.734
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1503528008.0,
+    "valor_mi": 1503.528
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1477582605.16,
+    "valor_mi": 1477.5826
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1510810383.0,
+    "valor_mi": 1510.8104
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1577663847.8,
+    "valor_mi": 1577.6638
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1785569510.0,
+    "valor_mi": 1785.5695
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2033320960.33,
+    "valor_mi": 2033.321
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1484601372.0,
+    "valor_mi": 1484.6014
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1663095802.08,
+    "valor_mi": 1663.0958
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1524689880.0,
+    "valor_mi": 1524.6899
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1674865935.46,
+    "valor_mi": 1674.8659
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1805927499.0,
+    "valor_mi": 1805.9275
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2064663224.97,
+    "valor_mi": 2064.6632
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1624133783.0,
+    "valor_mi": 1624.1338
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2017623273.32,
+    "valor_mi": 2017.6233
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 12005947.22,
+    "valor_mi": 12.0059
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 4878297.6,
+    "valor_mi": 4.8783
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 5311525.07,
+    "valor_mi": 5.3115
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 12132872.06,
+    "valor_mi": 12.1329
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 71183270.39,
+    "valor_mi": 71.1833
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 34276929.91,
+    "valor_mi": 34.2769
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 39365415.39,
+    "valor_mi": 39.3654
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 13749534.26,
+    "valor_mi": 13.7495
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 75039681.14,
+    "valor_mi": 75.0397
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 52544719.39,
+    "valor_mi": 52.5447
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 32953004.2,
+    "valor_mi": 32.953
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129423592.0,
+    "valor_mi": 129.4236
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2021,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 27899617.57,
+    "valor_mi": 27.8996
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 41702358.23,
+    "valor_mi": 41.7024
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 41030863.25,
+    "valor_mi": 41.0309
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 131666653.73,
+    "valor_mi": 131.6667
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 25889116.81,
+    "valor_mi": 25.8891
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 76296300.88,
+    "valor_mi": 76.2963
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 94702638.75,
+    "valor_mi": 94.7026
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 25970884.1,
+    "valor_mi": 25.9709
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 25335077.46,
+    "valor_mi": 25.3351
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 35624441.66,
+    "valor_mi": 35.6244
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 52506017.26,
+    "valor_mi": 52.506
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 104210808.94,
+    "valor_mi": 104.2108
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 145363567.0,
+    "valor_mi": 145.3636
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 57711848.55,
+    "valor_mi": 57.7118
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1554216753.0,
+    "valor_mi": 1554.2168
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1737371554.95,
+    "valor_mi": 1737.3716
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1799578838.0,
+    "valor_mi": 1799.5788
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2165779274.11,
+    "valor_mi": 2165.7793
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1507311348.0,
+    "valor_mi": 1507.3113
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1904755796.44,
+    "valor_mi": 1904.7558
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1703934261.0,
+    "valor_mi": 1703.9343
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1898351382.33,
+    "valor_mi": 1898.3514
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1832566329.0,
+    "valor_mi": 1832.5663
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2619237029.37,
+    "valor_mi": 2619.237
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1675386985.0,
+    "valor_mi": 1675.387
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2017202003.52,
+    "valor_mi": 2017.202
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1589947417.0,
+    "valor_mi": 1589.9474
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1854381106.73,
+    "valor_mi": 1854.3811
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1855156971.0,
+    "valor_mi": 1855.157
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2156511253.83,
+    "valor_mi": 2156.5113
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1543962316.0,
+    "valor_mi": 1543.9623
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1699460474.72,
+    "valor_mi": 1699.4605
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1620376980.0,
+    "valor_mi": 1620.377
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1780297596.16,
+    "valor_mi": 1780.2976
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1877395419.0,
+    "valor_mi": 1877.3954
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2055887933.41,
+    "valor_mi": 2055.8879
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1713941371.0,
+    "valor_mi": 1713.9414
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2132629193.27,
+    "valor_mi": 2132.6292
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1408853186.0,
+    "valor_mi": 1408.8532
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1695669196.72,
+    "valor_mi": 1695.6692
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1654215271.0,
+    "valor_mi": 1654.2153
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2124748410.86,
+    "valor_mi": 2124.7484
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1361947781.0,
+    "valor_mi": 1361.9478
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1773089142.71,
+    "valor_mi": 1773.0891
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1558570694.0,
+    "valor_mi": 1558.5707
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1872462265.52,
+    "valor_mi": 1872.4623
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1687202762.0,
+    "valor_mi": 1687.2028
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2542940728.49,
+    "valor_mi": 2542.9407
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1530023418.0,
+    "valor_mi": 1530.0234
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1922499364.77,
+    "valor_mi": 1922.4994
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1444583850.0,
+    "valor_mi": 1444.5838
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1828410222.63,
+    "valor_mi": 1828.4102
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1709793404.0,
+    "valor_mi": 1709.7934
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2131176176.37,
+    "valor_mi": 2131.1762
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1398598749.0,
+    "valor_mi": 1398.5987
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1663836033.06,
+    "valor_mi": 1663.836
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1475013413.0,
+    "valor_mi": 1475.0134
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1727791578.9,
+    "valor_mi": 1727.7916
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1732031852.0,
+    "valor_mi": 1732.0319
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1951677124.47,
+    "valor_mi": 1951.6771
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1568577804.0,
+    "valor_mi": 1568.5778
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2022,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2074917344.72,
+    "valor_mi": 2074.9173
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1750606756.42,
+    "valor_mi": 1750.6068
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1763150921.92,
+    "valor_mi": 1763.1509
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1894102756.42,
+    "valor_mi": 1894.1028
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1901702151.41,
+    "valor_mi": 1901.7022
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1701621456.42,
+    "valor_mi": 1701.6215
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1712628743.01,
+    "valor_mi": 1712.6287
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1962091756.42,
+    "valor_mi": 1962.0918
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2186299399.01,
+    "valor_mi": 2186.2994
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2026570756.42,
+    "valor_mi": 2026.5708
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2188134639.85,
+    "valor_mi": 2188.1346
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1859813756.42,
+    "valor_mi": 1859.8138
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1830839224.44,
+    "valor_mi": 1830.8392
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1844910756.42,
+    "valor_mi": 1844.9108
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2499682949.01,
+    "valor_mi": 2499.6829
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2000326756.42,
+    "valor_mi": 2000.3268
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2419474090.87,
+    "valor_mi": 2419.4741
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1818550756.42,
+    "valor_mi": 1818.5508
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2209791078.57,
+    "valor_mi": 2209.7911
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1812094156.42,
+    "valor_mi": 1812.0942
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2031004323.8,
+    "valor_mi": 2031.0043
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2003473056.42,
+    "valor_mi": 2003.4731
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2453272548.75,
+    "valor_mi": 2453.2725
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1833145137.02,
+    "valor_mi": 1833.1451
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2700361148.93,
+    "valor_mi": 2700.3611
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 8727650.38,
+    "valor_mi": 8.7277
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 26819265.59,
+    "valor_mi": 26.8193
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 21366153.8,
+    "valor_mi": 21.3662
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 149808651.58,
+    "valor_mi": 149.8087
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 94141782.18,
+    "valor_mi": 94.1418
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 48035030.1,
+    "valor_mi": 48.035
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 722118908.83,
+    "valor_mi": 722.1189
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 105657890.27,
+    "valor_mi": 105.6579
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 364300260.41,
+    "valor_mi": 364.3003
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 128997561.19,
+    "valor_mi": 128.9976
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 19161666.69,
+    "valor_mi": 19.1617
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 107646799.58,
+    "valor_mi": 107.6468
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 114048009.51,
+    "valor_mi": 114.048
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1642959956.84,
+    "valor_mi": 1642.96
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1754423271.54,
+    "valor_mi": 1754.4233
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1786455956.84,
+    "valor_mi": 1786.456
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1874882885.82,
+    "valor_mi": 1874.8829
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1593974656.84,
+    "valor_mi": 1593.9747
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1691262589.21,
+    "valor_mi": 1691.2626
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1854444956.84,
+    "valor_mi": 1854.445
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2036490747.43,
+    "valor_mi": 2036.4907
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1918923956.84,
+    "valor_mi": 1918.924
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2093992857.67,
+    "valor_mi": 2093.9929
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1752166956.84,
+    "valor_mi": 1752.167
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1782804194.34,
+    "valor_mi": 1782.8042
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1737263956.84,
+    "valor_mi": 1737.264
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1777564040.18,
+    "valor_mi": 1777.564
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1892679956.84,
+    "valor_mi": 1892.68
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2313816200.6,
+    "valor_mi": 2313.8162
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1710903956.84,
+    "valor_mi": 1710.904
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1845490818.16,
+    "valor_mi": 1845.4908
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1704447356.84,
+    "valor_mi": 1704.4474
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1902006762.61,
+    "valor_mi": 1902.0068
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1895826256.84,
+    "valor_mi": 1895.8263
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2434110882.06,
+    "valor_mi": 2434.1109
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1725498337.44,
+    "valor_mi": 1725.4983
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2023,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2586313139.42,
+    "valor_mi": 2586.3131
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1748749381.0,
+    "valor_mi": 1748.7494
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2071356492.4,
+    "valor_mi": 2071.3565
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1914851476.0,
+    "valor_mi": 1914.8515
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2260715014.2,
+    "valor_mi": 2260.715
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1643337350.0,
+    "valor_mi": 1643.3374
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2131493672.98,
+    "valor_mi": 2131.4937
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2202499511.0,
+    "valor_mi": 2202.4995
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2412599639.37,
+    "valor_mi": 2412.5996
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2239748226.0,
+    "valor_mi": 2239.7482
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2346308275.14,
+    "valor_mi": 2346.3083
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1929578766.0,
+    "valor_mi": 1929.5788
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2371786138.95,
+    "valor_mi": 2371.7861
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2123344453.0,
+    "valor_mi": 2123.3445
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2215482428.09,
+    "valor_mi": 2215.4824
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2298688010.0,
+    "valor_mi": 2298.688
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2607301631.74,
+    "valor_mi": 2607.3016
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1995716566.0,
+    "valor_mi": 1995.7166
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2321273494.95,
+    "valor_mi": 2321.2735
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2118475653.0,
+    "valor_mi": 2118.4757
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2211881828.84,
+    "valor_mi": 2211.8818
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2220907960.0,
+    "valor_mi": 2220.908
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2340228167.76,
+    "valor_mi": 2340.2282
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2494395647.0,
+    "valor_mi": 2494.3956
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3933043000.12,
+    "valor_mi": 3933.043
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 5529359.0,
+    "valor_mi": 5.5294
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 26272195.89,
+    "valor_mi": 26.2722
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 32311987.0,
+    "valor_mi": 32.312
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 9918508.42,
+    "valor_mi": 9.9185
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 21307970.0,
+    "valor_mi": 21.308
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 118949097.33,
+    "valor_mi": 118.9491
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 160742264.0,
+    "valor_mi": 160.7423
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 130357941.95,
+    "valor_mi": 130.3579
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 160850456.0,
+    "valor_mi": 160.8505
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 11345191.79,
+    "valor_mi": 11.3452
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 78593309.0,
+    "valor_mi": 78.5933
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 150362762.37,
+    "valor_mi": 150.3628
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 306985224.0,
+    "valor_mi": 306.9852
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 42912954.05,
+    "valor_mi": 42.913
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 127386087.0,
+    "valor_mi": 127.3861
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 131214177.49,
+    "valor_mi": 131.2142
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 111643928.0,
+    "valor_mi": 111.6439
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 13337324.27,
+    "valor_mi": 13.3373
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 175684954.0,
+    "valor_mi": 175.685
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 159507843.0,
+    "valor_mi": 159.5078
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 23105973.0,
+    "valor_mi": 23.106
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 55448499.62,
+    "valor_mi": 55.4485
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 141949718.0,
+    "valor_mi": 141.9497
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 90828793.65,
+    "valor_mi": 90.8288
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1743220022.0,
+    "valor_mi": 1743.22
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2045084296.51,
+    "valor_mi": 2045.0843
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1882539489.0,
+    "valor_mi": 1882.5395
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2250796505.78,
+    "valor_mi": 2250.7965
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1622029380.0,
+    "valor_mi": 1622.0294
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2012544575.65,
+    "valor_mi": 2012.5446
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2041757247.0,
+    "valor_mi": 2041.7572
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2282241697.42,
+    "valor_mi": 2282.2417
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2078897770.0,
+    "valor_mi": 2078.8978
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2334963083.35,
+    "valor_mi": 2334.9631
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1850985457.0,
+    "valor_mi": 1850.9855
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2221423376.58,
+    "valor_mi": 2221.4234
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1816359229.0,
+    "valor_mi": 1816.3592
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2172569474.04,
+    "valor_mi": 2172.5695
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2171301923.0,
+    "valor_mi": 2171.3019
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2476087454.25,
+    "valor_mi": 2476.0875
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1884072638.0,
+    "valor_mi": 1884.0726
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2307936170.68,
+    "valor_mi": 2307.9362
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1942790699.0,
+    "valor_mi": 1942.7907
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2052373985.84,
+    "valor_mi": 2052.374
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2197801987.0,
+    "valor_mi": 2197.802
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2284779668.14,
+    "valor_mi": 2284.7797
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2352445929.0,
+    "valor_mi": 2352.4459
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2024,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3842214206.47,
+    "valor_mi": 3842.2142
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2119662477.0,
+    "valor_mi": 2119.6625
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2107943985.51,
+    "valor_mi": 2107.944
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2328163344.0,
+    "valor_mi": 2328.1633
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2447618590.06,
+    "valor_mi": 2447.6186
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2184269468.0,
+    "valor_mi": 2184.2695
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2115171144.32,
+    "valor_mi": 2115.1711
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2625268060.0,
+    "valor_mi": 2625.2681
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2425881930.73,
+    "valor_mi": 2425.8819
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2438373547.0,
+    "valor_mi": 2438.3735
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2649449276.97,
+    "valor_mi": 2649.4493
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2460008557.0,
+    "valor_mi": 2460.0086
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2964639753.74,
+    "valor_mi": 2964.6398
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2193666293.0,
+    "valor_mi": 2193.6663
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2464581251.04,
+    "valor_mi": 2464.5813
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2751114021.0,
+    "valor_mi": 2751.114
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3676305992.48,
+    "valor_mi": 3676.306
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2222023320.0,
+    "valor_mi": 2222.0233
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2389799765.69,
+    "valor_mi": 2389.7998
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2397729718.0,
+    "valor_mi": 2397.7297
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2506606850.52,
+    "valor_mi": 2506.6069
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2464333476.0,
+    "valor_mi": 2464.3335
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2989277708.2,
+    "valor_mi": 2989.2777
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 3333482364.0,
+    "valor_mi": 3333.4824
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3246120432.49,
+    "valor_mi": 3246.1204
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2082332150.0,
+    "valor_mi": 2082.3322
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2090165149.99,
+    "valor_mi": 2090.1651
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2317765106.0,
+    "valor_mi": 2317.7651
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2395588866.89,
+    "valor_mi": 2395.5889
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 1986163426.0,
+    "valor_mi": 1986.1634
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2092638730.56,
+    "valor_mi": 2092.6387
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2409707470.0,
+    "valor_mi": 2409.7075
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2353357102.37,
+    "valor_mi": 2353.3571
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2427196614.0,
+    "valor_mi": 2427.1966
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2547328242.77,
+    "valor_mi": 2547.3282
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2195225247.0,
+    "valor_mi": 2195.2252
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2916066871.39,
+    "valor_mi": 2916.0669
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2105025805.0,
+    "valor_mi": 2105.0258
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2439114298.25,
+    "valor_mi": 2439.1143
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2533289002.0,
+    "valor_mi": 2533.289
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2543533574.11,
+    "valor_mi": 2543.5336
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2208519196.0,
+    "valor_mi": 2208.5192
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2313165946.03,
+    "valor_mi": 2313.1659
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2124741407.0,
+    "valor_mi": 2124.7414
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2403832450.85,
+    "valor_mi": 2403.8325
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2377465871.0,
+    "valor_mi": 2377.4659
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2864902588.13,
+    "valor_mi": 2864.9026
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 3189772776.0,
+    "valor_mi": 3189.7728
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3065169901.74,
+    "valor_mi": 3065.1699
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 37330327.0,
+    "valor_mi": 37.3303
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 17778835.52,
+    "valor_mi": 17.7788
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 10398238.0,
+    "valor_mi": 10.3982
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 52029723.17,
+    "valor_mi": 52.0297
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 198106042.0,
+    "valor_mi": 198.106
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 22532413.76,
+    "valor_mi": 22.5324
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 215560590.0,
+    "valor_mi": 215.5606
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 72524828.36,
+    "valor_mi": 72.5248
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 11176933.0,
+    "valor_mi": 11.1769
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 102121034.2,
+    "valor_mi": 102.121
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 264783310.0,
+    "valor_mi": 264.7833
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 48572882.35,
+    "valor_mi": 48.5729
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 88640488.0,
+    "valor_mi": 88.6405
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 25466952.79,
+    "valor_mi": 25.467
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 217825019.0,
+    "valor_mi": 217.825
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 1132772418.37,
+    "valor_mi": 1132.7724
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 13504124.0,
+    "valor_mi": 13.5041
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 76633819.66,
+    "valor_mi": 76.6338
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 272988311.0,
+    "valor_mi": 272.9883
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 102774399.67,
+    "valor_mi": 102.7744
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 86867605.0,
+    "valor_mi": 86.8676
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 124375120.07,
+    "valor_mi": 124.3751
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 143709588.0,
+    "valor_mi": 143.7096
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2025,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 180950530.75,
+    "valor_mi": 180.9505
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2253189606.0,
+    "valor_mi": 2253.1896
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2479642846.17,
+    "valor_mi": 2479.6428
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2549996142.0,
+    "valor_mi": 2549.9961
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2805025180.29,
+    "valor_mi": 2805.0252
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2270058234.0,
+    "valor_mi": 2270.0582
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2232453718.16,
+    "valor_mi": 2232.4537
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2618211813.0,
+    "valor_mi": 2618.2118
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3368445783.05,
+    "valor_mi": 3368.4458
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2590261028.0,
+    "valor_mi": 2590.261
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2964064751.76,
+    "valor_mi": 2964.0648
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2442969879.0,
+    "valor_mi": 2442.9699
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2725910787.82,
+    "valor_mi": 2725.9108
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2380807050.0,
+    "valor_mi": 2380.807
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2710706089.36,
+    "valor_mi": 2710.7061
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2662196016.0,
+    "valor_mi": 2662.196
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3204169503.43,
+    "valor_mi": 3204.1695
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2480694503.0,
+    "valor_mi": 2480.6945
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2569461841.57,
+    "valor_mi": 2569.4618
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2416412034.0,
+    "valor_mi": 2416.412
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCorrente",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2357979797.75,
+    "valor_mi": 2357.9798
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 98495086.0,
+    "valor_mi": 98.4951
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 18644658.16,
+    "valor_mi": 18.6447
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 89719430.0,
+    "valor_mi": 89.7194
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 41550884.37,
+    "valor_mi": 41.5509
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 111948071.0,
+    "valor_mi": 111.9481
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 124079927.33,
+    "valor_mi": 124.0799
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 129505811.0,
+    "valor_mi": 129.5058
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 168004941.02,
+    "valor_mi": 168.0049
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 161654292.0,
+    "valor_mi": 161.6543
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 9521328.65,
+    "valor_mi": 9.5213
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 123476161.0,
+    "valor_mi": 123.4762
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 182129499.96,
+    "valor_mi": 182.1295
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 122771569.0,
+    "valor_mi": 122.7716
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 179345843.93,
+    "valor_mi": 179.3458
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 119563694.0,
+    "valor_mi": 119.5637
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 21891439.61,
+    "valor_mi": 21.8914
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 150935277.0,
+    "valor_mi": 150.9353
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 9031221.79,
+    "valor_mi": 9.0312
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 180459031.0,
+    "valor_mi": 180.459
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalReceitasCapital",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 438455425.52,
+    "valor_mi": 438.4554
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2351684692.0,
+    "valor_mi": 2351.6847
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jan",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2498287504.33,
+    "valor_mi": 2498.2875
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2639715572.0,
+    "valor_mi": 2639.7156
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Fev",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2846576064.66,
+    "valor_mi": 2846.5761
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2382006305.0,
+    "valor_mi": 2382.0063
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mar",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2356533645.49,
+    "valor_mi": 2356.5336
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2747717624.0,
+    "valor_mi": 2747.7176
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Abr",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3536450724.07,
+    "valor_mi": 3536.4507
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2751915320.0,
+    "valor_mi": 2751.9153
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Mai",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2973586080.41,
+    "valor_mi": 2973.5861
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2566446040.0,
+    "valor_mi": 2566.446
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jun",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2908040287.78,
+    "valor_mi": 2908.0403
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2503578619.0,
+    "valor_mi": 2503.5786
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Jul",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2890051933.29,
+    "valor_mi": 2890.0519
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2781759710.0,
+    "valor_mi": 2781.7597
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Ago",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 3226060943.04,
+    "valor_mi": 3226.0609
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2631629780.0,
+    "valor_mi": 2631.6298
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Set",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2578493063.36,
+    "valor_mi": 2578.4931
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2596871065.0,
+    "valor_mi": 2596.8711
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Out",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 2796435223.27,
+    "valor_mi": 2796.4352
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 2958650365.0,
+    "valor_mi": 2958.6504
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Nov",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 0.0,
+    "valor_mi": 0.0
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Previsto",
+    "valor_rs": 3118831286.0,
+    "valor_mi": 3118.8313
+  },
+  {
+    "codigo_ibge": "32",
+    "ente": "Espírito Santo",
+    "ano": 2026,
+    "indicador_endpoint": "GetEvolucaoMensalDesempenhoMetaArrecadacao",
+    "fundo_ou_categoria": "Dez",
+    "metrica_ou_periodo": "Realizado",
+    "valor_rs": 0.0,
+    "valor_mi": 0.0
+  }
+]

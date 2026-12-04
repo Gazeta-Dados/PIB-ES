@@ -4858,12 +4858,12 @@
               },
               {
                 "valor": 19.01,
-                "formatado": "R$ 19,01",
+                "formatado": "R$ 19,01M",
                 "unidade": "R$"
               },
               {
                 "valor": 12.94,
-                "formatado": "R$ 12,94",
+                "formatado": "R$ 12,94M",
                 "unidade": "R$"
               },
               {
@@ -5348,7 +5348,7 @@
             "metricas": [
               {
                 "valor": 101.41,
-                "formatado": "R$ 101,41",
+                "formatado": "R$ 101,41M",
                 "unidade": "R$"
               },
               {
@@ -5363,12 +5363,12 @@
               },
               {
                 "valor": 8.86,
-                "formatado": "R$8,86",
+                "formatado": "R$8,86K",
                 "unidade": "R$"
               },
               {
                 "valor": 5.19,
-                "formatado": "R$5,19",
+                "formatado": "R$5,19K",
                 "unidade": "R$"
               },
               {
@@ -5383,17 +5383,17 @@
             "metricas": [
               {
                 "valor": 469.7,
-                "formatado": "469,70",
+                "formatado": "469,70K",
                 "unidade": "numero"
               },
               {
                 "valor": 130.98,
-                "formatado": "130,98",
+                "formatado": "130,98K",
                 "unidade": "numero"
               },
               {
                 "valor": 1.81,
-                "formatado": "1,81",
+                "formatado": "1,81M",
                 "unidade": "numero"
               }
             ]
@@ -5403,12 +5403,12 @@
             "metricas": [
               {
                 "valor": 11.73,
-                "formatado": "11,73",
+                "formatado": "11,73M",
                 "unidade": "numero"
               },
               {
                 "valor": 1.28,
-                "formatado": "1,28",
+                "formatado": "1,28M",
                 "unidade": "numero"
               },
               {
@@ -5418,7 +5418,7 @@
               },
               {
                 "valor": 365.9,
-                "formatado": "365,90",
+                "formatado": "365,90K",
                 "unidade": "numero"
               }
             ]
@@ -5428,7 +5428,7 @@
             "metricas": [
               {
                 "valor": 18.21,
-                "formatado": "18,21",
+                "formatado": "18,21M",
                 "unidade": "numero"
               },
               {
@@ -5438,7 +5438,7 @@
               },
               {
                 "valor": 2.87,
-                "formatado": "2,87",
+                "formatado": "2,87M",
                 "unidade": "numero"
               }
             ]
@@ -5453,7 +5453,7 @@
             "metricas": [
               {
                 "valor": 93.33,
-                "formatado": "R$ 93,33",
+                "formatado": "R$ 93,33M",
                 "unidade": "R$"
               },
               {
@@ -5468,12 +5468,12 @@
               },
               {
                 "valor": 8.15,
-                "formatado": "R$8,15",
+                "formatado": "R$8,15K",
                 "unidade": "R$"
               },
               {
                 "valor": 5.64,
-                "formatado": "R$5,64",
+                "formatado": "R$5,64K",
                 "unidade": "R$"
               },
               {
@@ -5488,22 +5488,22 @@
             "metricas": [
               {
                 "valor": 528.35,
-                "formatado": "528,35",
+                "formatado": "528,35K",
                 "unidade": "numero"
               },
               {
                 "valor": 2.28,
-                "formatado": "2,28",
+                "formatado": "2,28M",
                 "unidade": "numero"
               },
               {
                 "valor": 12.27,
-                "formatado": "12,27",
+                "formatado": "12,27M",
                 "unidade": "numero"
               },
               {
                 "valor": 9.27,
-                "formatado": "9,27",
+                "formatado": "9,27M",
                 "unidade": "numero"
               }
             ]
@@ -5563,12 +5563,12 @@
               },
               {
                 "valor": 19.01,
-                "formatado": "R$ 19,01",
+                "formatado": "R$ 19,01M",
                 "unidade": "R$"
               },
               {
                 "valor": 12.94,
-                "formatado": "R$ 12,94",
+                "formatado": "R$ 12,94M",
                 "unidade": "R$"
               },
               {

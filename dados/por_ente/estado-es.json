@@ -761575,22 +761575,22 @@
             "metricas": [
               {
                 "valor": 28.61,
-                "formatado": "R$ 28,61",
+                "formatado": "R$ 28,61B",
                 "unidade": "R$"
               },
               {
                 "valor": 32.03,
-                "formatado": "R$32,03",
+                "formatado": "R$32,03B",
                 "unidade": "R$"
               },
               {
                 "valor": 2.86,
-                "formatado": "R$2,86",
+                "formatado": "R$2,86B",
                 "unidade": "R$"
               },
               {
                 "valor": 6.89,
-                "formatado": "R$6,89",
+                "formatado": "R$6,89K",
                 "unidade": "R$"
               }
             ]
@@ -761600,17 +761600,17 @@
             "metricas": [
               {
                 "valor": 12.2,
-                "formatado": "12,20",
+                "formatado": "12,20B",
                 "unidade": "numero"
               },
               {
                 "valor": 585.53,
-                "formatado": "585,53",
+                "formatado": "585,53M",
                 "unidade": "numero"
               },
               {
                 "valor": 202.31,
-                "formatado": "202,31",
+                "formatado": "202,31M",
                 "unidade": "numero"
               }
             ]
@@ -761620,22 +761620,22 @@
             "metricas": [
               {
                 "valor": 2.6,
-                "formatado": "2,60",
+                "formatado": "2,60B",
                 "unidade": "numero"
               },
               {
                 "valor": 1.08,
-                "formatado": "1,08",
+                "formatado": "1,08B",
                 "unidade": "numero"
               },
               {
                 "valor": 1.81,
-                "formatado": "1,81",
+                "formatado": "1,81B",
                 "unidade": "numero"
               },
               {
                 "valor": 1.93,
-                "formatado": "1,93",
+                "formatado": "1,93B",
                 "unidade": "numero"
               }
             ]
@@ -761650,22 +761650,22 @@
             "metricas": [
               {
                 "valor": 25.4,
-                "formatado": "R$ 25,40",
+                "formatado": "R$ 25,40B",
                 "unidade": "R$"
               },
               {
                 "valor": 32.03,
-                "formatado": "R$32,03",
+                "formatado": "R$32,03B",
                 "unidade": "R$"
               },
               {
                 "valor": 2.54,
-                "formatado": "R$2,54",
+                "formatado": "R$2,54B",
                 "unidade": "R$"
               },
               {
                 "valor": 6.12,
-                "formatado": "R$6,12",
+                "formatado": "R$6,12K",
                 "unidade": "R$"
               }
             ]
@@ -761675,32 +761675,32 @@
             "metricas": [
               {
                 "valor": 769.72,
-                "formatado": "769,72",
+                "formatado": "769,72M",
                 "unidade": "numero"
               },
               {
                 "valor": 1.36,
-                "formatado": "1,36",
+                "formatado": "1,36B",
                 "unidade": "numero"
               },
               {
                 "valor": 29.57,
-                "formatado": "29,57",
+                "formatado": "29,57M",
                 "unidade": "numero"
               },
               {
                 "valor": 1.46,
-                "formatado": "1,46",
+                "formatado": "1,46B",
                 "unidade": "numero"
               },
               {
                 "valor": 1.43,
-                "formatado": "1,43",
+                "formatado": "1,43B",
                 "unidade": "numero"
               },
               {
                 "valor": 11.52,
-                "formatado": "11,52",
+                "formatado": "11,52B",
                 "unidade": "numero"
               }
             ]
@@ -761820,7 +761820,7 @@
               },
               {
                 "valor": 1.38,
-                "formatado": "R$ 1,38",
+                "formatado": "R$ 1,38B",
                 "unidade": "R$"
               },
               {
