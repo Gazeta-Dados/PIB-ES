@@ -65,7 +65,9 @@ jobs:
           MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo_execucao }}
           BLOCO: ${{ github.event_name == 'schedule' && 'todos' || inputs.bloco }}
           GERAR_PRINTS: ${{ github.event_name == 'schedule' && 'false' || inputs.gerar_prints }}
-        run: python coletor_tce.py
+        run: |
+          python coletor_tce.py
+          python coletor_es_detalhado.py
 
       - name: 5. Pacote de Prints de 2026 (Para Revista Impressa)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.gerar_prints == true }}
