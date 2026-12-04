@@ -21,7 +21,7 @@ ARQUIVO_CSV_TABULAR = os.path.join(PASTA_DADOS, "tce_es_tabular.csv")
 
 os.makedirs(PASTA_MUNICIPIOS, exist_ok=True)
 if GERAR_PRINTS:
-os.makedirs(PASTA_PRINTS, exist_ok=True)
+    os.makedirs(PASTA_PRINTS, exist_ok=True)
 
 MUNICIPIOS_ES_IBGE = [
 ("3200102", "Afonso Cláudio"), ("3200169", "Água Doce do Norte"), ("3200136", "Águia Branca"),
