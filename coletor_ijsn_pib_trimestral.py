@@ -1,0 +1,352 @@
+import os
+import re
+import csv
+import json
+import hashlib
+import asyncio
+from io import BytesIO
+from datetime import datetime
+from urllib.parse import urljoin
+
+import requests
+import openpyxl
+from bs4 import BeautifulSoup
+from playwright.async_api import async_playwright
+
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "atualizar")  # 'atualizar' ou 'apenas_tabular'
+
+URL_PIB_TRIMESTRAL = "https://ijsn.es.gov.br/publicacoes/boletins/pib-trimestral"
+
+PASTA_DADOS = "dados"
+os.makedirs(PASTA_DADOS, exist_ok=True)
+
+ARQUIVO_BRUTO = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_bruto.json")
+ARQUIVO_TABULAR_JSON = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_tabular.json")
+ARQUIVO_TABULAR_CSV = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_tabular.csv")
+
+HEADERS_HTTP = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
+    )
+}
+
+MAPA_ROMANO_TRIM = {"I": "1T", "II": "2T", "III": "3T", "IV": "4T"}
+
+
+def limpar_texto(txt):
+    if txt is None:
+        return ""
+    return re.sub(r"\s+", " ", str(txt)).strip()
+
+
+def normalizar_numero(val):
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return round(float(val), 6)
+    s = limpar_texto(val)
+    if not s:
+        return None
+    negativo = False
+    s_limpo = re.sub(r"[R$\s%]", "", s)
+    if re.fullmatch(r"\([\d.,]+\)", s_limpo):
+        negativo = True
+        s_limpo = s_limpo[1:-1]
+    if "," in s_limpo and "." in s_limpo:
+        s_limpo = s_limpo.replace(".", "").replace(",", ".")
+    elif "," in s_limpo:
+        s_limpo = s_limpo.replace(",", ".")
+    try:
+        num = float(s_limpo)
+        if negativo:
+            num = -abs(num)
+        return round(num, 6)
+    except ValueError:
+        return None
+
+
+def extrair_ano_trimestre(texto):
+    """Identifica ano (ex.: 2026) e trimestre (1T..4T) em rótulos como '2026.2', '2º Trim/2026', 'II Trim 2025' ou '2026 - 1T'."""
+    t = limpar_texto(texto)
+    if not t:
+        return None, ""
+
+    m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", t)
+    ano = int(m_ano.group(1)) if m_ano else None
+
+    trim = ""
+    # Formatos tipo 2026.2, 2026/2, 2026-2 ou 2026T2
+    m_ano_ponto = re.search(r"\b(?:19\d{2}|20\d{2})[./\-_T\s]+([1-4])(?:º|°|T|ºT)?\b", t, re.I)
+    if m_ano_ponto:
+        trim = f"{m_ano_ponto.group(1)}T"
+    else:
+        # Formatos tipo 1T26, 2º Trimestre, 3° T, I Trim, IV Trim
+        m_num = re.search(r"\b([1-4])\s*(?:º|°)?\s*(?:T(?:rim(?:estre)?)?)\b", t, re.I)
+        if m_num:
+            trim = f"{m_num.group(1)}T"
+        else:
+            m_rom = re.search(r"\b(IV|III|II|I)\s*(?:Trim(?:estre)?|T)\b", t, re.I)
+            if m_rom:
+                trim = MAPA_ROMANO_TRIM.get(m_rom.group(1).upper(), "")
+
+    return ano, trim
+
+
+def extrair_links_planilha_trimestral(html):
+    soup = BeautifulSoup(html, "html.parser")
+    candidatos = []
+    vistos = set()
+
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        full_url = urljoin(URL_PIB_TRIMESTRAL, href)
+        if full_url in vistos:
+            continue
+
+        container = a.find_parent(["tr", "li", "div", "article", "section"])
+        contexto = limpar_texto(container.get_text(" | ", strip=True)) if container else ""
+        titulo_link = limpar_texto(a.get_text(" ", strip=True))
+        texto_combinado = f"{titulo_link} {contexto}".lower()
+
+        eh_planilha = (
+            re.search(r"\.(xlsx|xls)(\?|#|$)", full_url.lower()) is not None
+            or re.search(r"\b(xlsx|xls|excel)\b", texto_combinado) is not None
+        )
+        eh_pdf_ppt = re.search(r"\.(pdf|pptx|ppt)(\?|#|$)", full_url.lower()) is not None
+
+        if eh_planilha and not eh_pdf_ppt:
+            vistos.add(full_url)
+            m_data = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", contexto)
+            dt_pub = datetime.min
+            if m_data:
+                try:
+                    dt_pub = datetime.strptime(m_data.group(1), "%d/%m/%Y")
+                except ValueError:
+                    dt_pub = datetime.min
+
+            candidatos.append({
+                "url": full_url,
+                "titulo": titulo_link or contexto[:140],
+                "contexto": contexto[:350],
+                "data_publicacao": m_data.group(1) if m_data else "",
+                "dt_pub": dt_pub,
+            })
+
+    candidatos.sort(key=lambda x: x["dt_pub"], reverse=True)
+    for c in candidatos:
+        c.pop("dt_pub", None)
+    return candidatos
+
+
+async def localizar_planilha_pib_trimestral():
+    candidatos = []
+    try:
+        resp = requests.get(URL_PIB_TRIMESTRAL, headers=HEADERS_HTTP, timeout=30)
+        if resp.status_code == 200 and len(resp.text) > 1000:
+            candidatos = extrair_links_planilha_trimestral(resp.text)
+    except Exception as e:
+        print(f"   [AVISO] Falha HTTP direta em PIB Trimestral: {e}")
+
+    if not candidatos:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(
+                headless=True,
+                args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+            )
+            page = await browser.new_page(locale="pt-BR")
+            try:
+                await page.goto(URL_PIB_TRIMESTRAL, wait_until="networkidle", timeout=60000)
+                await asyncio.sleep(3.0)
+                candidatos = extrair_links_planilha_trimestral(await page.content())
+            finally:
+                await browser.close()
+
+    if not candidatos:
+        raise RuntimeError("Não foi possível localizar a planilha Excel do PIB Trimestral no portal do IJSN.")
+
+    return candidatos[0]
+
+
+def ler_todas_as_guias(conteudo_bytes, url_arquivo):
+    ext = os.path.splitext(url_arquivo.split("?")[0].lower())[1]
+    guias = {}
+
+    if ext == ".xls":
+        import pandas as pd
+        excel_dict = pd.read_excel(BytesIO(conteudo_bytes), sheet_name=None, header=None)
+        for nome_guia, df in excel_dict.items():
+            linhas = []
+            for _, row in df.iterrows():
+                valores = [
+                    v.strftime("%Y-%m-%d") if isinstance(v, datetime) else (None if pd.isna(v) else v)
+                    for v in row.tolist()
+                ]
+                if any(v is not None and limpar_texto(v) != "" for v in valores):
+                    linhas.append(valores)
+            guias[str(nome_guia)] = linhas
+        return guias
+
+    wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
+    for nome_guia in wb.sheetnames:
+        ws = wb[nome_guia]
+        linhas = []
+        for row in ws.iter_rows(values_only=True):
+            valores = [
+                v.strftime("%Y-%m-%d") if isinstance(v, datetime) else v
+                for v in row
+            ]
+            if any(v is not None and limpar_texto(v) != "" for v in valores):
+                linhas.append(valores)
+        guias[nome_guia] = linhas
+    wb.close()
+    return guias
+
+
+def extrair_tabular_trimestral(doc_bruto):
+    registros = []
+    data_pub = doc_bruto.get("data_publicacao", "")
+    arquivo_origem = doc_bruto.get("titulo", "")
+    url_arquivo = doc_bruto.get("url", "")
+
+    for idx_guia, (nome_guia, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
+        if not linhas:
+            continue
+
+        max_cols = max((len(r) for r in linhas), default=0)
+        if max_cols == 0:
+            continue
+
+        primeira_num = len(linhas)
+        for i, r in enumerate(linhas):
+            if any(normalizar_numero(c) is not None for c in r[1:]):
+                primeira_num = i
+                break
+
+        inicio_cab = max(0, primeira_num - 3)
+        cabecalhos = {}
+        for c_idx in range(max_cols):
+            partes = []
+            for r_idx in range(inicio_cab, primeira_num):
+                if c_idx < len(linhas[r_idx]):
+                    t = limpar_texto(linhas[r_idx][c_idx])
+                    if t and t not in partes:
+                        partes.append(t)
+            cabecalhos[c_idx] = " | ".join(partes) if partes else f"Coluna_{c_idx + 1}"
+
+        for r_idx, row in enumerate(linhas):
+            rotulos = []
+            for c_idx in range(min(len(row), max_cols)):
+                val = row[c_idx]
+                txt = limpar_texto(val)
+                if txt and normalizar_numero(val) is None and txt not in rotulos:
+                    rotulos.append(txt)
+                elif rotulos:
+                    break
+
+            rotulo_linha = " | ".join(rotulos) if rotulos else f"Linha_{r_idx + 1}"
+            ano_linha, trim_linha = extrair_ano_trimestre(rotulo_linha)
+
+            for c_idx, val in enumerate(row):
+                num_val = normalizar_numero(val)
+                if num_val is None:
+                    continue
+
+                col_cab = cabecalhos.get(c_idx, f"Coluna_{c_idx + 1}")
+                ano_col, trim_col = extrair_ano_trimestre(col_cab)
+
+                # Ignora célula que seja apenas o rótulo numérico de ano na própria linha de cabeçalho
+                if ano_col and limpar_texto(val) == str(ano_col) and r_idx < primeira_num:
+                    continue
+
+                ano_final = ano_col or ano_linha
+                trim_final = trim_col or trim_linha
+                competencia = f"{ano_final}-{trim_final}" if (ano_final and trim_final) else (str(ano_final) if ano_final else trim_final)
+
+                registros.append({
+                    "data_publicacao": data_pub,
+                    "arquivo_origem": arquivo_origem,
+                    "url_arquivo": url_arquivo,
+                    "guia_ordem": idx_guia,
+                    "guia": nome_guia,
+                    "linha_excel": r_idx + 1,
+                    "coluna_excel": c_idx + 1,
+                    "indicador_ou_atividade": rotulo_linha,
+                    "cabecalho_coluna": col_cab,
+                    "ano": ano_final,
+                    "trimestre": trim_final,
+                    "competencia": competencia,
+                    "valor_bruto": limpar_texto(val),
+                    "valor_numerico": num_val,
+                })
+
+    return registros
+
+
+def salvar_csv(caminho, registros):
+    if not registros:
+        return
+    colunas = list(registros[0].keys())
+    with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",")
+        writer.writeheader()
+        for r in registros:
+            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
+
+
+async def main():
+    if MODO_EXECUCAO == "apenas_tabular" and os.path.exists(ARQUIVO_BRUTO):
+        with open(ARQUIVO_BRUTO, "r", encoding="utf-8") as f:
+            doc_bruto = json.load(f)
+        registros = extrair_tabular_trimestral(doc_bruto)
+        with open(ARQUIVO_TABULAR_JSON, "w", encoding="utf-8") as f:
+            json.dump(registros, f, ensure_ascii=False, indent=2)
+        salvar_csv(ARQUIVO_TABULAR_CSV, registros)
+        print(f"[PIB TRIMESTRAL] Tabular regerado: {len(registros)} registros.")
+        return
+
+    meta = await localizar_planilha_pib_trimestral()
+    resp = requests.get(meta["url"], headers=HEADERS_HTTP, timeout=90)
+    resp.raise_for_status()
+    conteudo = resp.content
+    sha256 = hashlib.sha256(conteudo).hexdigest()
+
+    if os.path.exists(ARQUIVO_BRUTO):
+        with open(ARQUIVO_BRUTO, "r", encoding="utf-8") as f:
+            bruto_anterior = json.load(f)
+        if bruto_anterior.get("sha256") == sha256 and bruto_anterior.get("guias"):
+            print(f"[PIB TRIMESTRAL] Planilha sem alterações ({meta['data_publicacao']}). Regerando tabulares...")
+            registros = extrair_tabular_trimestral(bruto_anterior)
+            with open(ARQUIVO_TABULAR_JSON, "w", encoding="utf-8") as f:
+                json.dump(registros, f, ensure_ascii=False, indent=2)
+            salvar_csv(ARQUIVO_TABULAR_CSV, registros)
+            return
+
+    guias = ler_todas_as_guias(conteudo, meta["url"])
+    doc_bruto = {
+        "ultima_atualizacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "data_publicacao": meta["data_publicacao"],
+        "titulo": meta["titulo"],
+        "contexto": meta["contexto"],
+        "url": meta["url"],
+        "sha256": sha256,
+        "total_guias": len(guias),
+        "guias": guias,
+    }
+
+    with open(ARQUIVO_BRUTO, "w", encoding="utf-8") as f:
+        json.dump(doc_bruto, f, ensure_ascii=False, indent=2)
+
+    registros = extrair_tabular_trimestral(doc_bruto)
+    with open(ARQUIVO_TABULAR_JSON, "w", encoding="utf-8") as f:
+        json.dump(registros, f, ensure_ascii=False, indent=2)
+    salvar_csv(ARQUIVO_TABULAR_CSV, registros)
+
+    print(
+        f"[PIB TRIMESTRAL] Arquivo: {meta['titulo']} ({meta['data_publicacao']}) | "
+        f"Guias lidas: {len(guias)} | Registros tabulares: {len(registros)}"
+    )
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
