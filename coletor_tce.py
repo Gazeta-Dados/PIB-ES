@@ -63,47 +63,6 @@ PAGINAS_ALVO = {
     "receitaCorrenteLiquida": "gestaoFiscal/receitaCorrenteLiquida"
 }
 
-COLUNAS_ID = ["codigo_ibge", "ente", "tipo", "ano"]
-
-GRUPOS_TABULARES = {
-    "tce_es_orcamento_geral": [
-        "receita_prevista_mi", "receita_arrecadada_mi", "receita_media_mensal_mi",
-        "receita_per_capita_rs", "receita_participacao_mun_pct", "receita_ranking_mun",
-        "despesa_prevista_mi", "despesa_empenhada_mi", "despesa_liquidada_mi",
-        "despesa_paga_mi", "despesa_media_mensal_mi", "despesa_per_capita_rs",
-        "despesa_participacao_mun_pct", "despesa_ranking_mun", "saldo_orcamentario_mi"
-    ],
-    "tce_es_receitas_destaque": [
-        "rec_iptu_mi", "rec_itbi_mi", "rec_iss_mi", "rec_icms_mi", "rec_ipva_mi",
-        "rec_itcd_mi", "rec_fpm_mi", "rec_fpe_ipi_cide_mi", "rec_sus_mi", "rec_fundeb_mi",
-        "rec_royalties_estado_mi", "rec_royalties_uniao_mi", "rec_royalties_total_mi",
-        "rec_convenios_estado_mi", "rec_convenios_uniao_mi"
-    ],
-    "tce_es_receitas_grupos_contabeis": [
-        "rec_propria_mi", "rec_transf_estado_mi", "rec_transf_uniao_mi",
-        "rec_operacoes_credito_mi", "rec_intraorcamentaria_mi", "rec_outras_transf_mi",
-        "rec_correntes_total_mi", "rec_impostos_taxas_total_mi", "rec_contribuicoes_total_mi",
-        "rec_patrimonial_total_mi", "rec_servicos_total_mi", "rec_transf_correntes_total_mi",
-        "rec_outras_correntes_total_mi", "rec_capital_total_mi"
-    ],
-    "tce_es_despesas": [
-        "desp_pessoal_encargos_mi", "desp_designacao_temporaria_mi",
-        "desp_servicos_terceiros_pj_mi", "desp_material_consumo_mi",
-        "desp_material_permanente_mi", "desp_obras_mi", "desp_diarias_mi",
-        "desp_divida_juros_mi", "desp_func_educacao_mi", "desp_func_saude_mi",
-        "desp_func_administracao_mi", "desp_func_urbanismo_mi",
-        "desp_func_assistencia_social_mi", "desp_func_outras_mi"
-    ],
-    "tce_es_indicadores_fiscais": [
-        "saude_pct", "educacao_pct", "pessoal_consolidado_pct",
-        "pessoal_executivo_pct", "pessoal_legislativo_pct", "pessoal_judiciario_pct",
-        "pessoal_mp_pct", "pessoal_tce_pct", "desp_x_rec_correntes_pct",
-        "divida_consolidada_liquida_pct", "fundeb_magisterio_pct",
-        "fundeb_recebido_mi", "fundeb_destinado_magisterio_mi",
-        "rcl_mi", "rcl_ajustada_endividamento_mi", "rcl_ajustada_pessoal_mi"
-    ]
-}
-
 REGEX_NUMEROS_BR = re.compile(r"(?:R\$\s*)?-?\d{1,3}(?:\.\d{3})*(?:,\d+)?(?:\s*[BMKbmk])?%?")
 
 
@@ -312,28 +271,37 @@ def extrair_metricas_de_texto(texto):
     return metricas
 
 
-def salvar_tabela(linhas, colunas, caminho_json, caminho_csv):
-    registros = [{c: row.get(c) for c in colunas} for row in linhas]
-
-    with open(caminho_json, "w", encoding="utf-8") as f:
-        json.dump(registros, f, ensure_ascii=False, indent=2)
-
-    with open(caminho_csv, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=colunas)
-        writer.writeheader()
-        for r in registros:
-            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
-
-    colunas_dados = [c for c in colunas if c not in COLUNAS_ID]
-    total_celulas = len(registros) * len(colunas_dados)
-    preenchidas = sum(1 for r in registros for c in colunas_dados if r[c] is not None)
-    pct = (preenchidas / total_celulas * 100.0) if total_celulas else 0.0
-    print(f"[TABULAR] {os.path.basename(caminho_csv)}: {len(registros)} linhas | preenchimento: {pct:.1f}%")
-
-
 def exportar_tabular(base_consolidada):
-    """Gera os 5 arquivos tabulares separados + tce_es_tabular.json/csv completos."""
-    todas_colunas = COLUNAS_ID + [c for cols in GRUPOS_TABULARES.values() for c in cols]
+    """Gera dados/tce_es_tabular.json e dados/tce_es_tabular.csv completos (78 colunas)."""
+    colunas = [
+        "codigo_ibge", "ente", "tipo", "ano",
+        "receita_prevista_mi", "receita_arrecadada_mi", "receita_media_mensal_mi",
+        "receita_per_capita_rs", "receita_participacao_mun_pct", "receita_ranking_mun",
+        "despesa_prevista_mi", "despesa_empenhada_mi", "despesa_liquidada_mi",
+        "despesa_paga_mi", "despesa_media_mensal_mi", "despesa_per_capita_rs",
+        "despesa_participacao_mun_pct", "despesa_ranking_mun", "saldo_orcamentario_mi",
+        "rec_propria_mi", "rec_transf_estado_mi", "rec_transf_uniao_mi",
+        "rec_operacoes_credito_mi", "rec_intraorcamentaria_mi", "rec_outras_transf_mi",
+        "rec_correntes_total_mi", "rec_impostos_taxas_total_mi", "rec_contribuicoes_total_mi",
+        "rec_patrimonial_total_mi", "rec_servicos_total_mi", "rec_transf_correntes_total_mi",
+        "rec_outras_correntes_total_mi", "rec_capital_total_mi",
+        "rec_iptu_mi", "rec_itbi_mi", "rec_iss_mi", "rec_icms_mi", "rec_ipva_mi",
+        "rec_itcd_mi", "rec_fpm_mi", "rec_fpe_ipi_cide_mi", "rec_sus_mi", "rec_fundeb_mi",
+        "rec_royalties_estado_mi", "rec_royalties_uniao_mi", "rec_royalties_total_mi",
+        "rec_convenios_estado_mi", "rec_convenios_uniao_mi",
+        "desp_pessoal_encargos_mi", "desp_designacao_temporaria_mi",
+        "desp_servicos_terceiros_pj_mi", "desp_material_consumo_mi",
+        "desp_material_permanente_mi", "desp_obras_mi", "desp_diarias_mi",
+        "desp_divida_juros_mi", "desp_func_educacao_mi", "desp_func_saude_mi",
+        "desp_func_administracao_mi", "desp_func_urbanismo_mi",
+        "desp_func_assistencia_social_mi", "desp_func_outras_mi",
+        "saude_pct", "educacao_pct", "pessoal_consolidado_pct",
+        "pessoal_executivo_pct", "pessoal_legislativo_pct", "pessoal_judiciario_pct",
+        "pessoal_mp_pct", "pessoal_tce_pct", "desp_x_rec_correntes_pct",
+        "divida_consolidada_liquida_pct", "fundeb_magisterio_pct",
+        "fundeb_recebido_mi", "fundeb_destinado_magisterio_mi",
+        "rcl_mi", "rcl_ajustada_endividamento_mi", "rcl_ajustada_pessoal_mi",
+    ]
     linhas = []
 
     for slug, ent in sorted(base_consolidada.get("entes", {}).items()):
@@ -343,7 +311,7 @@ def exportar_tabular(base_consolidada):
 
         for ano_str, pags in sorted(ent.get("anos", {}).items()):
             ano_int = int(ano_str) if str(ano_str).isdigit() else ano_str
-            row = {c: None for c in todas_colunas}
+            row = {c: None for c in colunas}
             row.update({
                 "codigo_ibge": ibge,
                 "ente": nome,
@@ -634,236 +602,14 @@ def exportar_tabular(base_consolidada):
 
             linhas.append(row)
 
-    # 4. Salva os 5 arquivos separados por categoria
-    for nome_grupo, cols_grupo in GRUPOS_TABULARES.items():
-        salvar_tabela(
-            linhas,
-            COLUNAS_ID + cols_grupo,
-            os.path.join(PASTA_DADOS, f"{nome_grupo}.json"),
-            os.path.join(PASTA_DADOS, f"{nome_grupo}.csv"),
-        )
+    # 4. Salva o arquivo tabular único (JSON e CSV)
+    with open(ARQUIVO_JSON_TABULAR, "w", encoding="utf-8") as f:
+        json.dump(linhas, f, ensure_ascii=False, indent=2)
 
-    # 5. Mantém o arquivo consolidado completo
-    salvar_tabela(linhas, todas_colunas, ARQUIVO_JSON_TABULAR, ARQUIVO_CSV_TABULAR)
+    with open(ARQUIVO_CSV_TABULAR, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=colunas)
+        writer.writeheader()
+        for r in linhas:
+            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
 
-
-async def coletar_pagina_json(context, tipo_ente, slug_ente, ano, chave_pagina, rota):
-    tirar_print = GERAR_PRINTS and (ano == ANO_ATUAL)
-
-    if tipo_ente == "Estado":
-        url = f"https://paineldecontrole.tcees.tc.br/estado/{ano}/{rota}"
-        pasta_ente_print = os.path.join(PASTA_PRINTS, "estado-es")
-    else:
-        url = f"https://paineldecontrole.tcees.tc.br/municipio/{ano}/{slug_ente}/{rota}"
-        pasta_ente_print = os.path.join(PASTA_PRINTS, slug_ente)
-
-    resultado_pagina = {
-        "url_fonte": url,
-        "quadros": []
-    }
-
-    if tirar_print:
-        os.makedirs(pasta_ente_print, exist_ok=True)
-        caminho_print = os.path.join(pasta_ente_print, f"{chave_pagina}_{ano}.jpg")
-        resultado_pagina["print_auditoria"] = caminho_print
-
-    page = await context.new_page()
-
-    try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-
-        try:
-            await page.wait_for_function(
-                r"""() => {
-                    const txt = document.body ? document.body.innerText : '';
-                    const carregando = txt.includes('Obtendo os dados') || txt.includes('Carregando');
-                    const temNumeros = /(\d+[,.]\d+)|R\$|%/.test(txt);
-                    return !carregando && temNumeros && txt.length > 200;
-                }""",
-                timeout=25000
-            )
-        except Exception:
-            await asyncio.sleep(6.0)
-
-        await page.evaluate(r"""async () => {
-            await new Promise((resolve) => {
-                let totalHeight = 0, distance = 600;
-                let timer = setInterval(() => {
-                    window.scrollBy(0, distance);
-                    totalHeight += distance;
-                    if(totalHeight >= document.body.scrollHeight || totalHeight > 10000){
-                        clearInterval(timer);
-                        window.scrollTo(0, 0);
-                        resolve();
-                    }
-                }, 150);
-            });
-        }""")
-        await asyncio.sleep(2.0)
-
-        if tirar_print:
-            await page.screenshot(path=caminho_print, full_page=True, type="jpeg", quality=85)
-
-        quadros_dom = await page.evaluate(r"""() => {
-            const blocos = [];
-            const vistos = new Set();
-            const seletores = 'mat-card, .card, .painel, .box, section, table, article, [class*="card"], [class*="quadro"], [class*="indicador"]';
-            
-            document.querySelectorAll(seletores).forEach(el => {
-                const texto = (el.innerText || '').trim();
-                if (texto.length > 5 && texto.length < 1500 && !vistos.has(texto)) {
-                    vistos.add(texto);
-                    const linhas = texto.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-                    if (linhas.length > 0) {
-                        blocos.push({
-                            titulo: linhas.slice(0, 2).join(' | '),
-                            linhas: linhas
-                        });
-                    }
-                }
-            });
-            return blocos;
-        }""")
-
-        for q in quadros_dom:
-            texto_bloco = " ".join(q["linhas"])
-            metricas = extrair_metricas_de_texto(texto_bloco)
-            if metricas:
-                resultado_pagina["quadros"].append({
-                    "titulo": q["titulo"],
-                    "detalhes": q["linhas"],
-                    "metricas": metricas
-                })
-
-        print(f"   [OK] [{ano}] {slug_ente} | {chave_pagina}: {len(resultado_pagina['quadros'])} quadros limpos.")
-
-    except Exception as e:
-        print(f"   [ERRO] {slug_ente} ({ano}) - {chave_pagina}: {e}")
-    finally:
-        await page.close()
-
-    return resultado_pagina
-
-
-async def main():
-    if os.path.exists(ARQUIVO_JSON_CONSOLIDADO):
-        with open(ARQUIVO_JSON_CONSOLIDADO, "r", encoding="utf-8") as f:
-            base_consolidada = json.load(f)
-    else:
-        base_consolidada = {"ultima_atualizacao": "", "entes": {}}
-
-    if MODO_EXECUCAO == "apenas_tabular":
-        print("MODO APENAS_TABULAR: Gerando JSON e CSV tabulares a partir dos dados já coletados...")
-        exportar_tabular(base_consolidada)
-        return
-
-    if MODO_EXECUCAO == "teste_rapido":
-        print("MODO TESTE RAPIDO: Coletando Estado do ES e Afonso Claudio (2025 e 2026)...")
-        anos_alvo = [2025, ANO_ATUAL]
-        entes_alvo = [
-            {"tipo": "Estado", "nome": "Espírito Santo", "slug": "estado-es"},
-            {"tipo": "Município", "nome": "Afonso Cláudio", "slug": "afonso-claudio"}
-        ]
-    elif MODO_EXECUCAO == "historico_completo":
-        anos_alvo = list(range(2019, ANO_ATUAL + 1))
-        total_mun = len(MUNICIPIOS_ES)
-        tamanho_bloco = total_mun // 8
-
-        mun_selecionados = MUNICIPIOS_ES
-        if BLOCO_ID == "1":
-            mun_selecionados = MUNICIPIOS_ES[:tamanho_bloco]
-        elif BLOCO_ID == "2":
-            mun_selecionados = MUNICIPIOS_ES[tamanho_bloco:tamanho_bloco*2]
-        elif BLOCO_ID == "3":
-            mun_selecionados = MUNICIPIOS_ES[tamanho_bloco*2:tamanho_bloco*3]
-        elif BLOCO_ID == "4":
-            mun_selecionados = MUNICIPIOS_ES[tamanho_bloco*3:tamanho_bloco*4]
-        elif BLOCO_ID == "5":
-            mun_selecionados = MUNICIPIOS_ES[tamanho_bloco*4:tamanho_bloco*5]
-        elif BLOCO_ID == "6":
-            mun_selecionados = MUNICIPIOS_ES[tamanho_bloco*5:tamanho_bloco*6]
-        elif BLOCO_ID == "7":
-            mun_selecionados = MUNICIPIOS_ES[tamanho_bloco*6:tamanho_bloco*7]
-        elif BLOCO_ID == "8":
-            mun_selecionados = MUNICIPIOS_ES[tamanho_bloco*7:]
-
-        entes_alvo = []
-        if BLOCO_ID in ["1", "todos"]:
-            entes_alvo.append({"tipo": "Estado", "nome": "Espírito Santo", "slug": "estado-es"})
-
-        for m in mun_selecionados:
-            entes_alvo.append({"tipo": "Município", "nome": m, "slug": gerar_slug(m)})
-
-        print(f"--- EXECUTANDO BLOCO: {BLOCO_ID} ({len(mun_selecionados)} municipios selecionados) ---")
-    else:
-        anos_alvo = [ANO_ATUAL]
-        entes_alvo = [{"tipo": "Estado", "nome": "Espírito Santo", "slug": "estado-es"}] + [
-            {"tipo": "Município", "nome": m, "slug": gerar_slug(m)} for m in MUNICIPIOS_ES
-        ]
-
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"]
-        )
-        context = await browser.new_context(
-            viewport={"width": 1440, "height": 1080},
-            locale="pt-BR",
-            timezone_id="America/Sao_Paulo",
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
-        )
-
-        for ente in entes_alvo:
-            slug = ente["slug"]
-
-            if slug not in base_consolidada["entes"]:
-                base_consolidada["entes"][slug] = {
-                    "nome": ente["nome"],
-                    "tipo": ente["tipo"],
-                    "anos": {}
-                }
-
-            for ano in anos_alvo:
-                ano_str = str(ano)
-                forcar_atualizacao_ano = (ano == ANO_ATUAL)
-
-                anos_salvos = base_consolidada["entes"][slug].get("anos", {})
-                if not forcar_atualizacao_ano:
-                    if ano_str in anos_salvos and len(anos_salvos[ano_str]) >= len(PAGINAS_ALVO):
-                        print(f"-> [CHECKPOINT] Pulando {ente['nome']} ({ano_str}) - ja coletado.")
-                        continue
-
-                print(f"--- Coletando {ente['nome']} ({ano_str}) ---")
-
-                if ano_str not in base_consolidada["entes"][slug]["anos"]:
-                    base_consolidada["entes"][slug]["anos"][ano_str] = {}
-
-                dados_ano = base_consolidada["entes"][slug]["anos"][ano_str]
-
-                for chave_pagina, rota in PAGINAS_ALVO.items():
-                    if not forcar_atualizacao_ano:
-                        if chave_pagina in dados_ano and dados_ano[chave_pagina].get("quadros"):
-                            continue
-
-                    dados_ano[chave_pagina] = await coletar_pagina_json(
-                        context, ente["tipo"], slug, ano, chave_pagina, rota
-                    )
-
-                base_consolidada["entes"][slug]["anos"][ano_str] = dados_ano
-
-                caminho_ente_json = os.path.join(PASTA_MUNICIPIOS, f"{slug}.json")
-                with open(caminho_ente_json, "w", encoding="utf-8") as f:
-                    json.dump(base_consolidada["entes"][slug], f, ensure_ascii=False, indent=2)
-
-                base_consolidada["ultima_atualizacao"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                with open(ARQUIVO_JSON_CONSOLIDADO, "w", encoding="utf-8") as f:
-                    json.dump(base_consolidada, f, ensure_ascii=False)
-
-        await browser.close()
-
-    exportar_tabular(base_consolidada)
-    print(f"Concluido! Arquivos salvos em: {ARQUIVO_JSON_CONSOLIDADO}, {ARQUIVO_JSON_TABULAR} e {ARQUIVO_CSV_TABULAR}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    print(f"[TABULAR] Gerados {ARQUIVO_JSON_TABULAR} e {ARQUIVO_CSV_TABULAR} com {len(linhas)} linhas.")
