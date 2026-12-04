@@ -3,6 +3,7 @@ import re
 import csv
 import json
 import hashlib
+import asyncio
 from io import BytesIO
 from datetime import datetime
 from urllib.parse import urljoin
@@ -10,17 +11,18 @@ from urllib.parse import urljoin
 import requests
 import openpyxl
 from bs4 import BeautifulSoup
+from playwright.async_api import async_playwright
 
 MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "atualizar")  # 'atualizar' ou 'apenas_tabular'
 
-URL_PIB_ESTADUAL = "https://ijsn.es.gov.br/publicacoes/cadernos/pib-estadual"
+URL_PIB_TRIMESTRAL = "https://ijsn.es.gov.br/publicacoes/boletins/pib-trimestral"
 
 PASTA_DADOS = "dados"
 os.makedirs(PASTA_DADOS, exist_ok=True)
 
-ARQUIVO_BRUTO = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_bruto.json")
-ARQUIVO_TABULAR_JSON = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_tabular.json")
-ARQUIVO_TABULAR_CSV = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_tabular.csv")
+ARQUIVO_BRUTO = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_bruto.json")
+ARQUIVO_TABULAR_JSON = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_tabular.json")
+ARQUIVO_TABULAR_CSV = os.path.join(PASTA_DADOS, "ijsn_pib_trimestral_tabular.csv")
 
 HEADERS_HTTP = {
     "User-Agent": (
@@ -28,6 +30,8 @@ HEADERS_HTTP = {
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
     )
 }
+
+MAPA_ROMANO_TRIM = {"I": "1T", "II": "2T", "III": "3T", "IV": "4T"}
 
 
 def limpar_texto(txt):
@@ -85,17 +89,38 @@ def salvar_csv(caminho, registros):
             writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
 
 
-def localizar_ultima_planilha_pib_estadual():
-    resp = requests.get(URL_PIB_ESTADUAL, headers=HEADERS_HTTP, timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+def extrair_ano_trimestre(texto):
+    t = limpar_texto(texto)
+    if not t:
+        return None, ""
 
+    m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", t)
+    ano = int(m_ano.group(1)) if m_ano else None
+
+    trim = ""
+    m_ano_ponto = re.search(r"\b(?:19\d{2}|20\d{2})[./\-_T\s]+([1-4])(?:º|°|T|ºT)?\b", t, re.I)
+    if m_ano_ponto:
+        trim = f"{m_ano_ponto.group(1)}T"
+    else:
+        m_num = re.search(r"\b([1-4])\s*(?:º|°)?\s*(?:T(?:rim(?:estre)?)?)\b", t, re.I)
+        if m_num:
+            trim = f"{m_num.group(1)}T"
+        else:
+            m_rom = re.search(r"\b(IV|III|II|I)\s*(?:Trim(?:estre)?|T)\b", t, re.I)
+            if m_rom:
+                trim = MAPA_ROMANO_TRIM.get(m_rom.group(1).upper(), "")
+
+    return ano, trim
+
+
+def extrair_links_planilha_trimestral(html):
+    soup = BeautifulSoup(html, "html.parser")
     candidatos = []
     vistos = set()
 
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
-        full_url = urljoin(URL_PIB_ESTADUAL, href)
+        full_url = urljoin(URL_PIB_TRIMESTRAL, href)
         if full_url in vistos:
             continue
 
@@ -104,42 +129,85 @@ def localizar_ultima_planilha_pib_estadual():
         titulo_link = limpar_texto(a.get_text(" ", strip=True))
         texto_combinado = f"{titulo_link} {contexto}".lower()
 
-        eh_excel = re.search(r"\.(xlsx|xls)(\?|#|$)", full_url.lower()) is not None or "xlsx" in texto_combinado
-        eh_pib_estadual = "pib estadual" in texto_combinado or "pib_estadual" in full_url.lower()
-        eh_conta_producao = "conta" in texto_combinado and "produ" in texto_combinado
+        eh_planilha = (
+            re.search(r"\.(xlsx|xls)(\?|#|$)", full_url.lower()) is not None
+            or re.search(r"\b(xlsx|xls|excel)\b", texto_combinado) is not None
+        )
+        eh_pdf_ppt = re.search(r"\.(pdf|pptx|ppt)(\?|#|$)", full_url.lower()) is not None
 
-        if eh_excel and eh_pib_estadual and not eh_conta_producao:
+        if eh_planilha and not eh_pdf_ppt:
             vistos.add(full_url)
             m_data = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", contexto)
-            m_ano = re.search(r"\b(20\d{2})\b", texto_combinado)
-            dt_pub = None
+            dt_pub = datetime.min
             if m_data:
                 try:
                     dt_pub = datetime.strptime(m_data.group(1), "%d/%m/%Y")
                 except ValueError:
-                    dt_pub = None
+                    dt_pub = datetime.min
 
             candidatos.append({
                 "url": full_url,
                 "titulo": titulo_link or contexto[:140],
                 "contexto": contexto[:350],
                 "data_publicacao": m_data.group(1) if m_data else "",
-                "dt_pub": dt_pub or datetime.min,
-                "ano_edicao": int(m_ano.group(1)) if m_ano else 0,
+                "dt_pub": dt_pub,
             })
 
+    candidatos.sort(key=lambda x: x["dt_pub"], reverse=True)
+    for c in candidatos:
+        c.pop("dt_pub", None)
+    return candidatos
+
+
+async def localizar_planilha_pib_trimestral():
+    candidatos = []
+    try:
+        resp = requests.get(URL_PIB_TRIMESTRAL, headers=HEADERS_HTTP, timeout=30)
+        if resp.status_code == 200 and len(resp.text) > 1000:
+            candidatos = extrair_links_planilha_trimestral(resp.text)
+    except Exception as e:
+        print(f"   [AVISO] Falha HTTP direta em PIB Trimestral: {e}")
+
     if not candidatos:
-        raise RuntimeError("Não foi possível localizar a planilha do PIB Estadual na página do IJSN.")
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(
+                headless=True,
+                args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+            )
+            page = await browser.new_page(locale="pt-BR")
+            try:
+                await page.goto(URL_PIB_TRIMESTRAL, wait_until="networkidle", timeout=60000)
+                await asyncio.sleep(3.0)
+                candidatos = extrair_links_planilha_trimestral(await page.content())
+            finally:
+                await browser.close()
 
-    candidatos.sort(key=lambda x: (x["ano_edicao"], x["dt_pub"]), reverse=True)
-    escolhida = candidatos[0]
-    escolhida.pop("dt_pub", None)
-    return escolhida
+    if not candidatos:
+        raise RuntimeError("Não foi possível localizar a planilha Excel do PIB Trimestral no portal do IJSN.")
+
+    return candidatos[0]
 
 
-def ler_todas_as_guias_xlsx(conteudo_bytes):
-    wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
+def ler_todas_as_guias(conteudo_bytes, url_arquivo):
+    ext = os.path.splitext(url_arquivo.split("?")[0].lower())[1]
     guias = {}
+
+    if ext == ".xls":
+        import pandas as pd
+        excel_dict = pd.read_excel(BytesIO(conteudo_bytes), sheet_name=None, header=None)
+        for nome_guia, df in excel_dict.items():
+            linhas = []
+            for _, row in df.iterrows():
+                valores = [
+                    v.strftime("%Y-%m-%d") if isinstance(v, datetime) else (None if pd.isna(v) else v)
+                    for v in row.tolist()
+                ]
+                if any(v is not None and limpar_texto(v) != "" for v in valores):
+                    linhas.append(valores)
+            guias[str(nome_guia)] = linhas
+        return guias
+
+    wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
     for nome_guia in wb.sheetnames:
         ws = wb[nome_guia]
         linhas = []
@@ -155,9 +223,8 @@ def ler_todas_as_guias_xlsx(conteudo_bytes):
     return guias
 
 
-def extrair_tabular_de_guia(doc_bruto):
+def extrair_tabular_trimestral(doc_bruto):
     registros = []
-    ano_edicao = doc_bruto.get("ano_edicao")
     data_pub = doc_bruto.get("data_publicacao", "")
     arquivo_origem = doc_bruto.get("titulo", "")
     url_arquivo = doc_bruto.get("url", "")
@@ -198,6 +265,7 @@ def extrair_tabular_de_guia(doc_bruto):
                     break
 
             rotulo_linha = " | ".join(rotulos) if rotulos else f"Linha_{r_idx + 1}"
+            ano_linha, trim_linha = extrair_ano_trimestre(rotulo_linha)
 
             for c_idx, val in enumerate(row):
                 num_val = normalizar_numero(val)
@@ -205,13 +273,20 @@ def extrair_tabular_de_guia(doc_bruto):
                     continue
 
                 col_cab = cabecalhos.get(c_idx, f"Coluna_{c_idx + 1}")
-                m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", col_cab)
+                ano_col, trim_col = extrair_ano_trimestre(col_cab)
 
-                if m_ano and limpar_texto(val) == m_ano.group(1) and c_idx > 0:
+                if ano_col and limpar_texto(val) == str(ano_col) and r_idx < primeira_num:
                     continue
 
+                ano_final = ano_col or ano_linha
+                trim_final = trim_col or trim_linha
+                competencia = (
+                    f"{ano_final}-{trim_final}"
+                    if (ano_final and trim_final)
+                    else (str(ano_final) if ano_final else trim_final)
+                )
+
                 registros.append({
-                    "ano_edicao": ano_edicao,
                     "data_publicacao": data_pub,
                     "arquivo_origem": arquivo_origem,
                     "url_arquivo": url_arquivo,
@@ -221,7 +296,9 @@ def extrair_tabular_de_guia(doc_bruto):
                     "coluna_excel": c_idx + 1,
                     "indicador_ou_atividade": rotulo_linha,
                     "cabecalho_coluna": col_cab,
-                    "ano": int(m_ano.group(1)) if m_ano else None,
+                    "ano": ano_final,
+                    "trimestre": trim_final,
+                    "competencia": competencia,
                     "valor_bruto": limpar_texto(val),
                     "valor_numerico": num_val,
                 })
@@ -229,12 +306,13 @@ def extrair_tabular_de_guia(doc_bruto):
     return registros
 
 
-def chave_registro_estadual(reg):
+def chave_registro_trimestral(reg):
     return (
         limpar_texto(reg.get("guia")),
         limpar_texto(reg.get("indicador_ou_atividade")),
         limpar_texto(reg.get("cabecalho_coluna")),
         str(reg.get("ano") or ""),
+        limpar_texto(reg.get("trimestre")),
     )
 
 
@@ -242,19 +320,18 @@ def mesclar_tabular_preservando_historico(registros_novos):
     existentes = carregar_json(ARQUIVO_TABULAR_JSON, [])
     mapa = {}
 
-    # 1. Carrega histórico já salvo
     for r in existentes:
-        mapa[chave_registro_estadual(r)] = r
+        mapa[chave_registro_trimestral(r)] = r
 
-    # 2. Atualiza ou insere os registros da planilha mais recente sem apagar séries antigas ausentes
     for r in registros_novos:
-        mapa[chave_registro_estadual(r)] = r
+        mapa[chave_registro_trimestral(r)] = r
 
     consolidado = list(mapa.values())
     consolidado.sort(
         key=lambda x: (
             x.get("guia_ordem") or 999,
             x.get("ano") or 0,
+            x.get("trimestre") or "",
             x.get("linha_excel") or 0,
             x.get("coluna_excel") or 0,
         )
@@ -262,7 +339,7 @@ def mesclar_tabular_preservando_historico(registros_novos):
     return consolidado
 
 
-def main():
+async def main():
     base_bruta = carregar_json(
         ARQUIVO_BRUTO,
         {
@@ -276,14 +353,14 @@ def main():
         ultimo = base_bruta.get("ultimo_arquivo") or {}
         if not ultimo.get("guias") and base_bruta.get("historico_arquivos"):
             ultimo = list(base_bruta["historico_arquivos"].values())[-1]
-        novos = extrair_tabular_de_guia(ultimo) if ultimo.get("guias") else []
+        novos = extrair_tabular_trimestral(ultimo) if ultimo.get("guias") else []
         consolidado = mesclar_tabular_preservando_historico(novos)
         salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
         salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
-        print(f"[PIB ESTADUAL] Tabular regerado com histórico preservado: {len(consolidado)} registros.")
+        print(f"[PIB TRIMESTRAL] Tabular regerado com histórico preservado: {len(consolidado)} registros.")
         return
 
-    meta = localizar_ultima_planilha_pib_estadual()
+    meta = await localizar_planilha_pib_trimestral()
     resp = requests.get(meta["url"], headers=HEADERS_HTTP, timeout=90)
     resp.raise_for_status()
     conteudo = resp.content
@@ -292,12 +369,11 @@ def main():
     hist = base_bruta.setdefault("historico_arquivos", {})
     if sha256 in hist and hist[sha256].get("guias"):
         doc_bruto = hist[sha256]
-        print(f"[PIB ESTADUAL] Planilha sem alterações ({meta['titulo']}). Preservando histórico e atualizando tabular.")
+        print(f"[PIB TRIMESTRAL] Planilha sem alterações ({meta['data_publicacao']}). Preservando histórico.")
     else:
-        guias = ler_todas_as_guias_xlsx(conteudo)
+        guias = ler_todas_as_guias(conteudo, meta["url"])
         doc_bruto = {
             "coletado_em": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "ano_edicao": meta["ano_edicao"],
             "data_publicacao": meta["data_publicacao"],
             "titulo": meta["titulo"],
             "contexto": meta["contexto"],
@@ -312,16 +388,17 @@ def main():
     base_bruta["ultimo_arquivo"] = doc_bruto
     salvar_json(ARQUIVO_BRUTO, base_bruta)
 
-    registros_novos = extrair_tabular_de_guia(doc_bruto)
+    registros_novos = extrair_tabular_trimestral(doc_bruto)
     consolidado = mesclar_tabular_preservando_historico(registros_novos)
     salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
     salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
 
     print(
-        f"[PIB ESTADUAL] Arquivo: {meta['titulo']} | Guias: {doc_bruto['total_guias']} | "
-        f"Novos/atualizados: {len(registros_novos)} | Total tabular: {len(consolidado)}"
+        f"[PIB TRIMESTRAL] Arquivo: {meta['titulo']} ({meta['data_publicacao']}) | "
+        f"Guias: {doc_bruto['total_guias']} | Novos/atualizados: {len(registros_novos)} | "
+        f"Total tabular: {len(consolidado)}"
     )
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
