@@ -1,4 +1,4 @@
-name: Robô PIB IJSN (Trimestral + Estadual)
+name: Robô PIB IJSN (Estadual + Trimestral)
 
 on:
   schedule:
@@ -7,13 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       modo_execucao:
-        description: 'Qual escopo você quer coletar?'
+        description: 'Modo de execução'
         required: true
         default: 'atualizar'
         type: choice
         options:
           - atualizar
-          - historico_completo
           - apenas_tabular
 
 permissions:
@@ -22,7 +21,7 @@ permissions:
 jobs:
   coletar_pib_ijsn:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
 
     steps:
       - name: 1. Baixar repositório
@@ -35,16 +34,19 @@ jobs:
 
       - name: 3. Instalar dependências e Chromium
         run: |
-          pip install requests beautifulsoup4 openpyxl playwright
+          pip install requests beautifulsoup4 openpyxl xlrd pandas playwright
           playwright install chromium
           playwright install-deps chromium
 
-      - name: 4. Executar Coletor PIB IJSN
+      - name: 4. Executar Coletor PIB Estadual
+        run: python coletor_ijsn_pib_estadual.py
+
+      - name: 5. Executar Coletor PIB Trimestral
         env:
           MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-        run: python coletor_ijsn_pib.py
+        run: python coletor_ijsn_pib_trimestral.py
 
-      - name: 5. Salvar JSONs e CSVs atualizados no repositório
+      - name: 6. Salvar JSONs e CSVs atualizados no repositório
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "Robô PIB IJSN"
