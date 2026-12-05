@@ -359,6 +359,21 @@ def mesclar_tabular_preservando_historico(registros_novos):
     return consolidado
 
 
+# O IJSN numera as abas como "2.1", "2.2"...; edições antigas usavam "Planilha2"...
+GUIAS_VISAO_ES_BR = {
+    "2.1": "pib", "Planilha2": "pib",
+    "2.2": "participacao", "Planilha3": "participacao",
+    "2.4": "variacao", "Planilha5": "variacao",
+    "2.5": "vab", "Planilha6": "vab",
+    "2.6": "per_capita", "Planilha7": "per_capita",
+}
+
+
+def nome_ente(txt):
+    t = limpar_texto(txt).lower().split("|")[0].strip()
+    return re.sub(r"[^a-zà-ú ]", "", t).strip()
+
+
 def gerar_visao_es_brasil_anual(registros_consolidados):
     """Gera arquivo derivado enxuto (uma linha por ano) comparando ES e Brasil."""
     por_ano = {}
@@ -368,8 +383,10 @@ def gerar_visao_es_brasil_anual(registros_consolidados):
         if not ano:
             continue
 
-        guia = limpar_texto(r.get("guia"))
-        atividade = limpar_texto(r.get("indicador_ou_atividade")).lower()
+        guia = GUIAS_VISAO_ES_BR.get(limpar_texto(r.get("guia")))
+        if not guia:
+            continue
+        atividade = nome_ente(r.get("indicador_ou_atividade"))
         val = r.get("valor_numerico")
         if val is None:
             continue
@@ -390,25 +407,25 @@ def gerar_visao_es_brasil_anual(registros_consolidados):
             },
         )
 
-        if guia == "Planilha2":
+        if guia == "pib":
             if atividade == "espírito santo":
                 linha["pib_corrente_es_mi"] = val
             elif atividade == "brasil":
                 linha["pib_corrente_br_mi"] = val
-        elif guia == "Planilha3":
+        elif guia == "participacao":
             if atividade == "espírito santo":
                 linha["participacao_es_br_pct"] = val
-        elif guia == "Planilha5":
+        elif guia == "variacao":
             if atividade == "espírito santo":
                 linha["variacao_real_es_pct"] = val
             elif atividade == "brasil":
                 linha["variacao_real_br_pct"] = val
-        elif guia == "Planilha6":
+        elif guia == "vab":
             if atividade == "espírito santo":
                 linha["vab_corrente_es_mi"] = val
             elif atividade == "brasil":
                 linha["vab_corrente_br_mi"] = val
-        elif guia == "Planilha7":
+        elif guia == "per_capita":
             if atividade == "espírito santo":
                 linha["pib_per_capita_es_rs"] = val
             elif atividade == "brasil":
