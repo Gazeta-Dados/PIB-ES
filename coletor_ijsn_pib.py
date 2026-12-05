@@ -1,3 +1,4 @@
+Python
 import os
 import re
 import csv
@@ -28,6 +29,8 @@ HEADERS_HTTP = {
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
     )
 }
+
+GUIAS_IGNORADAS = {"Capa", "Sumário"}
 
 
 def limpar_texto(txt):
@@ -83,6 +86,13 @@ def salvar_csv(caminho, registros):
         writer.writeheader()
         for r in registros:
             writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
+
+
+def linha_e_rodape_ou_nota(texto):
+    t = limpar_texto(texto).lower()
+    if not t:
+        return True
+    return t.startswith(("fonte:", "elaboração:", "elaboracao:", "nota:", "notas:"))
 
 
 def localizar_ultima_planilha_pib_estadual():
@@ -141,6 +151,7 @@ def ler_todas_as_guias_xlsx(conteudo_bytes):
     wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
     guias = {}
     for nome_guia in wb.sheetnames:
+        nome_limpo = limpar_texto(nome_guia)
         ws = wb[nome_guia]
         linhas = []
         for row in ws.iter_rows(values_only=True):
@@ -150,7 +161,8 @@ def ler_todas_as_guias_xlsx(conteudo_bytes):
             ]
             if any(v is not None and limpar_texto(v) != "" for v in valores):
                 linhas.append(valores)
-        guias[nome_guia] = linhas
+        if nome_limpo and linhas:
+            guias[nome_limpo] = linhas
     wb.close()
     return guias
 
@@ -162,8 +174,9 @@ def extrair_tabular_de_guia(doc_bruto):
     arquivo_origem = doc_bruto.get("titulo", "")
     url_arquivo = doc_bruto.get("url", "")
 
-    for idx_guia, (nome_guia, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
-        if not linhas:
+    for idx_guia, (nome_guia_raw, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
+        nome_guia = limpar_texto(nome_guia_raw)
+        if not nome_guia or nome_guia in GUIAS_IGNORADAS or not linhas:
             continue
 
         max_cols = max((len(r) for r in linhas), default=0)
@@ -183,7 +196,7 @@ def extrair_tabular_de_guia(doc_bruto):
             for r_idx in range(inicio_cab, primeira_num):
                 if c_idx < len(linhas[r_idx]):
                     t = limpar_texto(linhas[r_idx][c_idx])
-                    if t and t not in partes:
+                    if t and not linha_e_rodape_ou_nota(t) and t not in partes:
                         partes.append(t)
             cabecalhos[c_idx] = " | ".join(partes) if partes else f"Coluna_{c_idx + 1}"
 
@@ -198,6 +211,8 @@ def extrair_tabular_de_guia(doc_bruto):
                     break
 
             rotulo_linha = " | ".join(rotulos) if rotulos else f"Linha_{r_idx + 1}"
+            if linha_e_rodape_ou_nota(rotulo_linha):
+                continue
 
             for c_idx, val in enumerate(row):
                 num_val = normalizar_numero(val)
@@ -232,8 +247,8 @@ def extrair_tabular_de_guia(doc_bruto):
 def chave_registro_estadual(reg):
     return (
         limpar_texto(reg.get("guia")),
-        limpar_texto(reg.get("indicador_ou_atividade")),
-        limpar_texto(reg.get("cabecalho_coluna")),
+        str(reg.get("linha_excel") or ""),
+        str(reg.get("coluna_excel") or ""),
         str(reg.get("ano") or ""),
     )
 
@@ -242,11 +257,9 @@ def mesclar_tabular_preservando_historico(registros_novos):
     existentes = carregar_json(ARQUIVO_TABULAR_JSON, [])
     mapa = {}
 
-    # 1. Carrega histórico já salvo
     for r in existentes:
         mapa[chave_registro_estadual(r)] = r
 
-    # 2. Atualiza ou insere os registros da planilha mais recente sem apagar séries antigas ausentes
     for r in registros_novos:
         mapa[chave_registro_estadual(r)] = r
 
