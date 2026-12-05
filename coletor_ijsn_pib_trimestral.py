@@ -98,12 +98,16 @@ def salvar_json(caminho, dados):
 def salvar_csv(caminho, registros):
     if not registros:
         return
-    colunas = list(registros[0].keys())
+    colunas = []
+    for r in registros:
+        for k in r.keys():
+            if k not in colunas:
+                colunas.append(k)
     with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",")
+        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",", extrasaction="ignore")
         writer.writeheader()
         for r in registros:
-            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
+            writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in colunas})
 
 
 def extrair_ano_trimestre(texto):
@@ -405,7 +409,6 @@ def mesclar_tabular_preservando_historico(registros_novos):
 
 
 def gerar_visao_es_brasil_trimestral(doc_bruto):
-    """Gera arquivo derivado enxuto (uma linha por trimestre) comparando ES e Brasil."""
     guias = doc_bruto.get("guias", {})
     por_comp = {}
 
@@ -429,7 +432,6 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
             },
         )
 
-    # Planilha1: ajuste sazonal do ES (última linha de dados)
     p1 = guias.get("Planilha1", [])
     if len(p1) >= 2:
         header_p1 = p1[1]
@@ -443,7 +445,6 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
                         if ano and trim and val is not None:
                             get_row(ano, trim)["var_trim_sazonal_es_pct"] = val
 
-    # Planilha2 (acumulado ano), Planilha3 (interanual), Planilha4 (4 trimestres) -> col 5 = PIB ES, col 9 = PIB BR
     mapa_planilhas = {
         "Planilha2": ("var_acum_ano_es_pct", "var_acum_ano_br_pct"),
         "Planilha3": ("var_interanual_es_pct", "var_interanual_br_pct"),
@@ -461,7 +462,6 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
                 if v_br is not None:
                     get_row(ano, trim)[col_br] = v_br
 
-    # Planilha6: PIB nominal trimestral ES (R$ bilhões)
     for r in guias.get("Planilha6", []):
         per = limpar_texto(r[1] if len(r) > 1 else "")
         ano, trim = extrair_ano_trimestre(per)
