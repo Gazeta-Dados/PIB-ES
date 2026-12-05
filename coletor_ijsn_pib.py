@@ -67,6 +67,13 @@ def normalizar_numero(val):
         return None
 
 
+def eh_ano_inteiro(val):
+    num = normalizar_numero(val)
+    if num is None:
+        return False
+    return float(num).is_integer() and 1990 <= int(num) <= 2100
+
+
 def carregar_json(caminho, padrao):
     if os.path.exists(caminho):
         with open(caminho, "r", encoding="utf-8") as f:
@@ -82,12 +89,16 @@ def salvar_json(caminho, dados):
 def salvar_csv(caminho, registros):
     if not registros:
         return
-    colunas = list(registros[0].keys())
+    colunas = []
+    for r in registros:
+        for k in r.keys():
+            if k not in colunas:
+                colunas.append(k)
     with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",")
+        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",", extrasaction="ignore")
         writer.writeheader()
         for r in registros:
-            writer.writerow({k: ("" if v is None else v) for k, v in r.items()})
+            writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in colunas})
 
 
 def linha_e_rodape_ou_nota(texto):
@@ -185,24 +196,41 @@ def extrair_tabular_de_guia(doc_bruto):
         if max_cols == 0:
             continue
 
-        primeira_num = len(linhas)
+        # Localiza a linha que contém anos (ex: 2002..2024)
+        linha_anos_idx = None
         for i, r in enumerate(linhas):
-            if any(normalizar_numero(c) is not None for c in r[1:]):
+            anos_na_linha = [c for c in r[1:] if eh_ano_inteiro(c)]
+            if len(anos_na_linha) >= 2:
+                linha_anos_idx = i
+                break
+
+        start_search = (linha_anos_idx + 1) if linha_anos_idx is not None else 0
+        primeira_num = len(linhas)
+        for i in range(start_search, len(linhas)):
+            r = linhas[i]
+            if any(normalizar_numero(c) is not None and not eh_ano_inteiro(c) for c in r[1:]):
                 primeira_num = i
                 break
 
-        inicio_cab = max(0, primeira_num - 3)
+        ref_cab = linha_anos_idx if linha_anos_idx is not None else primeira_num
+        inicio_cab = max(0, ref_cab - 2)
+        fim_cab = max(primeira_num, ref_cab + 1)
+
         cabecalhos = {}
         for c_idx in range(max_cols):
             partes = []
-            for r_idx in range(inicio_cab, primeira_num):
-                if c_idx < len(linhas[r_idx]):
-                    t = limpar_texto(linhas[r_idx][c_idx])
+            for r_idx in range(inicio_cab, fim_cab):
+                if r_idx < len(linhas) and c_idx < len(linhas[r_idx]):
+                    val_cell = linhas[r_idx][c_idx]
+                    t = limpar_texto(int(normalizar_numero(val_cell)) if eh_ano_inteiro(val_cell) else val_cell)
                     if t and not linha_e_rodape_ou_nota(t) and t not in partes:
                         partes.append(t)
             cabecalhos[c_idx] = " | ".join(partes) if partes else f"Coluna_{c_idx + 1}"
 
         for r_idx, row in enumerate(linhas):
+            if linha_anos_idx is not None and r_idx <= linha_anos_idx:
+                continue
+
             rotulos = []
             for c_idx in range(min(len(row), max_cols)):
                 val = row[c_idx]
@@ -403,3 +431,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+Se você já tiver o dados/ijsn_pib_estadual_bruto.json salvo no repositório, pode rodar com MODO_EXECUCAO=apenas_tabular para reprocessar tudo na hora e preencher os anos de 2002 a 2024.   
+{94FEC0DA-E3B6-41BB-BC87-6B2B732C59D5}.png
