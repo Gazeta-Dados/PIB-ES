@@ -1,106 +1,65 @@
 name: Robô PIB IJSN (Estadual + Trimestral)
 
-
-
 on:
-
 schedule:
-
-cron: '0 10 10 * *'
-
+- cron: '0 10 10 * *'
 
 workflow_dispatch:
-
 inputs:
-
 modo_execucao:
-
 description: 'Modo de execução'
-
 required: true
-
 default: 'atualizar'
-
 type: choice
-
 options:
-
-atualizar
-apenas_tabular
-
+- atualizar
+- apenas_tabular
 
 permissions:
-
 contents: write
 
-
-
 jobs:
-
 coletar_pib_ijsn:
-
 runs-on: ubuntu-latest
-
 timeout-minutes: 30
 
-
-
 steps:
+  - name: 1. Baixar repositório
+    uses: actions/checkout@v4
 
-name: 1. Baixar repositório
-uses: actions/checkout@v6
+  - name: 2. Configurar Python 3.11
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
 
+  - name: 3. Instalar dependências e Chromium
+    run: |
+      pip install requests beautifulsoup4 openpyxl xlrd pandas playwright
+      playwright install chromium
+      playwright install-deps chromium
 
+  - name: 4. Executar Coletor PIB Estadual
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+    run: python coletor_ijsn_pib.py
 
-name: 2. Configurar Python 3.11
-uses: actions/setup-python@v6
+  - name: 5. Executar Coletor PIB Trimestral
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+    run: python coletor_ijsn_pib_trimestral.py
 
-with:
-
-python-version: '3.11'
-
-
-
-name: 3. Instalar dependências e Chromium
-run: |
-
-pip install requests beautifulsoup4 openpyxl xlrd pandas playwright
-
-playwright install chromium
-
-playwright install-deps chromium
-
-
-
-name: 4. Executar Coletor PIB Estadual
-env:
-
-MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-
-run: python coletor_ijsn_pib.py
-
-
-
-name: 5. Executar Coletor PIB Trimestral
-env:
-
-MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-
-run: python coletor_ijsn_pib_trimestral.py
-
-
-
-name: 6. Salvar JSONs e CSVs atualizados no repositório
-run: |
-
-git config --local user.email "github-actions[bot]@users.noreply.github.com"
-
-git config --local user.name "Robô PIB IJSN"
-
-git pull --rebase origin ${{ github.ref_name }} || true
-
-git add dados/
-
-git diff --staged --quiet || git commit -m "📈 Atualização PIB IJSN ($(date +'%Y-%m-%d'))"
-
-git push
+  - name: 6. Salvar JSONs e CSVs atualizados no repositório
+    run: |
+      git config --local user.email "github-actions[bot]@users.noreply.github.com"
+      git config --local user.name "Robô PIB IJSN"
+      mkdir -p dados
+      git add dados/
+      if ! git diff --staged --quiet; then
+        git commit -m "📈 Atualização PIB IJSN ($(date +'%Y-%m-%d'))"
+        for i in 1 2 3; do
+          git pull --rebase origin ${{ github.ref_name }} && git push origin${{ github.ref_name }} && break
+          sleep 3
+        done
+      else
+        echo "Nenhuma alteração nova em dados/ para comitar."
+      fi
