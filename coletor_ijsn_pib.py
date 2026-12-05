@@ -187,7 +187,13 @@ def localizar_ultima_planilha_pib_estadual():
         if eh_excel and eh_pib_estadual and not eh_conta_producao:
             vistos.add(full_url)
             m_data = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", contexto)
-            m_ano = re.search(r"\b(20\d{2})\b", texto_combinado)
+            # Ano de referência só do nome do arquivo/pasta ou do título do link,
+            # nunca da data de publicação ("14/11/2025" não é o ano do PIB).
+            from urllib.parse import unquote
+            caminho_url = unquote(full_url.split("?")[0]).lower()
+            m_ano = (re.search(r"(?<!\d)(20\d{2})(?!\d)", caminho_url.rsplit("/", 1)[-1])
+                     or re.search(r"(?<!\d)(20\d{2})(?!\d)", titulo_link)
+                     or re.search(r"/(20\d{2})/", caminho_url))
             dt_pub = None
             if m_data:
                 try:
@@ -207,7 +213,8 @@ def localizar_ultima_planilha_pib_estadual():
     if not candidatos:
         raise RuntimeError("Não foi possível localizar a planilha do PIB Estadual na página do IJSN.")
 
-    candidatos.sort(key=lambda x: (x["ano_edicao"], x["dt_pub"]), reverse=True)
+    # Mais nova primeiro: data oficial de publicação, depois ano de referência.
+    candidatos.sort(key=lambda x: (x["dt_pub"], x["ano_edicao"]), reverse=True)
     escolhida = candidatos[0]
     escolhida.pop("dt_pub", None)
     return escolhida
