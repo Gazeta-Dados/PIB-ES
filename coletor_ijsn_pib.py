@@ -1,4 +1,3 @@
-Python
 import os
 import re
 import csv
@@ -22,6 +21,9 @@ os.makedirs(PASTA_DADOS, exist_ok=True)
 ARQUIVO_BRUTO = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_bruto.json")
 ARQUIVO_TABULAR_JSON = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_tabular.json")
 ARQUIVO_TABULAR_CSV = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_tabular.csv")
+
+ARQUIVO_VISAO_ES_BR_JSON = os.path.join(PASTA_DADOS, "pib_estadual_es_brasil_anual.json")
+ARQUIVO_VISAO_ES_BR_CSV = os.path.join(PASTA_DADOS, "pib_estadual_es_brasil_anual.csv")
 
 HEADERS_HTTP = {
     "User-Agent": (
@@ -275,6 +277,67 @@ def mesclar_tabular_preservando_historico(registros_novos):
     return consolidado
 
 
+def gerar_visao_es_brasil_anual(registros_consolidados):
+    """Gera arquivo derivado enxuto (uma linha por ano) comparando ES e Brasil."""
+    por_ano = {}
+
+    for r in registros_consolidados:
+        ano = r.get("ano")
+        if not ano:
+            continue
+
+        guia = limpar_texto(r.get("guia"))
+        atividade = limpar_texto(r.get("indicador_ou_atividade")).lower()
+        val = r.get("valor_numerico")
+        if val is None:
+            continue
+
+        linha = por_ano.setdefault(
+            int(ano),
+            {
+                "ano": int(ano),
+                "pib_corrente_es_mi": None,
+                "pib_corrente_br_mi": None,
+                "participacao_es_br_pct": None,
+                "variacao_real_es_pct": None,
+                "variacao_real_br_pct": None,
+                "vab_corrente_es_mi": None,
+                "vab_corrente_br_mi": None,
+                "pib_per_capita_es_rs": None,
+                "pib_per_capita_br_rs": None,
+            },
+        )
+
+        if guia == "Planilha2":
+            if atividade == "espírito santo":
+                linha["pib_corrente_es_mi"] = val
+            elif atividade == "brasil":
+                linha["pib_corrente_br_mi"] = val
+        elif guia == "Planilha3":
+            if atividade == "espírito santo":
+                linha["participacao_es_br_pct"] = val
+        elif guia == "Planilha5":
+            if atividade == "espírito santo":
+                linha["variacao_real_es_pct"] = val
+            elif atividade == "brasil":
+                linha["variacao_real_br_pct"] = val
+        elif guia == "Planilha6":
+            if atividade == "espírito santo":
+                linha["vab_corrente_es_mi"] = val
+            elif atividade == "brasil":
+                linha["vab_corrente_br_mi"] = val
+        elif guia == "Planilha7":
+            if atividade == "espírito santo":
+                linha["pib_per_capita_es_rs"] = val
+            elif atividade == "brasil":
+                linha["pib_per_capita_br_rs"] = val
+
+    ordenado = [por_ano[a] for a in sorted(por_ano.keys())]
+    salvar_json(ARQUIVO_VISAO_ES_BR_JSON, ordenado)
+    salvar_csv(ARQUIVO_VISAO_ES_BR_CSV, ordenado)
+    print(f"[PIB ESTADUAL - VISÃO ES/BR] Gerados {len(ordenado)} anos em {ARQUIVO_VISAO_ES_BR_CSV}.")
+
+
 def main():
     base_bruta = carregar_json(
         ARQUIVO_BRUTO,
@@ -293,6 +356,7 @@ def main():
         consolidado = mesclar_tabular_preservando_historico(novos)
         salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
         salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
+        gerar_visao_es_brasil_anual(consolidado)
         print(f"[PIB ESTADUAL] Tabular regerado com histórico preservado: {len(consolidado)} registros.")
         return
 
@@ -329,6 +393,7 @@ def main():
     consolidado = mesclar_tabular_preservando_historico(registros_novos)
     salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
     salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
+    gerar_visao_es_brasil_anual(consolidado)
 
     print(
         f"[PIB ESTADUAL] Arquivo: {meta['titulo']} | Guias: {doc_bruto['total_guias']} | "
