@@ -1,4 +1,4 @@
-name: Robô PIB IJSN (Estadual + Trimestral)
+name: Robô PIB IJSN (Estadual + Trimestral + Municipal)
 
 on:
   schedule:
@@ -48,7 +48,12 @@ jobs:
           MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
         run: python coletor_ijsn_pib_trimestral.py
 
-      - name: 6. Salvar JSONs e CSVs atualizados no repositório
+      - name: 6. Executar Coletor PIB Municipal
+        env:
+          MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+        run: python coletor_ijsn_pib_municipal.py
+
+      - name: 7. Salvar JSONs e CSVs atualizados no repositório
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "Robô PIB IJSN"
