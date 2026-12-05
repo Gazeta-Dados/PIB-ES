@@ -1,6 +1,7 @@
 import os
 import re
 import csv
+import unicodedata
 import json
 import hashlib
 from io import BytesIO
@@ -32,7 +33,12 @@ HEADERS_HTTP = {
     )
 }
 
-GUIAS_IGNORADAS = {"Capa", "Sumário"}
+GUIAS_IGNORADAS_PREFIXOS = ("capa", "sumario", "indice", "nota", "metodologia", "glossario", "metadados")
+
+
+def eh_guia_ignorada(nome):
+    g = "".join(c for c in unicodedata.normalize("NFD", str(nome or "")) if unicodedata.category(c) != "Mn").strip().lower()
+    return not g or g.startswith(GUIAS_IGNORADAS_PREFIXOS)
 
 TITULOS_GUIAS_PIB_ESTADUAL = {
     "Planilha1": "Resumo dos resultados do PIB do Espírito Santo",
@@ -116,6 +122,21 @@ def salvar_json(caminho, dados):
         json.dump(dados, f, ensure_ascii=False, indent=2)
 
 
+def formatar_valor_csv_pt_br(val, col=""):
+    """CSV no padrão brasileiro: vírgula decimal, 2 casas; anos e códigos inteiros."""
+    if val is None or val == "":
+        return ""
+    if isinstance(val, bool):
+        return "Sim" if val else "Não"
+    c = str(col).lower()
+    inteiro = any(k in c for k in ("ano", "codigo", "linha_excel", "coluna_excel", "ordem", "trimestre", "populacao"))
+    if isinstance(val, (int, float)):
+        if inteiro and float(val).is_integer():
+            return str(int(val))
+        return f"{float(val):.2f}".replace(".", ",")
+    return str(val).strip()
+
+
 def salvar_csv(caminho, registros):
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     if not registros:
@@ -123,13 +144,13 @@ def salvar_csv(caminho, registros):
     colunas = []
     for r in registros:
         for k in r.keys():
-            if k not in colunas:
+            if k not in colunas and k != "valor_bruto":  # texto cru confunde no Excel; fica no JSON
                 colunas.append(k)
     with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",", extrasaction="ignore")
+        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=";", extrasaction="ignore")
         writer.writeheader()
         for r in registros:
-            writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in colunas})
+            writer.writerow({k: formatar_valor_csv_pt_br(r.get(k), k) for k in colunas})
 
 
 def linha_e_rodape_ou_nota(texto):
@@ -221,7 +242,7 @@ def extrair_tabular_de_guia(doc_bruto):
 
     for idx_guia, (nome_guia_raw, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
         nome_guia = limpar_texto(nome_guia_raw)
-        if not nome_guia or nome_guia in GUIAS_IGNORADAS or not linhas:
+        if not nome_guia or eh_guia_ignorada(nome_guia) or not linhas:
             continue
 
         titulo_guia = TITULOS_GUIAS_PIB_ESTADUAL.get(nome_guia, nome_guia)
@@ -305,6 +326,10 @@ def extrair_tabular_de_guia(doc_bruto):
                     if m_ano:
                         ano_final = int(m_ano.group(1))
 
+                # Sem ano válido não é série histórica (ex.: números de seção, notas)
+                if ano_final is None or not (1990 <= int(ano_final) <= 2100):
+                    continue
+
                 if ano_final and limpar_texto(val) == str(ano_final) and c_idx > 0:
                     continue
 
@@ -322,7 +347,7 @@ def extrair_tabular_de_guia(doc_bruto):
                     "cabecalho_coluna": col_cab,
                     "ano": ano_final,
                     "valor_bruto": limpar_texto(val),
-                    "valor_numerico": num_val,
+                    "valor_numerico": round(num_val, 4),
                 })
 
     return registros
@@ -390,6 +415,7 @@ def gerar_visao_es_brasil_anual(registros_consolidados):
         val = r.get("valor_numerico")
         if val is None:
             continue
+        val = round(float(val), 2)
 
         linha = por_ano.setdefault(
             int(ano),
