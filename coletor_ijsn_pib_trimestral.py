@@ -430,6 +430,7 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
                 "trimestre": trim,
                 "competencia": comp,
                 "indice_volume_es": None,
+                "indice_volume_br": None,
                 "var_trim_sazonal_es_pct": None,
                 "var_interanual_es_pct": None,
                 "var_interanual_br_pct": None,
@@ -465,6 +466,30 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
                         val = normalizar_numero(r[c_idx])
                         if ano and trim and val is not None:
                             get_row(ano, trim)[campo_p1] = val
+
+    # Série dessazonalizada (base 2002=100): o IJSN só a publica na aba "Valores" (Gráfico 6).
+    valores = guias.get("Valores", [])
+    col_idx = None
+    for r in valores[:6]:
+        for c, v in enumerate(r):
+            if "dessazonalizada" in limpar_texto(v).lower():
+                col_idx = c
+    if col_idx is not None:
+        ultimo_ano_v = None
+        for r in valores:
+            if len(r) <= col_idx + 3:
+                continue
+            ano_cel, trim_cel = r[col_idx], limpar_texto(r[col_idx + 1])
+            if isinstance(ano_cel, (int, float)) and 1990 < int(ano_cel) < 2100:
+                ultimo_ano_v = int(ano_cel)
+            trim = {"I": "1T", "II": "2T", "III": "3T", "IV": "4T"}.get(trim_cel.upper())
+            if ultimo_ano_v and trim:
+                v_es = normalizar_numero(r[col_idx + 2])
+                v_br = normalizar_numero(r[col_idx + 3])
+                if v_es is not None:
+                    get_row(ultimo_ano_v, trim)["indice_volume_es"] = v_es
+                if v_br is not None:
+                    get_row(ultimo_ano_v, trim)["indice_volume_br"] = v_br
 
     mapa_planilhas = {
         "Planilha2": ("var_acum_ano_es_pct", "var_acum_ano_br_pct"),
