@@ -111,11 +111,13 @@ def carregar_json(caminho, padrao):
 
 
 def salvar_json(caminho, dados):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
     with open(caminho, "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=2)
 
 
 def salvar_csv(caminho, registros):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
     if not registros:
         return
     colunas = []
@@ -419,6 +421,7 @@ def gerar_visao_es_brasil_anual(registros_consolidados):
 
 
 def main():
+    os.makedirs(PASTA_DADOS, exist_ok=True)
     base_bruta = carregar_json(
         ARQUIVO_BRUTO,
         {
@@ -481,9 +484,20 @@ def main():
     gerar_visao_es_brasil_anual(consolidado)
 
     anos_unicos = sorted({r["ano"] for r in consolidado if r.get("ano")})
+    arquivos_gerados = [
+        fn for fn in (
+            ARQUIVO_BRUTO,
+            ARQUIVO_TABULAR_JSON,
+            ARQUIVO_TABULAR_CSV,
+            ARQUIVO_VISAO_ES_BR_JSON,
+            ARQUIVO_VISAO_ES_BR_CSV,
+        )
+        if os.path.exists(fn)
+    ]
     print(
         f"[PIB ESTADUAL] Total tabular: {len(consolidado)} registros | "
-        f"Anos cobertos ({len(anos_unicos)}): {anos_unicos}"
+        f"Anos cobertos ({len(anos_unicos)}): {anos_unicos} | "
+        f"Arquivos em {PASTA_DADOS}/: {arquivos_gerados}"
     )
 
 
