@@ -1,3 +1,4 @@
+import re
 """Coletor do PIB dos Municípios do ES (IJSN, base IBGE 2010).
 
 Baixa a planilha mais recente publicada em
@@ -99,25 +100,32 @@ def salvar_csv(caminho, registros):
 
 
 def localizar_planilha():
-    """Retorna (titulo, url) do primeiro .xlsx 'Base 2010' na página do IJSN."""
+    """Retorna (titulo, url) da planilha 'Base 2010' mais recente, pela data de publicação."""
     r = requests.get(URL_PAGINA, headers=HEADERS_HTTP, timeout=60)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
-    candidatos = []
+    candidatos = {}
     for a in soup.find_all("a", href=True):
         href = a["href"]
-        if ".xlsx" not in href.lower():
+        if not re.search(r"\.xlsx?(\?|#|$)", href.lower()):
             continue
+        url = urljoin(URL_PAGINA, href)
         titulo = " ".join(a.get_text().split())
-        if titulo.lower() in ("baixar", ""):
-            continue
-        candidatos.append((titulo, urljoin(URL_PAGINA, href)))
-    for titulo, url in candidatos:
-        if "2010" in titulo:
-            return titulo, url
-    if candidatos:
-        return candidatos[0]
-    raise RuntimeError("Nenhuma planilha .xlsx encontrada na página do PIB Municipal.")
+        bloco = a.find_parent(["tr", "li", "div", "article"])
+        ctx = " ".join(bloco.get_text(" ", strip=True).split()) if bloco else titulo
+        m = re.search(r"(\d{2}/\d{2}/\d{4})", ctx)
+        try:
+            dt = datetime.strptime(m.group(1), "%d/%m/%Y") if m else datetime.min
+        except ValueError:
+            dt = datetime.min
+        base2010 = "2010" in ctx
+        atual = candidatos.get(url)
+        if not atual or titulo.lower() not in ("baixar", ""):
+            candidatos[url] = (base2010, dt, titulo if titulo.lower() not in ("baixar", "") else ctx[:80], url)
+    if not candidatos:
+        raise RuntimeError("Nenhuma planilha encontrada na página do PIB Municipal.")
+    melhor = sorted(candidatos.values(), key=lambda c: (c[0], c[1]), reverse=True)[0]
+    return melhor[2], melhor[3]
 
 
 def mapear_colunas(cabecalho):
