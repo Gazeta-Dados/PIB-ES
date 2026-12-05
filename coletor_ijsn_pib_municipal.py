@@ -71,14 +71,31 @@ def salvar_json(caminho, dados):
         json.dump(dados, f, ensure_ascii=False, indent=2)
 
 
+def formatar_valor_csv_pt_br(val, col=""):
+    """CSV no padrão brasileiro: vírgula decimal, 2 casas; anos e códigos inteiros."""
+    if val is None or val == "":
+        return ""
+    if isinstance(val, bool):
+        return "Sim" if val else "Não"
+    c = str(col).lower()
+    inteiro = any(k in c for k in ("ano", "codigo", "linha_excel", "coluna_excel", "ordem", "trimestre", "populacao"))
+    if isinstance(val, (int, float)):
+        if inteiro and float(val).is_integer():
+            return str(int(val))
+        return f"{float(val):.2f}".replace(".", ",")
+    return str(val).strip()
+
+
 def salvar_csv(caminho, registros):
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     if not registros:
         return
+    colunas = CAMPOS
     with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=CAMPOS, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(registros)
+        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=";", extrasaction="ignore")
+        writer.writeheader()
+        for r in registros:
+            writer.writerow({k: formatar_valor_csv_pt_br(r.get(k), k) for k in colunas})
 
 
 def localizar_planilha():
