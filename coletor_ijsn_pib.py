@@ -431,5 +431,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-Se você já tiver o dados/ijsn_pib_estadual_bruto.json salvo no repositório, pode rodar com MODO_EXECUCAO=apenas_tabular para reprocessar tudo na hora e preencher os anos de 2002 a 2024.   
-{94FEC0DA-E3B6-41BB-BC87-6B2B732C59D5}.png
