@@ -33,6 +33,22 @@ HEADERS_HTTP = {
 
 MAPA_ROMANO_TRIM = {"I": "1T", "II": "2T", "III": "3T", "IV": "4T"}
 
+# Guias de índice, capa ou apenas título de gráfico (sem tabela de dados)
+GUIAS_IGNORADAS = {"Capa", "Sumário"} | {f"Planilha{i}" for i in range(7, 16)}
+
+TIPOS_GUIA = {
+    "Planilha1": "tabela_volume_pib",
+    "Planilha2": "variacao_acumulada_ano_setorial",
+    "Planilha3": "variacao_mesmo_tri_ano_anterior_setorial",
+    "Planilha4": "variacao_acumulada_4_tri_setorial",
+    "Planilha5": "resumo_brasil_es",
+    "Planilha6": "pib_nominal_trimestral_es",
+    "Valores": "series_graficos",
+    "Planilha16": "dicionario_dados",
+    "Planilha24": "pib_nominal_anual_es",
+    "Planilha25": "indicador_pib_trimestral_es",
+}
+
 
 def limpar_texto(txt):
     if txt is None:
@@ -94,23 +110,47 @@ def extrair_ano_trimestre(texto):
     if not t:
         return None, ""
 
+    # 1. Padrão AAAA.I / AAAA.II / AAAA.III / AAAA.IV (ou com hífen/espaço/T)
+    m_ano_rom = re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+(IV|III|II|I)\b", t, re.I)
+    if m_ano_rom:
+        return int(m_ano_rom.group(1)), MAPA_ROMANO_TRIM.get(m_ano_rom.group(2).upper(), "")
+
+    # 2. Padrão AAAA.1 / 2026.1T / 2026-3ºT
+    m_ano_num = re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+([1-4])(?:º|°|T|ºT)?\b", t, re.I)
+    if m_ano_num:
+        return int(m_ano_num.group(1)), f"{m_ano_num.group(2)}T"
+
+    # 3. Extração separada de ano e trimestre textual/romano
     m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", t)
     ano = int(m_ano.group(1)) if m_ano else None
 
     trim = ""
-    m_ano_ponto = re.search(r"\b(?:19\d{2}|20\d{2})[./\-_T\s]+([1-4])(?:º|°|T|ºT)?\b", t, re.I)
-    if m_ano_ponto:
-        trim = f"{m_ano_ponto.group(1)}T"
+    m_num = re.search(r"\b([1-4])\s*(?:º|°)?\s*(?:T(?:rim(?:estre)?)?)\b", t, re.I)
+    if m_num:
+        trim = f"{m_num.group(1)}T"
     else:
-        m_num = re.search(r"\b([1-4])\s*(?:º|°)?\s*(?:T(?:rim(?:estre)?)?)\b", t, re.I)
-        if m_num:
-            trim = f"{m_num.group(1)}T"
-        else:
-            m_rom = re.search(r"\b(IV|III|II|I)\s*(?:Trim(?:estre)?|T)\b", t, re.I)
-            if m_rom:
-                trim = MAPA_ROMANO_TRIM.get(m_rom.group(1).upper(), "")
+        m_rom = re.search(r"\b(IV|III|II|I)\s*(?:Trim(?:estre)?|T)\b", t, re.I)
+        if m_rom:
+            trim = MAPA_ROMANO_TRIM.get(m_rom.group(1).upper(), "")
 
     return ano, trim
+
+
+def linha_e_rodape_ou_nota(texto):
+    t = limpar_texto(texto).lower()
+    if not t:
+        return True
+    prefixos_nota = (
+        "elaboração:",
+        "fonte:",
+        "nota:",
+        "notas:",
+        "* contas regionais",
+        "** indicador",
+        "*** indicador",
+        "dicionário de dados",
+    )
+    return any(t.startswith(p) for p in prefixos_nota)
 
 
 def extrair_links_planilha_trimestral(html):
@@ -223,6 +263,36 @@ def ler_todas_as_guias(conteudo_bytes, url_arquivo):
     return guias
 
 
+def construir_cabecalho_coluna(linhas, c_idx, primeira_num):
+    """Monta cabeçalho da coluna evitando concatenar notas soltas de linha."""
+    inicio_cab = max(0, primeira_num - 3)
+    partes_periodo = []
+    partes_desc = []
+
+    for r_idx in range(inicio_cab, primeira_num):
+        if c_idx >= len(linhas[r_idx]):
+            continue
+        t = limpar_texto(linhas[r_idx][c_idx])
+        if not t or linha_e_rodape_ou_nota(t):
+            continue
+        if re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+(IV|III|II|I|[1-4])\b", t, re.I):
+            if t not in partes_periodo:
+                partes_periodo.append(t)
+        elif t not in partes_desc:
+            partes_desc.append(t)
+
+    if partes_periodo:
+        # Usa o período mais próximo da linha de dados (evita ruído anterior)
+        periodo_limpo = partes_periodo[-1]
+        if partes_desc:
+            return f"{partes_desc[-1]} | {periodo_limpo}"
+        return periodo_limpo
+
+    if partes_desc:
+        return " | ".join(partes_desc)
+    return f"Coluna_{c_idx + 1}"
+
+
 def extrair_tabular_trimestral(doc_bruto):
     registros = []
     data_pub = doc_bruto.get("data_publicacao", "")
@@ -230,9 +300,10 @@ def extrair_tabular_trimestral(doc_bruto):
     url_arquivo = doc_bruto.get("url", "")
 
     for idx_guia, (nome_guia, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
-        if not linhas:
+        if nome_guia in GUIAS_IGNORADAS or not linhas:
             continue
 
+        tipo_guia = TIPOS_GUIA.get(nome_guia, "outros")
         max_cols = max((len(r) for r in linhas), default=0)
         if max_cols == 0:
             continue
@@ -243,16 +314,10 @@ def extrair_tabular_trimestral(doc_bruto):
                 primeira_num = i
                 break
 
-        inicio_cab = max(0, primeira_num - 3)
-        cabecalhos = {}
-        for c_idx in range(max_cols):
-            partes = []
-            for r_idx in range(inicio_cab, primeira_num):
-                if c_idx < len(linhas[r_idx]):
-                    t = limpar_texto(linhas[r_idx][c_idx])
-                    if t and t not in partes:
-                        partes.append(t)
-            cabecalhos[c_idx] = " | ".join(partes) if partes else f"Coluna_{c_idx + 1}"
+        cabecalhos = {
+            c_idx: construir_cabecalho_coluna(linhas, c_idx, primeira_num)
+            for c_idx in range(max_cols)
+        }
 
         for r_idx, row in enumerate(linhas):
             rotulos = []
@@ -265,6 +330,9 @@ def extrair_tabular_trimestral(doc_bruto):
                     break
 
             rotulo_linha = " | ".join(rotulos) if rotulos else f"Linha_{r_idx + 1}"
+            if linha_e_rodape_ou_nota(rotulo_linha):
+                continue
+
             ano_linha, trim_linha = extrair_ano_trimestre(rotulo_linha)
 
             for c_idx, val in enumerate(row):
@@ -292,6 +360,7 @@ def extrair_tabular_trimestral(doc_bruto):
                     "url_arquivo": url_arquivo,
                     "guia_ordem": idx_guia,
                     "guia": nome_guia,
+                    "tipo_guia": tipo_guia,
                     "linha_excel": r_idx + 1,
                     "coluna_excel": c_idx + 1,
                     "indicador_ou_atividade": rotulo_linha,
