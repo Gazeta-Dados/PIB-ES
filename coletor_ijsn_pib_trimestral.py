@@ -37,6 +37,19 @@ HEADERS_HTTP = {
 MAPA_ROMANO_TRIM = {"I": "1T", "II": "2T", "III": "3T", "IV": "4T"}
 GUIAS_IGNORADAS = {"Capa", "Sumário"} | {f"Planilha{i}" for i in range(7, 16)}
 
+TITULOS_GUIAS_PIB_TRIMESTRAL = {
+    "Planilha1": "Tabela 1 - Variação em volume do PIB a preços de mercado",
+    "Planilha2": "Tabela 2 - Variação (%) acumulada ao longo do ano",
+    "Planilha3": "Tabela 3 - Variação (%) em relação ao mesmo trimestre do ano anterior",
+    "Planilha4": "Tabela 4 - Variação (%) acumulada em quatro trimestres em relação a igual período anterior",
+    "Planilha5": "Tabela 5 - Taxas de Variação - Brasil e Espírito Santo",
+    "Planilha6": "Tabela 6 - PIB Nominal Trimestral do Espírito Santo (R$ bilhões)",
+    "Valores": "Séries auxiliares dos gráficos",
+    "Planilha16": "Dicionário de dados",
+    "Planilha24": "PIB Nominal Anual do Espírito Santo",
+    "Planilha25": "Indicador PIB Trimestral do Espírito Santo",
+}
+
 TIPOS_GUIA = {
     "Planilha1": "tabela_volume_pib",
     "Planilha2": "variacao_acumulada_ano_setorial",
@@ -111,27 +124,31 @@ def salvar_csv(caminho, registros):
 
 
 def extrair_ano_trimestre(texto):
+    """Extrai (ano, trimestre) aceitando sufixos de nota ('2025.IV*', '2025.4p') e trimestres isolados ('II', '3ºT')."""
     t = limpar_texto(texto)
     if not t:
         return None, ""
 
-    m_ano_rom = re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+(IV|III|II|I)\b", t, re.I)
+    # Remove asteriscos ou letras de nota coladas no final (ex: 2025.IV* -> 2025.IV)
+    t_limpo = re.sub(r"[*ᵖpP¹²³]+$", "", t).strip()
+
+    m_ano_rom = re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+(IV|III|II|I)\b", t_limpo, re.I)
     if m_ano_rom:
         return int(m_ano_rom.group(1)), MAPA_ROMANO_TRIM.get(m_ano_rom.group(2).upper(), "")
 
-    m_ano_num = re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+([1-4])(?:º|°|T|ºT)?\b", t, re.I)
+    m_ano_num = re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+([1-4])(?:º|°|T|ºT)?\b", t_limpo, re.I)
     if m_ano_num:
         return int(m_ano_num.group(1)), f"{m_ano_num.group(2)}T"
 
-    m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", t)
+    m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", t_limpo)
     ano = int(m_ano.group(1)) if m_ano else None
 
     trim = ""
-    m_num = re.search(r"\b([1-4])\s*(?:º|°)?\s*(?:T(?:rim(?:estre)?)?)\b", t, re.I)
+    m_num = re.search(r"\b([1-4])\s*(?:º|°)?\s*(?:T(?:rim(?:estre)?)?)\b", t_limpo, re.I)
     if m_num:
         trim = f"{m_num.group(1)}T"
     else:
-        m_rom = re.search(r"\b(IV|III|II|I)\s*(?:Trim(?:estre)?|T)\b", t, re.I)
+        m_rom = re.search(r"\b(IV|III|II|I)\b", t_limpo, re.I)
         if m_rom:
             trim = MAPA_ROMANO_TRIM.get(m_rom.group(1).upper(), "")
 
@@ -144,6 +161,7 @@ def linha_e_rodape_ou_nota(texto):
         return True
     prefixos_nota = (
         "elaboração:",
+        "elaboracao:",
         "fonte:",
         "nota:",
         "notas:",
@@ -246,7 +264,7 @@ def ler_todas_as_guias(conteudo_bytes, url_arquivo):
                 ]
                 if any(v is not None and limpar_texto(v) != "" for v in valores):
                     linhas.append(valores)
-            guias[str(nome_guia)] = linhas
+            guias[limpar_texto(nome_guia)] = linhas
         return guias
 
     wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
@@ -260,7 +278,7 @@ def ler_todas_as_guias(conteudo_bytes, url_arquivo):
             ]
             if any(v is not None and limpar_texto(v) != "" for v in valores):
                 linhas.append(valores)
-        guias[nome_guia] = linhas
+        guias[limpar_texto(nome_guia)] = linhas
     wb.close()
     return guias
 
@@ -276,7 +294,8 @@ def construir_cabecalho_coluna(linhas, c_idx, primeira_num):
         t = limpar_texto(linhas[r_idx][c_idx])
         if not t or linha_e_rodape_ou_nota(t):
             continue
-        if re.search(r"\b(19\d{2}|20\d{2})[./\-_T\s]+(IV|III|II|I|[1-4])\b", t, re.I):
+        ano_c, trim_c = extrair_ano_trimestre(t)
+        if ano_c and trim_c:
             if t not in partes_periodo:
                 partes_periodo.append(t)
         elif t not in partes_desc:
@@ -299,10 +318,12 @@ def extrair_tabular_trimestral(doc_bruto):
     arquivo_origem = doc_bruto.get("titulo", "")
     url_arquivo = doc_bruto.get("url", "")
 
-    for idx_guia, (nome_guia, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
+    for idx_guia, (nome_guia_raw, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
+        nome_guia = limpar_texto(nome_guia_raw)
         if nome_guia in GUIAS_IGNORADAS or not linhas:
             continue
 
+        titulo_guia = TITULOS_GUIAS_PIB_TRIMESTRAL.get(nome_guia, nome_guia)
         tipo_guia = TIPOS_GUIA.get(nome_guia, "outros")
         max_cols = max((len(r) for r in linhas), default=0)
         if max_cols == 0:
@@ -319,6 +340,20 @@ def extrair_tabular_trimestral(doc_bruto):
             for c_idx in range(max_cols)
         }
 
+        # Propaga o ano entre colunas mescladas no cabeçalho (ex: 2024 na col B e II, III, IV nas cols C, D, E)
+        ultimo_ano_col = None
+        anos_trim_cols = {}
+        for c_idx in range(max_cols):
+            a_c, t_c = extrair_ano_trimestre(cabecalhos[c_idx])
+            if a_c:
+                ultimo_ano_col = a_c
+            elif t_c and ultimo_ano_col:
+                a_c = ultimo_ano_col
+            anos_trim_cols[c_idx] = (a_c, t_c)
+
+        # Propaga o ano entre linhas mescladas (ex: linha 5 tem '2024.I', linha 6 tem apenas 'II')
+        ultimo_ano_linha = None
+
         for r_idx, row in enumerate(linhas):
             rotulos = []
             for c_idx in range(min(len(row), max_cols)):
@@ -334,6 +369,10 @@ def extrair_tabular_trimestral(doc_bruto):
                 continue
 
             ano_linha, trim_linha = extrair_ano_trimestre(rotulo_linha)
+            if ano_linha:
+                ultimo_ano_linha = ano_linha
+            elif trim_linha and ultimo_ano_linha:
+                ano_linha = ultimo_ano_linha
 
             for c_idx, val in enumerate(row):
                 num_val = normalizar_numero(val)
@@ -341,7 +380,7 @@ def extrair_tabular_trimestral(doc_bruto):
                     continue
 
                 col_cab = cabecalhos.get(c_idx, f"Coluna_{c_idx + 1}")
-                ano_col, trim_col = extrair_ano_trimestre(col_cab)
+                ano_col, trim_col = anos_trim_cols.get(c_idx, (None, ""))
 
                 if ano_col and limpar_texto(val) == str(ano_col) and r_idx < primeira_num:
                     continue
@@ -360,6 +399,7 @@ def extrair_tabular_trimestral(doc_bruto):
                     "url_arquivo": url_arquivo,
                     "guia_ordem": idx_guia,
                     "guia": nome_guia,
+                    "titulo_guia": titulo_guia,
                     "tipo_guia": tipo_guia,
                     "linha_excel": r_idx + 1,
                     "coluna_excel": c_idx + 1,
@@ -375,39 +415,6 @@ def extrair_tabular_trimestral(doc_bruto):
     return registros
 
 
-def chave_registro_trimestral(reg):
-    return (
-        limpar_texto(reg.get("guia")),
-        limpar_texto(reg.get("indicador_ou_atividade")),
-        limpar_texto(reg.get("cabecalho_coluna")),
-        str(reg.get("ano") or ""),
-        limpar_texto(reg.get("trimestre")),
-    )
-
-
-def mesclar_tabular_preservando_historico(registros_novos):
-    existentes = carregar_json(ARQUIVO_TABULAR_JSON, [])
-    mapa = {}
-
-    for r in existentes:
-        mapa[chave_registro_trimestral(r)] = r
-
-    for r in registros_novos:
-        mapa[chave_registro_trimestral(r)] = r
-
-    consolidado = list(mapa.values())
-    consolidado.sort(
-        key=lambda x: (
-            x.get("guia_ordem") or 999,
-            x.get("ano") or 0,
-            x.get("trimestre") or "",
-            x.get("linha_excel") or 0,
-            x.get("coluna_excel") or 0,
-        )
-    )
-    return consolidado
-
-
 def gerar_visao_es_brasil_trimestral(doc_bruto):
     guias = doc_bruto.get("guias", {})
     por_comp = {}
@@ -420,6 +427,7 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
                 "ano": ano,
                 "trimestre": trim,
                 "competencia": comp,
+                "indice_volume_es": None,
                 "var_trim_sazonal_es_pct": None,
                 "var_interanual_es_pct": None,
                 "var_interanual_br_pct": None,
@@ -437,13 +445,24 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
         header_p1 = p1[1]
         for r in p1[2:]:
             rot = limpar_texto(r[1] if len(r) > 1 else "").lower()
+            campo_p1 = None
             if "ajuste para sazonalidade" in rot:
+                campo_p1 = "var_trim_sazonal_es_pct"
+            elif "encadeada" in rot or "base 2002" in rot or "índice" in rot or "indice" in rot:
+                campo_p1 = "indice_volume_es"
+
+            if campo_p1:
+                ultimo_ano_h1 = None
                 for c_idx in range(2, len(r)):
                     if c_idx < len(header_p1):
                         ano, trim = extrair_ano_trimestre(header_p1[c_idx])
+                        if ano:
+                            ultimo_ano_h1 = ano
+                        elif trim and ultimo_ano_h1:
+                            ano = ultimo_ano_h1
                         val = normalizar_numero(r[c_idx])
                         if ano and trim and val is not None:
-                            get_row(ano, trim)["var_trim_sazonal_es_pct"] = val
+                            get_row(ano, trim)[campo_p1] = val
 
     mapa_planilhas = {
         "Planilha2": ("var_acum_ano_es_pct", "var_acum_ano_br_pct"),
@@ -451,9 +470,14 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
         "Planilha4": ("var_acum_4_tri_es_pct", "var_acum_4_tri_br_pct"),
     }
     for nome_p, (col_es, col_br) in mapa_planilhas.items():
+        ultimo_ano_p = None
         for r in guias.get(nome_p, []):
             per = limpar_texto(r[1] if len(r) > 1 else "")
             ano, trim = extrair_ano_trimestre(per)
+            if ano:
+                ultimo_ano_p = ano
+            elif trim and ultimo_ano_p:
+                ano = ultimo_ano_p
             if ano and trim:
                 v_es = normalizar_numero(r[5]) if len(r) > 5 else None
                 v_br = normalizar_numero(r[9]) if len(r) > 9 else None
@@ -462,9 +486,14 @@ def gerar_visao_es_brasil_trimestral(doc_bruto):
                 if v_br is not None:
                     get_row(ano, trim)[col_br] = v_br
 
+    ultimo_ano_p6 = None
     for r in guias.get("Planilha6", []):
         per = limpar_texto(r[1] if len(r) > 1 else "")
         ano, trim = extrair_ano_trimestre(per)
+        if ano:
+            ultimo_ano_p6 = ano
+        elif trim and ultimo_ano_p6:
+            ano = ultimo_ano_p6
         if ano and trim:
             v_tri = normalizar_numero(r[2]) if len(r) > 2 else None
             v_4tri = normalizar_numero(r[3]) if len(r) > 3 else None
@@ -489,57 +518,61 @@ async def main():
         },
     )
 
+    hist = base_bruta.setdefault("historico_arquivos", {})
+
     if MODO_EXECUCAO == "apenas_tabular":
         ultimo = base_bruta.get("ultimo_arquivo") or {}
-        if not ultimo.get("guias") and base_bruta.get("historico_arquivos"):
-            ultimo = list(base_bruta["historico_arquivos"].values())[-1]
-        novos = extrair_tabular_trimestral(ultimo) if ultimo.get("guias") else []
-        consolidado = mesclar_tabular_preservando_historico(novos)
-        salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
-        salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
-        if ultimo.get("guias"):
-            gerar_visao_es_brasil_trimestral(ultimo)
-        print(f"[PIB TRIMESTRAL] Tabular regerado com histórico preservado: {len(consolidado)} registros.")
-        return
-
-    meta = await localizar_planilha_pib_trimestral()
-    resp = requests.get(meta["url"], headers=HEADERS_HTTP, timeout=90)
-    resp.raise_for_status()
-    conteudo = resp.content
-    sha256 = hashlib.sha256(conteudo).hexdigest()
-
-    hist = base_bruta.setdefault("historico_arquivos", {})
-    if sha256 in hist and hist[sha256].get("guias"):
-        doc_bruto = hist[sha256]
-        print(f"[PIB TRIMESTRAL] Planilha sem alterações ({meta['data_publicacao']}). Preservando histórico.")
+        if not ultimo.get("guias") and hist:
+            ultimo = list(hist.values())[-1]
+        doc_bruto = ultimo
     else:
-        guias = ler_todas_as_guias(conteudo, meta["url"])
-        doc_bruto = {
-            "coletado_em": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "data_publicacao": meta["data_publicacao"],
-            "titulo": meta["titulo"],
-            "contexto": meta["contexto"],
-            "url": meta["url"],
-            "sha256": sha256,
-            "total_guias": len(guias),
-            "guias": guias,
-        }
-        hist[sha256] = doc_bruto
+        meta = await localizar_planilha_pib_trimestral()
+        resp = requests.get(meta["url"], headers=HEADERS_HTTP, timeout=90)
+        resp.raise_for_status()
+        conteudo = resp.content
+        sha256 = hashlib.sha256(conteudo).hexdigest()
 
-    base_bruta["ultima_atualizacao"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    base_bruta["ultimo_arquivo"] = doc_bruto
-    salvar_json(ARQUIVO_BRUTO, base_bruta)
+        if sha256 in hist and hist[sha256].get("guias"):
+            doc_bruto = hist[sha256]
+            print(f"[PIB TRIMESTRAL] Planilha sem alterações ({meta['data_publicacao']}). Reprocessando série completa.")
+        else:
+            guias = ler_todas_as_guias(conteudo, meta["url"])
+            doc_bruto = {
+                "coletado_em": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "data_publicacao": meta["data_publicacao"],
+                "titulo": meta["titulo"],
+                "contexto": meta["contexto"],
+                "url": meta["url"],
+                "sha256": sha256,
+                "total_guias": len(guias),
+                "guias": guias,
+            }
+            hist[sha256] = doc_bruto
 
-    registros_novos = extrair_tabular_trimestral(doc_bruto)
-    consolidado = mesclar_tabular_preservando_historico(registros_novos)
+        base_bruta["ultima_atualizacao"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        base_bruta["ultimo_arquivo"] = doc_bruto
+        salvar_json(ARQUIVO_BRUTO, base_bruta)
+
+    registros_novos = extrair_tabular_trimestral(doc_bruto) if doc_bruto.get("guias") else []
+    consolidado = sorted(
+        registros_novos,
+        key=lambda x: (
+            x.get("guia_ordem") or 999,
+            x.get("ano") or 0,
+            x.get("trimestre") or "",
+            x.get("linha_excel") or 0,
+            x.get("coluna_excel") or 0,
+        ),
+    )
     salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
     salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
-    gerar_visao_es_brasil_trimestral(doc_bruto)
+    if doc_bruto.get("guias"):
+        gerar_visao_es_brasil_trimestral(doc_bruto)
 
+    anos_unicos = sorted({r["ano"] for r in consolidado if r.get("ano")})
     print(
-        f"[PIB TRIMESTRAL] Arquivo: {meta['titulo']} ({meta['data_publicacao']}) | "
-        f"Guias: {doc_bruto['total_guias']} | Novos/atualizados: {len(registros_novos)} | "
-        f"Total tabular: {len(consolidado)}"
+        f"[PIB TRIMESTRAL] Total tabular: {len(consolidado)} registros | "
+        f"Anos cobertos ({len(anos_unicos)}): {anos_unicos}"
     )
 
 
