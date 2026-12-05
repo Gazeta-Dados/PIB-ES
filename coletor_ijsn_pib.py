@@ -1,1 +1,433 @@
+import os
+import re
+import csv
+import json
+import hashlib
+from io import BytesIO
+from datetime import datetime
+from urllib.parse import urljoin
 
+import requests
+import openpyxl
+from bs4 import BeautifulSoup
+
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "atualizar")  # 'atualizar' ou 'apenas_tabular'
+
+URL_PIB_ESTADUAL = "https://ijsn.es.gov.br/publicacoes/cadernos/pib-estadual"
+
+PASTA_DADOS = "dados"
+os.makedirs(PASTA_DADOS, exist_ok=True)
+
+ARQUIVO_BRUTO = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_bruto.json")
+ARQUIVO_TABULAR_JSON = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_tabular.json")
+ARQUIVO_TABULAR_CSV = os.path.join(PASTA_DADOS, "ijsn_pib_estadual_tabular.csv")
+
+ARQUIVO_VISAO_ES_BR_JSON = os.path.join(PASTA_DADOS, "pib_estadual_es_brasil_anual.json")
+ARQUIVO_VISAO_ES_BR_CSV = os.path.join(PASTA_DADOS, "pib_estadual_es_brasil_anual.csv")
+
+HEADERS_HTTP = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
+    )
+}
+
+GUIAS_IGNORADAS = {"Capa", "Sumário"}
+
+
+def limpar_texto(txt):
+    if txt is None:
+        return ""
+    return re.sub(r"\s+", " ", str(txt)).strip()
+
+
+def normalizar_numero(val):
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return round(float(val), 6)
+    s = limpar_texto(val)
+    if not s:
+        return None
+    negativo = False
+    s_limpo = re.sub(r"[R$\s%]", "", s)
+    if re.fullmatch(r"\([\d.,]+\)", s_limpo):
+        negativo = True
+        s_limpo = s_limpo[1:-1]
+    if "," in s_limpo and "." in s_limpo:
+        s_limpo = s_limpo.replace(".", "").replace(",", ".")
+    elif "," in s_limpo:
+        s_limpo = s_limpo.replace(",", ".")
+    try:
+        num = float(s_limpo)
+        if negativo:
+            num = -abs(num)
+        return round(num, 6)
+    except ValueError:
+        return None
+
+
+def eh_ano_inteiro(val):
+    num = normalizar_numero(val)
+    if num is None:
+        return False
+    return float(num).is_integer() and 1990 <= int(num) <= 2100
+
+
+def carregar_json(caminho, padrao):
+    if os.path.exists(caminho):
+        with open(caminho, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return padrao
+
+
+def salvar_json(caminho, dados):
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=2)
+
+
+def salvar_csv(caminho, registros):
+    if not registros:
+        return
+    colunas = []
+    for r in registros:
+        for k in r.keys():
+            if k not in colunas:
+                colunas.append(k)
+    with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=colunas, delimiter=",", extrasaction="ignore")
+        writer.writeheader()
+        for r in registros:
+            writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in colunas})
+
+
+def linha_e_rodape_ou_nota(texto):
+    t = limpar_texto(texto).lower()
+    if not t:
+        return True
+    return t.startswith(("fonte:", "elaboração:", "elaboracao:", "nota:", "notas:"))
+
+
+def localizar_ultima_planilha_pib_estadual():
+    resp = requests.get(URL_PIB_ESTADUAL, headers=HEADERS_HTTP, timeout=30)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    candidatos = []
+    vistos = set()
+
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        full_url = urljoin(URL_PIB_ESTADUAL, href)
+        if full_url in vistos:
+            continue
+
+        container = a.find_parent(["tr", "li", "div", "article", "section"])
+        contexto = limpar_texto(container.get_text(" | ", strip=True)) if container else ""
+        titulo_link = limpar_texto(a.get_text(" ", strip=True))
+        texto_combinado = f"{titulo_link} {contexto}".lower()
+
+        eh_excel = re.search(r"\.(xlsx|xls)(\?|#|$)", full_url.lower()) is not None or "xlsx" in texto_combinado
+        eh_pib_estadual = "pib estadual" in texto_combinado or "pib_estadual" in full_url.lower()
+        eh_conta_producao = "conta" in texto_combinado and "produ" in texto_combinado
+
+        if eh_excel and eh_pib_estadual and not eh_conta_producao:
+            vistos.add(full_url)
+            m_data = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", contexto)
+            m_ano = re.search(r"\b(20\d{2})\b", texto_combinado)
+            dt_pub = None
+            if m_data:
+                try:
+                    dt_pub = datetime.strptime(m_data.group(1), "%d/%m/%Y")
+                except ValueError:
+                    dt_pub = None
+
+            candidatos.append({
+                "url": full_url,
+                "titulo": titulo_link or contexto[:140],
+                "contexto": contexto[:350],
+                "data_publicacao": m_data.group(1) if m_data else "",
+                "dt_pub": dt_pub or datetime.min,
+                "ano_edicao": int(m_ano.group(1)) if m_ano else 0,
+            })
+
+    if not candidatos:
+        raise RuntimeError("Não foi possível localizar a planilha do PIB Estadual na página do IJSN.")
+
+    candidatos.sort(key=lambda x: (x["ano_edicao"], x["dt_pub"]), reverse=True)
+    escolhida = candidatos[0]
+    escolhida.pop("dt_pub", None)
+    return escolhida
+
+
+def ler_todas_as_guias_xlsx(conteudo_bytes):
+    wb = openpyxl.load_workbook(BytesIO(conteudo_bytes), data_only=True, read_only=True)
+    guias = {}
+    for nome_guia in wb.sheetnames:
+        nome_limpo = limpar_texto(nome_guia)
+        ws = wb[nome_guia]
+        linhas = []
+        for row in ws.iter_rows(values_only=True):
+            valores = [
+                v.strftime("%Y-%m-%d") if isinstance(v, datetime) else v
+                for v in row
+            ]
+            if any(v is not None and limpar_texto(v) != "" for v in valores):
+                linhas.append(valores)
+        if nome_limpo and linhas:
+            guias[nome_limpo] = linhas
+    wb.close()
+    return guias
+
+
+def extrair_tabular_de_guia(doc_bruto):
+    registros = []
+    ano_edicao = doc_bruto.get("ano_edicao")
+    data_pub = doc_bruto.get("data_publicacao", "")
+    arquivo_origem = doc_bruto.get("titulo", "")
+    url_arquivo = doc_bruto.get("url", "")
+
+    for idx_guia, (nome_guia_raw, linhas) in enumerate(doc_bruto.get("guias", {}).items(), start=1):
+        nome_guia = limpar_texto(nome_guia_raw)
+        if not nome_guia or nome_guia in GUIAS_IGNORADAS or not linhas:
+            continue
+
+        max_cols = max((len(r) for r in linhas), default=0)
+        if max_cols == 0:
+            continue
+
+        # Localiza a linha que contém anos (ex: 2002..2024)
+        linha_anos_idx = None
+        for i, r in enumerate(linhas):
+            anos_na_linha = [c for c in r[1:] if eh_ano_inteiro(c)]
+            if len(anos_na_linha) >= 2:
+                linha_anos_idx = i
+                break
+
+        start_search = (linha_anos_idx + 1) if linha_anos_idx is not None else 0
+        primeira_num = len(linhas)
+        for i in range(start_search, len(linhas)):
+            r = linhas[i]
+            if any(normalizar_numero(c) is not None and not eh_ano_inteiro(c) for c in r[1:]):
+                primeira_num = i
+                break
+
+        ref_cab = linha_anos_idx if linha_anos_idx is not None else primeira_num
+        inicio_cab = max(0, ref_cab - 2)
+        fim_cab = max(primeira_num, ref_cab + 1)
+
+        cabecalhos = {}
+        for c_idx in range(max_cols):
+            partes = []
+            for r_idx in range(inicio_cab, fim_cab):
+                if r_idx < len(linhas) and c_idx < len(linhas[r_idx]):
+                    val_cell = linhas[r_idx][c_idx]
+                    t = limpar_texto(int(normalizar_numero(val_cell)) if eh_ano_inteiro(val_cell) else val_cell)
+                    if t and not linha_e_rodape_ou_nota(t) and t not in partes:
+                        partes.append(t)
+            cabecalhos[c_idx] = " | ".join(partes) if partes else f"Coluna_{c_idx + 1}"
+
+        for r_idx, row in enumerate(linhas):
+            if linha_anos_idx is not None and r_idx <= linha_anos_idx:
+                continue
+
+            rotulos = []
+            for c_idx in range(min(len(row), max_cols)):
+                val = row[c_idx]
+                txt = limpar_texto(val)
+                if txt and normalizar_numero(val) is None and txt not in rotulos:
+                    rotulos.append(txt)
+                elif rotulos:
+                    break
+
+            rotulo_linha = " | ".join(rotulos) if rotulos else f"Linha_{r_idx + 1}"
+            if linha_e_rodape_ou_nota(rotulo_linha):
+                continue
+
+            for c_idx, val in enumerate(row):
+                num_val = normalizar_numero(val)
+                if num_val is None:
+                    continue
+
+                col_cab = cabecalhos.get(c_idx, f"Coluna_{c_idx + 1}")
+                m_ano = re.search(r"\b(19\d{2}|20\d{2})\b", col_cab)
+
+                if m_ano and limpar_texto(val) == m_ano.group(1) and c_idx > 0:
+                    continue
+
+                registros.append({
+                    "ano_edicao": ano_edicao,
+                    "data_publicacao": data_pub,
+                    "arquivo_origem": arquivo_origem,
+                    "url_arquivo": url_arquivo,
+                    "guia_ordem": idx_guia,
+                    "guia": nome_guia,
+                    "linha_excel": r_idx + 1,
+                    "coluna_excel": c_idx + 1,
+                    "indicador_ou_atividade": rotulo_linha,
+                    "cabecalho_coluna": col_cab,
+                    "ano": int(m_ano.group(1)) if m_ano else None,
+                    "valor_bruto": limpar_texto(val),
+                    "valor_numerico": num_val,
+                })
+
+    return registros
+
+
+def chave_registro_estadual(reg):
+    return (
+        limpar_texto(reg.get("guia")),
+        str(reg.get("linha_excel") or ""),
+        str(reg.get("coluna_excel") or ""),
+        str(reg.get("ano") or ""),
+    )
+
+
+def mesclar_tabular_preservando_historico(registros_novos):
+    existentes = carregar_json(ARQUIVO_TABULAR_JSON, [])
+    mapa = {}
+
+    for r in existentes:
+        mapa[chave_registro_estadual(r)] = r
+
+    for r in registros_novos:
+        mapa[chave_registro_estadual(r)] = r
+
+    consolidado = list(mapa.values())
+    consolidado.sort(
+        key=lambda x: (
+            x.get("guia_ordem") or 999,
+            x.get("ano") or 0,
+            x.get("linha_excel") or 0,
+            x.get("coluna_excel") or 0,
+        )
+    )
+    return consolidado
+
+
+def gerar_visao_es_brasil_anual(registros_consolidados):
+    """Gera arquivo derivado enxuto (uma linha por ano) comparando ES e Brasil."""
+    por_ano = {}
+
+    for r in registros_consolidados:
+        ano = r.get("ano")
+        if not ano:
+            continue
+
+        guia = limpar_texto(r.get("guia"))
+        atividade = limpar_texto(r.get("indicador_ou_atividade")).lower()
+        val = r.get("valor_numerico")
+        if val is None:
+            continue
+
+        linha = por_ano.setdefault(
+            int(ano),
+            {
+                "ano": int(ano),
+                "pib_corrente_es_mi": None,
+                "pib_corrente_br_mi": None,
+                "participacao_es_br_pct": None,
+                "variacao_real_es_pct": None,
+                "variacao_real_br_pct": None,
+                "vab_corrente_es_mi": None,
+                "vab_corrente_br_mi": None,
+                "pib_per_capita_es_rs": None,
+                "pib_per_capita_br_rs": None,
+            },
+        )
+
+        if guia == "Planilha2":
+            if atividade == "espírito santo":
+                linha["pib_corrente_es_mi"] = val
+            elif atividade == "brasil":
+                linha["pib_corrente_br_mi"] = val
+        elif guia == "Planilha3":
+            if atividade == "espírito santo":
+                linha["participacao_es_br_pct"] = val
+        elif guia == "Planilha5":
+            if atividade == "espírito santo":
+                linha["variacao_real_es_pct"] = val
+            elif atividade == "brasil":
+                linha["variacao_real_br_pct"] = val
+        elif guia == "Planilha6":
+            if atividade == "espírito santo":
+                linha["vab_corrente_es_mi"] = val
+            elif atividade == "brasil":
+                linha["vab_corrente_br_mi"] = val
+        elif guia == "Planilha7":
+            if atividade == "espírito santo":
+                linha["pib_per_capita_es_rs"] = val
+            elif atividade == "brasil":
+                linha["pib_per_capita_br_rs"] = val
+
+    ordenado = [por_ano[a] for a in sorted(por_ano.keys())]
+    salvar_json(ARQUIVO_VISAO_ES_BR_JSON, ordenado)
+    salvar_csv(ARQUIVO_VISAO_ES_BR_CSV, ordenado)
+    print(f"[PIB ESTADUAL - VISÃO ES/BR] Gerados {len(ordenado)} anos em {ARQUIVO_VISAO_ES_BR_CSV}.")
+
+
+def main():
+    base_bruta = carregar_json(
+        ARQUIVO_BRUTO,
+        {
+            "ultima_atualizacao": "",
+            "ultimo_arquivo": {},
+            "historico_arquivos": {},
+        },
+    )
+
+    if MODO_EXECUCAO == "apenas_tabular":
+        ultimo = base_bruta.get("ultimo_arquivo") or {}
+        if not ultimo.get("guias") and base_bruta.get("historico_arquivos"):
+            ultimo = list(base_bruta["historico_arquivos"].values())[-1]
+        novos = extrair_tabular_de_guia(ultimo) if ultimo.get("guias") else []
+        consolidado = mesclar_tabular_preservando_historico(novos)
+        salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
+        salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
+        gerar_visao_es_brasil_anual(consolidado)
+        print(f"[PIB ESTADUAL] Tabular regerado com histórico preservado: {len(consolidado)} registros.")
+        return
+
+    meta = localizar_ultima_planilha_pib_estadual()
+    resp = requests.get(meta["url"], headers=HEADERS_HTTP, timeout=90)
+    resp.raise_for_status()
+    conteudo = resp.content
+    sha256 = hashlib.sha256(conteudo).hexdigest()
+
+    hist = base_bruta.setdefault("historico_arquivos", {})
+    if sha256 in hist and hist[sha256].get("guias"):
+        doc_bruto = hist[sha256]
+        print(f"[PIB ESTADUAL] Planilha sem alterações ({meta['titulo']}). Preservando histórico e atualizando tabular.")
+    else:
+        guias = ler_todas_as_guias_xlsx(conteudo)
+        doc_bruto = {
+            "coletado_em": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "ano_edicao": meta["ano_edicao"],
+            "data_publicacao": meta["data_publicacao"],
+            "titulo": meta["titulo"],
+            "contexto": meta["contexto"],
+            "url": meta["url"],
+            "sha256": sha256,
+            "total_guias": len(guias),
+            "guias": guias,
+        }
+        hist[sha256] = doc_bruto
+
+    base_bruta["ultima_atualizacao"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    base_bruta["ultimo_arquivo"] = doc_bruto
+    salvar_json(ARQUIVO_BRUTO, base_bruta)
+
+    registros_novos = extrair_tabular_de_guia(doc_bruto)
+    consolidado = mesclar_tabular_preservando_historico(registros_novos)
+    salvar_json(ARQUIVO_TABULAR_JSON, consolidado)
+    salvar_csv(ARQUIVO_TABULAR_CSV, consolidado)
+    gerar_visao_es_brasil_anual(consolidado)
+
+    print(
+        f"[PIB ESTADUAL] Arquivo: {meta['titulo']} | Guias: {doc_bruto['total_guias']} | "
+        f"Novos/atualizados: {len(registros_novos)} | Total tabular: {len(consolidado)}"
+    )
+
+
+if __name__ == "__main__":
+    main()
